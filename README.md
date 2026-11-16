@@ -1,0 +1,76 @@
+# Jargo — app
+
+Werkplek-Nederlands voor medewerkers die de taal nog leren.
+
+| Map | Wat | Voor wie | Tech |
+| --- | --- | --- | --- |
+| `web/` | Dashboard voor bedrijven **en** de API voor de app | Werkgevers (computer) | Next.js 16, Drizzle, SQLite/libSQL |
+| `mobile/` | Leer-app | Medewerkers (gsm) | Expo 58 (React Native), Expo Router |
+
+## Hoe het werkt
+
+1. **Bedrijf** maakt een account op het dashboard. Er staat meteen een les "Veiligheid op de werkvloer" klaar.
+2. Bedrijf voegt een **medewerker** toe (naam + eigen taal). Het dashboard toont een code van 6 tekens (bv. `ANK GEN`) die je kan afdrukken.
+3. Medewerker opent de app, typt de code **één keer** en blijft ingelogd. Nieuwe gsm of code kwijt? Het bedrijf maakt een nieuwe code; de oude werkt dan niet meer, de voortgang blijft.
+4. Bedrijf **uploadt woorden** (Excel `.xlsx`, `.csv`, `.txt` of plakken). Voor elk woord:
+   - **Foto**: eerst kijken in de eigen fotobibliotheek (`images`-tabel). Staat het woord er al in, dan wordt die foto hergebruikt. Zo niet, dan zoekt de server op Wikimedia (Nederlandse/Engelse Wikipedia, daarna Commons) en bewaart de foto in de bibliotheek. Het bedrijf kan altijd een andere foto kiezen of een eigen foto uploaden.
+   - **Vertaling** naar de talen van de medewerkers + voorbeeldzin + lettergrepen, via de Claude API. Ook gecachet per woord en taal: elk woord wordt maar één keer vertaald.
+5. Medewerker **oefent** in rondes van ±3 minuten: nieuwe woorden bekijken en beluisteren → "luister en kies de foto" → "wat is dit?". Foute antwoorden komen aan het einde nog eens terug.
+6. Bedrijf ziet de **voortgang**: wie oefent, oefentijd per dag, dagen op rij, moeilijke woorden, wie een duwtje nodig heeft.
+
+## Starten
+
+Je hebt Node.js 20+ nodig.
+
+### 1. Server + dashboard (`web/`)
+
+```bash
+cd web
+npm install
+cp .env.example .env.local   # vul JARGO_SECRET in (lange willekeurige tekst)
+npx drizzle-kit push         # maakt de database data/jargo.db aan
+npm run dev                  # http://localhost:3000
+```
+
+Vertalingen: zet `OPENROUTER_API_KEY` (of `ANTHROPIC_API_KEY`) in `web/.env.local`. Met `JARGO_AI_MODEL` kies je het model; standaard is dat `anthropic/claude-opus-5.5`, en daarvoor heb je tegoed op OpenRouter nodig. Een gratis model (bv. `nvidia/nemotron-3.5-super-vl:free`) werkt ook, maar vertaalt Somalisch slecht. Zonder key werkt alles, maar zonder vertalingen en voorbeeldzinnen. Klik daarna in een les op **Opnieuw proberen** om bestaande woorden alsnog te vertalen.
+
+Vertalingen worden bewaard en nooit opnieuw gevraagd. Wissel je naar een beter model, wis dan eerst de oude vertalingen en klik op **Opnieuw proberen**:
+
+```bash
+sqlite3 web/data/jargo.db "delete from translations; delete from term_info;"
+```
+
+### 2. App (`mobile/`)
+
+```bash
+cd mobile
+npm install
+npx expo start
+```
+
+- **Op je eigen gsm**: installeer *Expo Go*, scan de QR-code. Zet in `mobile/.env` het adres van je computer: `EXPO_PUBLIC_API_URL=http://<wifi-ip-van-je-computer>:3000` (gsm en computer op hetzelfde wifi).
+- **In de browser**: druk `w`. Draait de server niet op poort 3000, zet dan `EXPO_PUBLIC_API_URL` in `mobile/.env.local`.
+
+## Ontwerpkeuzes voor mensen die weinig met technologie werken
+
+- Inloggen met één code, geen wachtwoord of e-mail. Kleine letters en spaties in de code mogen; verwarrende tekens (0/O, 1/I…) komen nooit voor in een code.
+- Alles wat Nederlands is, kan je beluisteren (luidspreker-knop), en de stem leest woorden automatisch voor. De snelheid van de stem is instelbaar (traag/normaal/snel).
+- Grote knoppen (minstens 56 px), grote tekst, één hoofdactie per scherm, icoon + woord in de tabbalk.
+- De eerste oefening gebruikt geen lezen: luisteren en op een foto tikken.
+- Trillen bij goed/fout, duidelijke kleuren, foutmeldingen in gewone taal ("Geen internet. Probeer het opnieuw.").
+- Stoppen midden in een les bewaart wat je al deed.
+
+## Belangrijke bestanden
+
+- `web/src/lib/db/schema.ts` — database (bedrijven, medewerkers, lessen, woorden, fotobibliotheek, vertalingen, voortgang)
+- `web/src/lib/images.ts` — fotobibliotheek + Wikimedia-zoeken
+- `web/src/lib/ai.ts` — vertalingen via Claude (`claude-opus-5-5`, aanpasbaar met `JARGO_AI_MODEL`)
+- `web/src/lib/processing.ts` — achtergrondtaak die foto's en vertalingen aanvult
+- `web/src/app/api/worker/*` — API voor de app (inloggen met code, lessen, sessies, voortgang)
+- `mobile/src/app/lesson/[id].tsx` — de oefenronde
+
+## Online zetten (later)
+
+- Database: zet `DATABASE_URL` (+ `DATABASE_AUTH_TOKEN`) naar een Turso-database. Er hoeft geen code te veranderen.
+- Eigen foto's van bedrijven staan nu in `web/data/uploads`. Online heb je daarvoor opslag nodig (bv. S3/R2).
+- App in de stores: `npx eas-cli build` (zie Expo-documentatie).

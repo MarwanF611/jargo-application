@@ -1,0 +1,63 @@
+import Constants from 'expo-constants';
+import { Platform } from 'react-native';
+
+/**
+ * Base URL of the Jargo server. Set EXPO_PUBLIC_API_URL in mobile/.env.
+ * Without it we guess: the computer running the Expo dev server, port 3000.
+ */
+function resolveBaseUrl() {
+  const fromEnv = process.env.EXPO_PUBLIC_API_URL?.trim();
+  if (fromEnv) return fromEnv.replace(/\/$/, '');
+  if (Platform.OS === 'web' && typeof window !== 'undefined') {
+    return `${window.location.protocol}//${window.location.hostname}:3000`;
+  }
+  const host = Constants.expoConfig?.hostUri?.split(':')[0];
+  return `http://${host ?? 'localhost'}:3000`;
+}
+
+export const API_URL = resolveBaseUrl();
+
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    public status: number,
+  ) {
+    super(message);
+  }
+}
+
+let authToken: string | null = null;
+let onUnauthorized: (() => void) | null = null;
+
+export function setAuthToken(token: string | null) {
+  authToken = token;
+}
+export function setUnauthorizedHandler(handler: () => void) {
+  onUnauthorized = handler;
+}
+
+export async function api<T>(path: string, init?: { method?: string; body?: unknown }): Promise<T> {
+  let res: Response;
+  try {
+    res = await fetch(`${API_URL}${path}`, {
+      method: init?.method ?? 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
+      },
+      body: init?.body === undefined ? undefined : JSON.stringify(init.body),
+    });
+  } catch {
+    throw new ApiError('Geen internet. Probeer het opnieuw.', 0);
+  }
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 401 && authToken) onUnauthorized?.();
+  if (!res.ok) throw new ApiError(data.error ?? 'Er ging iets mis. Probeer het opnieuw.', res.status);
+  return data as T;
+}
+
+/** The phone's own calendar day, so "today" matches what the worker sees. */
+export function today() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
