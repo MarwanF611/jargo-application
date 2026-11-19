@@ -15,6 +15,8 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/files/[name]">)
         "Content-Type": TYPES[name.split(".")[1]],
         "Cache-Control": "public, max-age=31536000, immutable",
         "Access-Control-Allow-Origin": "*",
+        "X-Content-Type-Options": "nosniff",
+        "Content-Security-Policy": "default-src 'none'; sandbox",
       },
     });
   } catch {

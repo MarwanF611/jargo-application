@@ -39,8 +39,27 @@ export async function GET(request: Request, ctx: RouteContext<"/api/company/word
   return json({ options, currentImageId: found.word.imageId });
 }
 
+/** Photos may only come from Wikimedia or from this app's own uploads. */
+function allowedImageUrl(value: string) {
+  if (/^\/api\/files\/[0-9a-f-]{36}\.(jpg|png|webp)$/.test(value)) return true;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && ["upload.wikimedia.org", "thumb.wikimedia.org"].includes(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
+/** The real file type from the first bytes, not from what the sender claims. */
+function sniffImage(bytes: Buffer): "jpg" | "png" | "webp" | null {
+  if (bytes.length > 12 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return "jpg";
+  if (bytes.length > 12 && bytes.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return "png";
+  if (bytes.length > 12 && bytes.subarray(0, 4).toString("latin1") === "RIFF" && bytes.subarray(8, 12).toString("latin1") === "WEBP") return "webp";
+  return null;
+}
+
 const Choose = z.object({
-  url: z.string().url(),
+  url: z.string().max(2000).refine(allowedImageUrl, "Deze foto-link is niet toegestaan."),
   source: z.enum(["wikipedia", "wikimedia", "upload"]),
   pageUrl: z.string().nullable().optional(),
   credit: z.string().nullable().optional(),
@@ -60,11 +79,12 @@ export async function POST(request: Request, ctx: RouteContext<"/api/company/wor
     const file = (await request.formData()).get("file");
     if (!(file instanceof File) || file.size === 0) return fail("Kies een foto.");
     if (file.size > 5 * 1024 * 1024) return fail("Deze foto is te groot (max 5 MB).");
-    const ext = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }[file.type];
+    const bytes = Buffer.from(await file.arrayBuffer());
+    const ext = sniffImage(bytes);
     if (!ext) return fail("Gebruik een JPG-, PNG- of WebP-foto.");
     await mkdir(UPLOAD_DIR, { recursive: true });
     const name = `${crypto.randomUUID()}.${ext}`;
-    await writeFile(path.join(UPLOAD_DIR, name), Buffer.from(await file.arrayBuffer()));
+    await writeFile(path.join(UPLOAD_DIR, name), bytes);
     image = await saveImage(word.term, {
       url: `/api/files/${name}`,
       source: "upload",

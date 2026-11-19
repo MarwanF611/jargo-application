@@ -27,10 +27,12 @@ Je hebt Node.js 20+ nodig.
 ```bash
 cd web
 npm install
-cp .env.example .env.local   # vul JARGO_SECRET in (lange willekeurige tekst)
-npx drizzle-kit push         # maakt de database data/jargo.db aan
-npm run dev                  # http://localhost:3000
+npm run dev     # http://localhost:3000
 ```
+
+Meer is er niet nodig. `npm run dev` maakt bij de eerste keer zelf de database, de map `data/` en een **eigen, privé `JARGO_SECRET`** in `web/.env.local` (die blijft op jouw computer en staat nooit in git). Registreer daarna een bedrijf op http://localhost:3000/register.
+
+> Een nieuw geheim of een andere database nodig? Verwijder `web/.env.local` en `web/data/` en start opnieuw. Op een echte server zet je `JARGO_SECRET` zelf (minstens 32 willekeurige tekens, bv. `openssl rand -hex 32`) en gebruik je HTTPS.
 
 Vertalingen: zet `OPENROUTER_API_KEY` (of `ANTHROPIC_API_KEY`) in `web/.env.local`. Met `JARGO_AI_MODEL` kies je het model; standaard is dat `anthropic/claude-opus-5.5`, en daarvoor heb je tegoed op OpenRouter nodig. Een gratis model (bv. `nvidia/nemotron-3.5-super-vl:free`) werkt ook, maar vertaalt Somalisch slecht. Zonder key werkt alles, maar zonder vertalingen en voorbeeldzinnen. Klik daarna in een les op **Opnieuw proberen** om bestaande woorden alsnog te vertalen.
 
@@ -50,6 +52,15 @@ npx expo start
 
 - **Op je eigen gsm**: installeer *Expo Go*, scan de QR-code. Zet in `mobile/.env` het adres van je computer: `EXPO_PUBLIC_API_URL=http://<wifi-ip-van-je-computer>:3000` (gsm en computer op hetzelfde wifi).
 - **In de browser**: druk `w`. Draait de server niet op poort 3000, zet dan `EXPO_PUBLIC_API_URL` in `mobile/.env.local`.
+
+## Beveiliging
+
+- Logins worden ondertekend met `JARGO_SECRET`. Het voorbeeldgeheim uit een oude `.env.example` wordt geweigerd; te korte of zwakke geheimen ook.
+- Te veel foute pogingen (wachtwoord of code) worden geblokkeerd: per account, per adres en in totaal.
+- Wachtwoorden worden met bcrypt bewaard. De sessiecookie is `HttpOnly` en `Secure` zodra de site via HTTPS draait.
+- Foto's die een bedrijf uploadt worden op de echte inhoud gecontroleerd (JPG/PNG/WebP), en foto-links mogen alleen van Wikimedia of de eigen uploads komen.
+- Beveiligingsheaders op elke pagina (`X-Frame-Options`, `nosniff`, `Referrer-Policy`, HSTS in productie).
+- Nog niet gedaan, nodig voor een echte lancering: HTTPS-hosting, een gedeelde opslag voor de pogingen-teller bij meerdere servers, en een wachtwoord-vergeten-flow.
 
 ## Ontwerpkeuzes voor mensen die weinig met technologie werken
 
