@@ -17,6 +17,7 @@ type WorkerRow = {
   code: string | null;
   activated: boolean;
   lastActiveAt: string | null;
+  level?: { key: string; label: string };
   stats?: { percent: number; wordsLearned: number; wordsTotal: number; minutesThisWeek: number; streak: number };
 };
 
@@ -84,6 +85,7 @@ export default function WorkersPage() {
                     <th className="px-6 py-3">Naam</th>
                     <th className="px-3 py-3">Taal</th>
                     <th className="px-3 py-3">Status</th>
+                    <th className="px-3 py-3">Niveau</th>
                     <th className="w-48 px-3 py-3">Voortgang</th>
                     <th className="px-3 py-3">Deze week</th>
                     <th className="px-6 py-3">Laatst actief</th>
@@ -109,6 +111,7 @@ export default function WorkersPage() {
                           <Badge tone="amber">Code: {w.code}</Badge>
                         )}
                       </td>
+                      <td className="px-3 text-muted">{w.level?.label ?? "-"}</td>
                       <td className="px-3">
                         <div className="flex items-center gap-3">
                           <Progress value={w.stats?.percent ?? 0} className="flex-1" />

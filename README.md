@@ -16,6 +16,7 @@ Werkplek-Nederlands voor medewerkers die de taal nog leren.
    - **Foto**: eerst kijken in de eigen fotobibliotheek (`images`-tabel). Staat het woord er al in, dan wordt die foto hergebruikt. Zo niet, dan zoekt de server op Wikimedia (Nederlandse/Engelse Wikipedia, daarna Commons) en bewaart de foto in de bibliotheek. Het bedrijf kan altijd een andere foto kiezen of een eigen foto uploaden.
    - **Vertaling** naar de talen van de medewerkers + voorbeeldzin + lettergrepen, via de Claude API. Ook gecachet per woord en taal: elk woord wordt maar één keer vertaald.
 5. Medewerker **oefent** in rondes van ±3 minuten: nieuwe woorden bekijken en beluisteren → "luister en kies de foto" → "wat is dit?". Foute antwoorden komen aan het einde nog eens terug.
+   De ronde past zich aan het (verborgen) niveau van de medewerker aan; bedrijven zien alleen een label zoals "Bezig" of "Vlot". Onderweg moet de medewerker ook **hardop** een woord en een zin zeggen (zie "Spreken" hieronder).
 6. Bedrijf ziet de **voortgang**: wie oefent, oefentijd per dag, dagen op rij, moeilijke woorden, wie een duwtje nodig heeft.
 
 ## Starten
@@ -53,6 +54,16 @@ npx expo start
 - **Op je eigen gsm**: installeer *Expo Go*, scan de QR-code. Zet in `mobile/.env` het adres van je computer: `EXPO_PUBLIC_API_URL=http://<wifi-ip-van-je-computer>:3000` (gsm en computer op hetzelfde wifi).
 - **In de browser**: druk `w`. Draait de server niet op poort 3000, zet dan `EXPO_PUBLIC_API_URL` in `mobile/.env.local`.
 
+## Spreken (zoals Duolingo)
+
+De medewerker tikt op de microfoon en zegt het woord of de zin. De telefoon neemt een paar seconden op, de server zet het om naar tekst (`web/src/lib/stt.ts`) en vergelijkt dat met wat er gezegd moest worden (`web/src/lib/speech-score.ts`). Groen = gehoord, rood = gemist. Na twee pogingen hoort de medewerker het juiste antwoord en gaat het verder. "Nu niet" slaat over zonder dat het als fout telt.
+
+- **Aanzetten**: zet `ELEVENLABS_API_KEY` (aanbevolen, Scribe) of `OPENAI_API_KEY` in `web/.env.local` en herstart de server. Zonder sleutel blijft de oefening zelf-beoordeeld ("Ik zei het" / "Goed") en telt die niet mee voor het niveau.
+- **Privacy**: opnames worden niet opgeslagen, niet op de server en (na de controle) ook niet op de gsm. Het gehoorde tekstje wordt niet gelogd. Wel gaat de opname naar de spraakdienst (ElevenLabs of OpenAI): vermeld dat in de privacyverklaring en teken een verwerkersovereenkomst.
+- **Kosten**: elke controle is een betaald verzoek. Er geldt een limiet van 150 controles per medewerker per uur en opnames zijn maximaal 6 s (woord) of 12 s (zin).
+- **Beperkingen**: dit controleert of de juiste woorden herkend worden, niet de klank per letter. Spraakherkenning is soms mild met een accent; een gemiste zin telt wel mee voor het verborgen niveau, maar verlaagt het woordniveau niet.
+- **Testen zonder echte dienst**: `ELEVENLABS_API_URL=http://localhost:4010` laat de server een nep-dienst gebruiken.
+
 ## Beveiliging
 
 - Logins worden ondertekend met `JARGO_SECRET`. Het voorbeeldgeheim uit een oude `.env.example` wordt geweigerd; te korte of zwakke geheimen ook.
@@ -75,6 +86,9 @@ npx expo start
 
 - `web/src/lib/db/schema.ts` — database (bedrijven, medewerkers, lessen, woorden, fotobibliotheek, vertalingen, voortgang)
 - `web/src/lib/images.ts` — fotobibliotheek + Wikimedia-zoeken
+- `web/src/lib/rating.ts`, `web/src/lib/round.ts` — het verborgen niveau en het samenstellen van een ronde
+- `web/src/lib/stt.ts`, `web/src/lib/speech-score.ts`, `web/src/app/api/worker/speech/route.ts` — spraakcontrole
+- `mobile/src/components/exercises/` — de oefentypes (kiezen, koppelen, spellen, spreken …)
 - `web/src/lib/ai.ts` — vertalingen via Claude (`claude-opus-5-5`, aanpasbaar met `JARGO_AI_MODEL`)
 - `web/src/lib/processing.ts` — achtergrondtaak die foto's en vertalingen aanvult
 - `web/src/app/api/worker/*` — API voor de app (inloggen met code, lessen, sessies, voortgang)

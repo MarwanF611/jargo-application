@@ -11,7 +11,10 @@ import { InviteCard } from "@/components/invite-card";
 import { ConfirmDelete } from "@/components/confirm-delete";
 import { Avatar, Badge, Button, Card, Dialog, ErrorNote, Input, Progress, Select, Skeleton } from "@/components/ui";
 
+type Level = { key: "new" | "starter" | "growing" | "fluent" | "strong"; label: string };
+
 type Detail = {
+  level: Level;
   worker: {
     id: string;
     name: string;
@@ -81,10 +84,15 @@ export default function WorkerPage() {
         </Card>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <Tile label="Voortgang" value={`${stats.percent}%`}>
           <Progress value={stats.percent} className="mt-3" />
         </Tile>
+        <Tile
+          label="Niveau"
+          value={data.level.label}
+          sub={data.level.key === "new" ? "na een paar oefeningen weten we meer" : "past de oefeningen vanzelf aan"}
+        />
         <Tile label="Woorden gekend" value={`${stats.wordsLearned} / ${stats.wordsTotal}`} sub={`${stats.wordsSeen} al gezien`} />
         <Tile label="Deze week" value={`${stats.minutesThisWeek} min`} sub="geoefend" />
         <Tile

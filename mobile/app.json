@@ -35,7 +35,8 @@
           "imageWidth": 76
         }
       ],
-      "expo-secure-store"
+      "expo-secure-store",
+      ["expo-audio", { "microphonePermission": "Jargo gebruikt de microfoon om te horen of je het woord goed zegt. De opname wordt niet bewaard." }]
     ],
     "experiments": {
       "typedRoutes": true,

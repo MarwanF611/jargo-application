@@ -4,6 +4,8 @@ import { db, schema } from "@/lib/db";
 import { getWorker } from "@/lib/auth";
 import { json, readJson, unauthorized } from "@/lib/http";
 import { MAX_LEVEL, dayString } from "@/lib/progress";
+import { RATED_KINDS, applyResults, type AnswerResult } from "@/lib/rating";
+import { speechCheckAvailable } from "@/lib/stt";
 
 const Body = z.object({
   day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
@@ -12,8 +14,10 @@ const Body = z.object({
     .array(
       z.object({
         wordId: z.string(),
-        // null = only looked at the word card, true/false = quiz answer
+        // null = only looked at the word card (or skipped), true/false = answer
         correct: z.boolean().nullable(),
+        // which kind of exercise it was; used for the hidden rating
+        kind: z.enum(RATED_KINDS).optional(),
       }),
     )
     .max(100),
@@ -25,7 +29,11 @@ export async function POST(request: Request) {
   if (!worker) return unauthorized();
   const body = await readJson(request, Body);
   if ("error" in body) return body.error;
-  const { results, seconds } = body.data;
+  const { seconds } = body.data;
+  // Without a speech service, speaking is rated by the worker themselves. That is not
+  // reliable enough for the hidden rating or for a word's level, so it is left out.
+  const selfRatedSpeaking = !speechCheckAvailable();
+  const results = body.data.results.map((r) => (selfRatedSpeaking && r.kind === "speak" ? { ...r, correct: null } : r));
   const day = body.data.day ?? dayString(new Date());
   const now = new Date();
 
@@ -42,13 +50,30 @@ export async function POST(request: Request) {
       )
     : new Set<string>();
 
+  // Hidden rating: every real answer is a small match between the worker and the word.
+  if (valid.size > 0) {
+    const terms = await db
+      .select({ id: schema.words.id, term: schema.words.term })
+      .from(schema.words)
+      .where(inArray(schema.words.id, Array.from(valid)));
+    const termOf = new Map(terms.map((t) => [t.id, t.term]));
+    const answers: AnswerResult[] = [];
+    for (const r of results) {
+      const term = termOf.get(r.wordId);
+      if (term && r.kind && r.correct !== null) answers.push({ term, kind: r.kind, correct: r.correct });
+    }
+    await applyResults(worker.id, answers);
+  }
+
   // Combine all answers per word: one wrong answer in a round means "not yet".
   const perWord = new Map<string, { correct: number; wrong: number }>();
   for (const r of results) {
     if (!valid.has(r.wordId)) continue;
     const entry = perWord.get(r.wordId) ?? { correct: 0, wrong: 0 };
     if (r.correct === true) entry.correct++;
-    if (r.correct === false) entry.wrong++;
+    // A missed speaking exercise counts for the hidden rating but does not lower a word's level:
+    // speech recognition is strict with accents, and the worker may still know the word perfectly.
+    if (r.correct === false && r.kind !== "speak") entry.wrong++;
     perWord.set(r.wordId, entry);
   }
 

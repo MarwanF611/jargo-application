@@ -2,6 +2,7 @@ import { sql } from "drizzle-orm";
 import {
   index,
   integer,
+  real,
   primaryKey,
   sqliteTable,
   text,
@@ -191,6 +192,34 @@ export const activity = sqliteTable(
   },
   (t) => [primaryKey({ columns: [t.workerId, t.day] })],
 );
+
+/**
+ * Hidden rating per worker and skill (like a matchmaking rating in a game).
+ * Workers never see it; the server uses it to pick words and exercises that are
+ * neither too easy nor too hard. skill = overall | listen | read | speak.
+ */
+export const skillRatings = sqliteTable(
+  "skill_ratings",
+  {
+    workerId: text("worker_id")
+      .notNull()
+      .references(() => workers.id, { onDelete: "cascade" }),
+    skill: text("skill").notNull(),
+    rating: real("rating").notNull().default(1000),
+    games: integer("games").notNull().default(0),
+    updatedAt: integer("updated_at", { mode: "timestamp_ms" })
+      .notNull()
+      .default(sql`(unixepoch() * 1000)`),
+  },
+  (t) => [primaryKey({ columns: [t.workerId, t.skill] })],
+);
+
+/** How hard a word really is, learned from everybody's answers (shared across companies). */
+export const termDifficulty = sqliteTable("term_difficulty", {
+  term: text("term").primaryKey(),
+  rating: real("rating").notNull(),
+  games: integer("games").notNull().default(0),
+});
 
 export type Company = typeof companies.$inferSelect;
 export type Worker = typeof workers.$inferSelect;

@@ -4,6 +4,9 @@ import { after } from "next/server";
 import { getWorker } from "@/lib/auth";
 import { healCompany } from "@/lib/processing";
 import { json, notFound, unauthorized } from "@/lib/http";
+import { getDifficulties, getRatings } from "@/lib/rating";
+import { planRound } from "@/lib/round";
+import { speechCheckAvailable } from "@/lib/stt";
 import { distractorPool, lessonWordsForWorker } from "@/lib/worker-data";
 
 export async function GET(request: Request, ctx: RouteContext<"/api/worker/lessons/[id]">) {
@@ -16,13 +19,20 @@ export async function GET(request: Request, ctx: RouteContext<"/api/worker/lesso
   });
   if (!lesson) return notFound();
 
-  const [words, extra] = await Promise.all([
+  const [words, extra, ratings] = await Promise.all([
     lessonWordsForWorker(request, worker, id),
     distractorPool(request, worker, id),
+    getRatings(worker.id),
   ]);
+  const difficulty = await getDifficulties(Array.from(new Set([...words, ...extra].map((w) => w.term))));
+  // The round is planned here, from the worker's hidden rating. The phone never sees the rating.
+  const plan = planRound({ words, extra, ratings, difficulty });
   return json({
     lesson: { id: lesson.id, title: lesson.title, description: lesson.description, icon: lesson.icon },
     words,
     extra,
+    plan,
+    // When off, the app lets workers rate their own speaking instead of recording.
+    features: { speechCheck: speechCheckAvailable() },
   });
 }

@@ -1,5 +1,5 @@
 import { after } from "next/server";
-import { asc, eq } from "drizzle-orm";
+import { and, asc, eq, inArray } from "drizzle-orm";
 import { z } from "zod";
 import { db, schema } from "@/lib/db";
 import { getCompany } from "@/lib/auth";
@@ -8,6 +8,7 @@ import { json, readJson, unauthorized } from "@/lib/http";
 import { LANGUAGE_CODES } from "@/lib/languages";
 import { processCompany } from "@/lib/processing";
 import { statsForWorkers } from "@/lib/progress";
+import { levelBand } from "@/lib/rating";
 
 export async function GET() {
   const company = await getCompany();
@@ -21,8 +22,17 @@ export async function GET() {
     company.id,
     workers.map((w) => w.id),
   );
+  // Hidden rating -> only a coarse label for managers; the number itself never leaves the server.
+  const overall = workers.length
+    ? await db
+        .select()
+        .from(schema.skillRatings)
+        .where(and(inArray(schema.skillRatings.workerId, workers.map((w) => w.id)), eq(schema.skillRatings.skill, "overall")))
+    : [];
+  const ratingOf = new Map(overall.map((r) => [r.workerId, r]));
   return json({
     workers: workers.map((w) => ({
+      level: levelBand(ratingOf.get(w.id)?.rating ?? 1000, ratingOf.get(w.id)?.games ?? 0),
       id: w.id,
       name: w.name,
       language: w.language,

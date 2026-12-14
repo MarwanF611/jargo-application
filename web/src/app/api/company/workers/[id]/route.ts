@@ -8,6 +8,7 @@ import { json, notFound, readJson, unauthorized } from "@/lib/http";
 import { LANGUAGE_CODES } from "@/lib/languages";
 import { processCompany } from "@/lib/processing";
 import { dayString, lastNDays, lessonProgressForWorker, statsForWorkers } from "@/lib/progress";
+import { getRatings, levelBand } from "@/lib/rating";
 
 async function load(id: string) {
   const company = await getCompany();
@@ -53,7 +54,10 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/company/workers
   ]);
 
   const byDay = new Map(activity.map((a) => [a.day, a]));
+  const ratings = await getRatings(worker.id);
   return json({
+    // A coarse label only. The hidden rating itself is never sent to anyone.
+    level: levelBand(ratings.overall.rating, ratings.overall.games),
     worker: {
       id: worker.id,
       name: worker.name,

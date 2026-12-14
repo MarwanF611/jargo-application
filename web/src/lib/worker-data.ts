@@ -21,6 +21,7 @@ export async function lessonWordsForWorker(request: Request, worker: Worker, les
       syllables: schema.termInfo.syllables,
       exampleNl: schema.termInfo.exampleNl,
       level: schema.wordProgress.level,
+      lastSeenAt: schema.wordProgress.lastSeenAt,
     })
     .from(schema.words)
     .leftJoin(schema.images, eq(schema.images.id, schema.words.imageId))
@@ -40,12 +41,14 @@ export async function lessonWordsForWorker(request: Request, worker: Worker, les
   return rows.map((r) => ({
     id: r.id,
     dutch: r.dutch,
+    term: r.term,
     imageUrl: absoluteUrl(request, r.imageUrl),
     syllables: r.syllables,
     exampleNl: r.exampleNl,
     translation: translations.get(r.term) ?? null,
     level: r.level ?? 0,
     seen: r.level !== null,
+    lastSeenAt: r.lastSeenAt ? r.lastSeenAt.getTime() : null,
   }));
 }
 
@@ -84,7 +87,9 @@ export async function distractorPool(request: Request, worker: Worker, lessonId:
   return rows.map((r) => ({
     id: r.id,
     dutch: r.dutch,
+    term: r.term,
     imageUrl: absoluteUrl(request, r.imageUrl),
     translation: translations.get(r.term) ?? null,
+    exampleNl: null,
   }));
 }
