@@ -5,7 +5,6 @@ import { db, schema } from "@/lib/db";
 import { startCompanySession } from "@/lib/auth";
 import { fail, json, readJson } from "@/lib/http";
 import { addFailure, blockedFor, clientIp, tooMany } from "@/lib/rate-limit";
-import { seedStarterLesson } from "@/lib/starter";
 
 const Body = z.object({
   companyName: z.string().trim().min(2, "Vul de naam van je bedrijf in."),
@@ -34,7 +33,6 @@ export async function POST(request: Request) {
     .values({ name: companyName, email, passwordHash: await bcrypt.hash(password, 10) })
     .returning({ id: schema.companies.id, name: schema.companies.name, email: schema.companies.email });
 
-  await seedStarterLesson(company.id);
   await startCompanySession(company.id);
   return json({ company }, { status: 201 });
 }

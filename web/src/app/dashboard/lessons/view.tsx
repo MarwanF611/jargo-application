@@ -8,7 +8,8 @@ import { api, useApi } from "@/lib/client";
 import { LESSON_ICONS } from "@/lib/constants";
 import { PageHeader } from "@/components/dashboard-shell";
 import { LessonIcon } from "@/components/lesson-icon";
-import { Button, Card, Dialog, EmptyState, ErrorNote, Input, Skeleton, cx } from "@/components/ui";
+import { StandardCourses } from "@/components/standard-courses";
+import { Badge, Button, Card, Dialog, EmptyState, ErrorNote, Input, Skeleton, cx } from "@/components/ui";
 
 type LessonRow = {
   id: string;
@@ -18,10 +19,12 @@ type LessonRow = {
   wordCount: number;
   pending: number;
   preview: string | null;
+  published: boolean;
+  standardKey: string | null;
 };
 
 export function LessonsView() {
-  const { data } = useApi<{ lessons: LessonRow[] }>("/api/company/lessons", {
+  const { data, reload } = useApi<{ lessons: LessonRow[] }>("/api/company/lessons", {
     pollMs: 4000,
     pollWhile: (d) => d.lessons.some((l) => l.pending > 0),
   });
@@ -31,7 +34,7 @@ export function LessonsView() {
     <>
       <PageHeader
         title="Lessen & woorden"
-        text="Elke les is een lijst woorden rond één thema. Je medewerkers zien alle lessen."
+        text="Elke les is een lijst woorden rond één thema. Je medewerkers zien alleen de lessen die online staan."
         action={
           <Button size="lg" icon={<Plus className="size-5" />} onClick={() => setCreating(true)}>
             Nieuwe les
@@ -49,7 +52,7 @@ export function LessonsView() {
           <EmptyState
             icon={<BookOpen className="size-7" />}
             title="Nog geen lessen"
-            text="Maak een les, bijvoorbeeld 'Magazijn' of 'Schoonmaak', en upload de woorden."
+            text="Zet hieronder een standaardcursus online, of maak zelf een les en upload de woorden."
             action={<Button onClick={() => setCreating(true)}>Nieuwe les</Button>}
           />
         </Card>
@@ -59,7 +62,10 @@ export function LessonsView() {
             <li key={l.id}>
               <Link
                 href={`/dashboard/lessons/${l.id}`}
-                className="press group block overflow-hidden rounded-[var(--radius-card)] border border-line bg-white shadow-card hover:border-green-400"
+                className={cx(
+                  "press group block overflow-hidden rounded-[var(--radius-card)] border border-line bg-white shadow-card hover:border-green-400",
+                  !l.published && "opacity-70",
+                )}
               >
                 <div className="relative aspect-[16/9] bg-green-50">
                   {l.preview ? (
@@ -75,7 +81,12 @@ export function LessonsView() {
                   </span>
                 </div>
                 <div className="p-5">
-                  <h2 className="text-lg font-bold group-hover:text-green-700">{l.title}</h2>
+                  <div className="flex items-start justify-between gap-2">
+                    <h2 className="text-lg font-bold group-hover:text-green-700">{l.title}</h2>
+                    <Badge tone={l.published ? "green" : "neutral"} className="mt-1 shrink-0">
+                      {l.published ? "Online" : "Offline"}
+                    </Badge>
+                  </div>
                   <p className="mt-1 flex items-center gap-2 text-sm text-muted">
                     {l.wordCount} {l.wordCount === 1 ? "woord" : "woorden"}
                     {l.pending > 0 && (
@@ -90,6 +101,7 @@ export function LessonsView() {
           ))}
         </ul>
       )}
+      <StandardCourses onChange={reload} />
       <NewLessonDialog open={creating} onClose={() => setCreating(false)} />
     </>
   );

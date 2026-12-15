@@ -15,7 +15,7 @@ export async function GET(request: Request, ctx: RouteContext<"/api/worker/lesso
   after(() => healCompany(worker.companyId));
   const { id } = await ctx.params;
   const lesson = await db.query.lessons.findFirst({
-    where: and(eq(schema.lessons.id, id), eq(schema.lessons.companyId, worker.companyId)),
+    where: and(eq(schema.lessons.id, id), eq(schema.lessons.companyId, worker.companyId), eq(schema.lessons.published, true)),
   });
   if (!lesson) return notFound();
 

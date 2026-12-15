@@ -25,6 +25,8 @@ export const companies = sqliteTable("companies", {
   name: text("name").notNull(),
   email: text("email").notNull().unique(),
   passwordHash: text("password_hash").notNull(),
+  /** When the company picked its standard courses (onboarding). Null = not yet. */
+  coursesChosenAt: integer("courses_chosen_at", { mode: "timestamp_ms" }),
   createdAt: createdAt(),
 });
 
@@ -63,6 +65,10 @@ export const lessons = sqliteTable(
     description: text("description"),
     icon: text("icon").notNull().default("book"),
     sortOrder: integer("sort_order").notNull().default(0),
+    /** Only published (online) lessons are shown to workers. */
+    published: integer("published", { mode: "boolean" }).notNull().default(true),
+    /** Set when the lesson was made from a standard course (e.g. "magazijn"). */
+    standardKey: text("standard_key"),
     createdAt: createdAt(),
   },
   (t) => [index("lessons_company_idx").on(t.companyId)],

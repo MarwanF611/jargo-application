@@ -15,6 +15,8 @@ export async function GET() {
       title: schema.lessons.title,
       description: schema.lessons.description,
       icon: schema.lessons.icon,
+      published: schema.lessons.published,
+      standardKey: schema.lessons.standardKey,
       createdAt: schema.lessons.createdAt,
       wordCount: sql<number>`count(${schema.words.id})`,
       pending: sql<number>`sum(case when ${schema.words.status} = 'pending' then 1 else 0 end)`,

@@ -1,4 +1,4 @@
-import { asc, eq, sql } from "drizzle-orm";
+import { and, asc, eq, sql } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { after } from "next/server";
 import { getWorker } from "@/lib/auth";
@@ -26,7 +26,7 @@ export async function GET(request: Request) {
         imageUrl: sql<string | null>`(select i.url from ${schema.words} w join ${schema.images} i on i.id = w.image_id where w.lesson_id = "lessons"."id" order by w.sort_order limit 1)`,
       })
       .from(schema.lessons)
-      .where(eq(schema.lessons.companyId, worker.companyId))
+      .where(and(eq(schema.lessons.companyId, worker.companyId), eq(schema.lessons.published, true)))
       .orderBy(asc(schema.lessons.sortOrder), asc(schema.lessons.createdAt)),
     statsForWorkers(worker.companyId, [worker.id], today),
     lessonProgressForWorker(worker.id, worker.companyId),

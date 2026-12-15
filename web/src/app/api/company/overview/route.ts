@@ -1,4 +1,4 @@
-import { asc, eq, sql } from "drizzle-orm";
+import { and, asc, eq, sql } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { getCompany } from "@/lib/auth";
 import { json, unauthorized } from "@/lib/http";
@@ -14,8 +14,12 @@ export async function GET() {
       where: eq(schema.workers.companyId, company.id),
       orderBy: asc(schema.workers.name),
     }),
-    db.query.lessons.findMany({ where: eq(schema.lessons.companyId, company.id) }),
-    db.select({ words: sql<number>`count(*)` }).from(schema.words).where(eq(schema.words.companyId, company.id)),
+    db.query.lessons.findMany({ where: and(eq(schema.lessons.companyId, company.id), eq(schema.lessons.published, true)) }),
+    db
+      .select({ words: sql<number>`count(*)` })
+      .from(schema.words)
+      .innerJoin(schema.lessons, eq(schema.lessons.id, schema.words.lessonId))
+      .where(and(eq(schema.words.companyId, company.id), eq(schema.lessons.published, true))),
   ]);
   const stats = await statsForWorkers(
     company.id,

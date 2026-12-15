@@ -1,4 +1,4 @@
-import { AlertTriangle, BookOpen, Box, ClipboardList, Heart, Shield, Sparkles, Truck, Users, Wrench } from "lucide-react";
+import { AlertTriangle, BookOpen, Box, ClipboardList, Factory, HardHat, Heart, Shield, Sparkles, Truck, Users, Utensils, Wrench } from "lucide-react";
 import type { LessonIcon as IconName } from "@/lib/constants";
 
 export const LESSON_ICON_MAP: Record<IconName, typeof BookOpen> = {
@@ -12,6 +12,9 @@ export const LESSON_ICON_MAP: Record<IconName, typeof BookOpen> = {
   clipboard: ClipboardList,
   alert: AlertTriangle,
   heart: Heart,
+  utensils: Utensils,
+  hardhat: HardHat,
+  factory: Factory,
 };
 
 export function LessonIcon({ name, className }: { name: string; className?: string }) {

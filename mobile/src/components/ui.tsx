@@ -211,6 +211,9 @@ export const LESSON_ICONS: Record<string, IconName> = {
   clipboard: 'clipboard',
   alert: 'warning',
   heart: 'heart',
+  utensils: 'restaurant',
+  hardhat: 'hammer',
+  factory: 'business',
 };
 
 const styles = StyleSheet.create({

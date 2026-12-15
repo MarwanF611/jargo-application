@@ -54,7 +54,8 @@ export async function statsForWorkers(companyId: string, workerIds: string[], to
     db
       .select({ total: sql<number>`count(*)` })
       .from(schema.words)
-      .where(eq(schema.words.companyId, companyId)),
+      .innerJoin(schema.lessons, eq(schema.lessons.id, schema.words.lessonId))
+      .where(and(eq(schema.words.companyId, companyId), eq(schema.lessons.published, true))),
     db
       .select({
         workerId: schema.wordProgress.workerId,
@@ -64,7 +65,8 @@ export async function statsForWorkers(companyId: string, workerIds: string[], to
       })
       .from(schema.wordProgress)
       .innerJoin(schema.words, eq(schema.words.id, schema.wordProgress.wordId))
-      .where(inArray(schema.wordProgress.workerId, workerIds))
+      .innerJoin(schema.lessons, eq(schema.lessons.id, schema.words.lessonId))
+      .where(and(inArray(schema.wordProgress.workerId, workerIds), eq(schema.lessons.published, true)))
       .groupBy(schema.wordProgress.workerId),
     db
       .select()

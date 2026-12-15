@@ -2,7 +2,7 @@ import { and, eq, inArray, isNull, or } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { aiErrorMessage, enrichTerms } from "@/lib/ai";
 import { findImagesForTerms, libraryImages, saveImage } from "@/lib/images";
-import { STARTER_IMAGE_QUERIES } from "@/lib/starter";
+import { STANDARD_IMAGE_QUERIES } from "@/lib/standard-catalog";
 
 /**
  * Background job: makes sure every word of a company has
@@ -145,7 +145,7 @@ async function doProcess(companyId: string) {
       toFind.map((term) => ({
         term,
         dutch: dutchFor.get(term)!,
-        query: queries.get(term) ?? STARTER_IMAGE_QUERIES[term],
+        query: queries.get(term) ?? STANDARD_IMAGE_QUERIES[term],
       })),
     );
     for (const [term, candidate] of found) {

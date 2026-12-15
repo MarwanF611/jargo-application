@@ -18,7 +18,7 @@ export default function RegisterPage() {
     setError(null);
     try {
       await api("/api/auth/register", { method: "POST", json: Object.fromEntries(form) });
-      router.replace("/dashboard?welkom=1");
+      router.replace("/start");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Account maken is mislukt.");
       setLoading(false);

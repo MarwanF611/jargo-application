@@ -70,9 +70,11 @@ export async function distractorPool(request: Request, worker: Worker, lessonId:
     .select({ id: schema.words.id, dutch: schema.words.dutch, term: schema.words.term, imageUrl: schema.images.url })
     .from(schema.words)
     .innerJoin(schema.images, eq(schema.images.id, schema.words.imageId))
+    .innerJoin(schema.lessons, eq(schema.lessons.id, schema.words.lessonId))
     .where(
       and(
         eq(schema.words.companyId, worker.companyId),
+        eq(schema.lessons.published, true),
         ne(schema.words.lessonId, lessonId),
         eq(schema.words.status, "ready"),
       ),

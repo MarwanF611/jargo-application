@@ -8,7 +8,7 @@ import { api } from "@/lib/client";
 import { Logo } from "@/components/logo";
 import { cx } from "@/components/ui";
 
-type Company = { id: string; name: string; email: string };
+type Company = { id: string; name: string; email: string; coursesChosen: boolean };
 const CompanyContext = createContext<Company | null>(null);
 export const useCompany = () => useContext(CompanyContext);
 
@@ -24,7 +24,11 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     api<{ company: Company }>("/api/auth/me")
-      .then((r) => setCompany(r.company))
+      .then((r) => {
+        // New companies first pick their standard courses.
+        if (!r.company.coursesChosen) router.replace("/start");
+        else setCompany(r.company);
+      })
       .catch(() => router.replace("/login"));
   }, [router]);
 

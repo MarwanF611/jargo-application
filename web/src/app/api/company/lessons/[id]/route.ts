@@ -91,6 +91,7 @@ const Patch = z.object({
   title: z.string().trim().min(2).max(60).optional(),
   description: z.string().trim().max(160).nullable().optional(),
   icon: z.enum(LESSON_ICONS).optional(),
+  published: z.boolean().optional(),
 });
 
 export async function PATCH(request: Request, ctx: RouteContext<"/api/company/lessons/[id]">) {

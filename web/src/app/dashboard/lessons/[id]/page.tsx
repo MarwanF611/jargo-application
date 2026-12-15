@@ -25,6 +25,7 @@ import { languageInfo, languageName } from "@/lib/languages";
 import { ConfirmDelete } from "@/components/confirm-delete";
 import { FitWord } from "@/components/fit-word";
 import { LessonIcon } from "@/components/lesson-icon";
+import { PublishSwitch } from "@/components/standard-courses";
 import { Button, Card, Dialog, ErrorNote, Input, Skeleton, cx } from "@/components/ui";
 
 type WordRow = {
@@ -43,7 +44,7 @@ type WordRow = {
 };
 
 type LessonDetail = {
-  lesson: { id: string; title: string; description: string | null; icon: string };
+  lesson: { id: string; title: string; description: string | null; icon: string; published: boolean };
   languages: string[];
   processingError: string | null;
   /** Language → number of the company's words without a translation in it. */
@@ -69,6 +70,7 @@ export default function LessonPage() {
   const [dialog, setDialog] = useState<null | "edit" | "delete">(null);
   const [imageFor, setImageFor] = useState<WordRow | null>(null);
   const [retrying, setRetrying] = useState(false);
+  const [publishing, setPublishing] = useState(false);
 
   if (error) return <ErrorNote>{error}</ErrorNote>;
   if (!data) return <Skeleton className="h-96" />;
@@ -76,6 +78,13 @@ export default function LessonPage() {
   const pending = words.filter((w) => w.status === "pending").length;
   const missingImages = words.filter((w) => w.status === "ready" && !w.image).length;
   const missingLanguages = Object.keys(data.missingTranslations ?? {});
+
+  async function setPublished(published: boolean) {
+    setPublishing(true);
+    await api(`/api/company/lessons/${lesson.id}`, { method: "PATCH", json: { published } }).catch(() => undefined);
+    await reload();
+    setPublishing(false);
+  }
 
   async function retry() {
     setRetrying(true);
@@ -101,6 +110,12 @@ export default function LessonPage() {
             {words.length} {words.length === 1 ? "woord" : "woorden"}
           </p>
         </div>
+        <PublishSwitch
+          published={lesson.published}
+          busy={publishing}
+          label="Les online voor medewerkers"
+          onChange={setPublished}
+        />
         <Button variant="secondary" icon={<Pencil className="size-4" />} onClick={() => setDialog("edit")}>
           Wijzigen
         </Button>
@@ -108,6 +123,12 @@ export default function LessonPage() {
           <Trash2 className="size-4" />
         </Button>
       </div>
+
+      {!lesson.published && (
+        <p className="mb-5 rounded-2xl bg-[#eef2f1] px-5 py-3 text-sm text-muted">
+          Deze les staat offline: je medewerkers zien hem niet. Zet hem online wanneer hij klaar is.
+        </p>
+      )}
 
       <AddWords lessonId={lesson.id} onAdded={reload} startOpen={words.length === 0} />
 
