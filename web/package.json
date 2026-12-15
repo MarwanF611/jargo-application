@@ -8,7 +8,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "audio:export": "tsx --env-file=.env.local scripts/audio/export-texts.mts",
+    "audio:import": "tsx --env-file=.env.local scripts/audio/import-clips.mts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.6.0",

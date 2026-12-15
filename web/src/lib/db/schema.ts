@@ -227,6 +227,21 @@ export const termDifficulty = sqliteTable("term_difficulty", {
   games: integer("games").notNull().default(0),
 });
 
+/**
+ * Recorded or pre-generated speech for a word or sentence, shared by every company.
+ * The phone plays this instead of the phone's own robot voice when it exists.
+ * `key` is the text in audioKey() form, so "Reachtruck." and "reachtruck" share one clip.
+ */
+export const audioClips = sqliteTable("audio_clips", {
+  key: text("key").primaryKey(),
+  text: text("text").notNull(),
+  /** A file name in data/audio (served by /api/files/audio/…), or a full https URL (R2, Supabase…). */
+  file: text("file").notNull(),
+  /** Which voice made it, e.g. "babbeldoos-antwerpen-1". Lets a new voice replace an old one. */
+  voice: text("voice"),
+  createdAt: createdAt(),
+});
+
 export type Company = typeof companies.$inferSelect;
 export type Worker = typeof workers.$inferSelect;
 export type Lesson = typeof lessons.$inferSelect;

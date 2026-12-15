@@ -1,6 +1,7 @@
 import Constants from 'expo-constants';
 import { File } from 'expo-file-system';
 import { Platform } from 'react-native';
+import { rememberClips } from './speech';
 
 /**
  * Base URL of the Jargo server. Set EXPO_PUBLIC_API_URL in mobile/.env for a fixed address.
@@ -56,6 +57,8 @@ export async function api<T>(path: string, init?: { method?: string; body?: unkn
   const data = await res.json().catch(() => ({}));
   if (res.status === 401 && authToken) onUnauthorized?.();
   if (!res.ok) throw new ApiError(data.error ?? 'Er ging iets mis. Probeer het opnieuw.', res.status);
+  // Lessons and progress send pre-made voice clips along; speak() plays those when it can.
+  if (data && typeof data === 'object' && 'audio' in data) rememberClips(data.audio);
   return data as T;
 }
 
