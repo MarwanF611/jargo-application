@@ -21,6 +21,7 @@ type LessonRow = {
   preview: string | null;
   published: boolean;
   standardKey: string | null;
+  standard: boolean;
 };
 
 export function LessonsView() {
@@ -29,6 +30,8 @@ export function LessonsView() {
     pollWhile: (d) => d.lessons.some((l) => l.pending > 0),
   });
   const [creating, setCreating] = useState(false);
+  // Standard courses are managed per sector below; this grid shows the company's own lessons.
+  const own = data?.lessons.filter((l) => !l.standard) ?? [];
 
   return (
     <>
@@ -41,24 +44,25 @@ export function LessonsView() {
           </Button>
         }
       />
+      <h2 className="mb-4 text-xl font-extrabold text-navy-900">Eigen lessen</h2>
       {!data ? (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 3 }, (_, i) => (
             <Skeleton key={i} className="h-64" />
           ))}
         </div>
-      ) : data.lessons.length === 0 ? (
+      ) : own.length === 0 ? (
         <Card>
           <EmptyState
             icon={<BookOpen className="size-7" />}
-            title="Nog geen lessen"
-            text="Zet hieronder een standaardcursus online, of maak zelf een les en upload de woorden."
+            title="Nog geen eigen lessen"
+            text="Maak een les met woorden van jullie eigen werkplek. Of gebruik hieronder de standaardcursussen."
             action={<Button onClick={() => setCreating(true)}>Nieuwe les</Button>}
           />
         </Card>
       ) : (
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {data.lessons.map((l) => (
+          {own.map((l) => (
             <li key={l.id}>
               <Link
                 href={`/dashboard/lessons/${l.id}`}

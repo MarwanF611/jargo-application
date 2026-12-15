@@ -4,6 +4,7 @@ import { db, schema } from "@/lib/db";
 import { getCompany } from "@/lib/auth";
 import { LESSON_ICONS } from "@/lib/constants";
 import { json, readJson, unauthorized } from "@/lib/http";
+import { isStandardLesson } from "@/lib/standard-courses";
 
 export async function GET() {
   const company = await getCompany();
@@ -29,7 +30,7 @@ export async function GET() {
     .orderBy(asc(schema.lessons.sortOrder), asc(schema.lessons.createdAt));
 
   return json({
-    lessons: lessons.map((l) => ({ ...l, wordCount: Number(l.wordCount), pending: Number(l.pending ?? 0) })),
+    lessons: lessons.map((l) => ({ ...l, standard: isStandardLesson(l.standardKey), wordCount: Number(l.wordCount), pending: Number(l.pending ?? 0) })),
   });
 }
 

@@ -1,11 +1,16 @@
 import { after } from "next/server";
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq, inArray, isNotNull, sql } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { normalizeTerm } from "@/lib/images";
 import { processCompany } from "@/lib/processing";
-import { STANDARD_COURSES } from "@/lib/standard-catalog";
+import { SECTORS, STANDARD_COURSES } from "@/lib/standard-catalog";
 
-/** The catalog, with what this company did with each course. */
+const KNOWN = new Set(STANDARD_COURSES.map((c) => c.key));
+
+/** True when a lesson came from a standard course that is still in the catalog. */
+export const isStandardLesson = (standardKey: string | null) => standardKey !== null && KNOWN.has(standardKey);
+
+/** The catalog per sector, with what this company did with each course. */
 export async function standardCoursesFor(companyId: string) {
   const lessons = await db
     .select({
@@ -15,65 +20,97 @@ export async function standardCoursesFor(companyId: string) {
       wordCount: sql<number>`(select count(*) from ${schema.words} w where w.lesson_id = "lessons"."id")`,
     })
     .from(schema.lessons)
-    .where(and(eq(schema.lessons.companyId, companyId), sql`${schema.lessons.standardKey} is not null`));
+    .where(and(eq(schema.lessons.companyId, companyId), isNotNull(schema.lessons.standardKey)));
   const byKey = new Map(lessons.map((l) => [l.standardKey, l]));
-  return STANDARD_COURSES.map((c) => {
-    const lesson = byKey.get(c.key);
+  return SECTORS.map((s) => {
+    const courses = s.courses.map((c) => {
+      const lesson = byKey.get(c.key);
+      return {
+        key: c.key,
+        title: c.title,
+        sample: c.words.slice(0, 4).map(([dutch]) => dutch),
+        wordCount: lesson ? Number(lesson.wordCount) : c.words.length,
+        lessonId: lesson?.id ?? null,
+        status: !lesson ? ("available" as const) : lesson.published ? ("online" as const) : ("offline" as const),
+      };
+    });
     return {
-      key: c.key,
-      title: c.title,
-      description: c.description,
-      icon: c.icon,
-      sample: c.words.slice(0, 4).map(([dutch]) => dutch),
-      wordCount: lesson ? Number(lesson.wordCount) : c.words.length,
-      lessonId: lesson?.id ?? null,
-      status: !lesson ? ("available" as const) : lesson.published ? ("online" as const) : ("offline" as const),
+      key: s.key,
+      title: s.title,
+      description: s.description,
+      icon: s.icon,
+      online: courses.filter((c) => c.status === "online").length,
+      courses,
     };
   });
 }
 
 /**
- * Puts a standard course online or offline for a company. The first time it
- * goes online, the course is copied into the company as a lesson.
+ * Puts standard courses online or offline for a company. The first time a
+ * course goes online, it is copied into the company as a lesson.
  */
-export async function setStandardCourse(companyId: string, key: string, published: boolean) {
-  const course = STANDARD_COURSES.find((c) => c.key === key);
-  if (!course) return null;
+export async function setStandardCourses(companyId: string, keys: string[], published: boolean) {
+  const wanted = STANDARD_COURSES.filter((c) => keys.includes(c.key));
+  if (wanted.length === 0) return;
 
-  const existing = await db.query.lessons.findFirst({
-    where: and(eq(schema.lessons.companyId, companyId), eq(schema.lessons.standardKey, key)),
-  });
-  if (existing) {
-    await db.update(schema.lessons).set({ published }).where(eq(schema.lessons.id, existing.id));
-    return existing.id;
+  const existing = await db
+    .select({ id: schema.lessons.id, standardKey: schema.lessons.standardKey })
+    .from(schema.lessons)
+    .where(
+      and(
+        eq(schema.lessons.companyId, companyId),
+        inArray(
+          schema.lessons.standardKey,
+          wanted.map((c) => c.key),
+        ),
+      ),
+    );
+  if (existing.length) {
+    await db
+      .update(schema.lessons)
+      .set({ published })
+      .where(
+        inArray(
+          schema.lessons.id,
+          existing.map((l) => l.id),
+        ),
+      );
   }
-  if (!published) return null;
+  if (!published) return;
+
+  const have = new Set(existing.map((l) => l.standardKey));
+  const missing = wanted.filter((c) => !have.has(c.key));
+  if (missing.length === 0) return;
 
   const [{ count }] = await db
     .select({ count: sql<number>`count(*)` })
     .from(schema.lessons)
     .where(eq(schema.lessons.companyId, companyId));
-  const [lesson] = await db
+  const lessons = await db
     .insert(schema.lessons)
-    .values({
-      companyId,
-      title: course.title,
-      description: course.description,
-      icon: course.icon,
-      sortOrder: Number(count),
-      standardKey: course.key,
-      published: true,
-    })
-    .returning();
+    .values(
+      missing.map((c, i) => ({
+        companyId,
+        title: c.title,
+        description: c.description,
+        icon: c.icon,
+        sortOrder: Number(count) + i,
+        standardKey: c.key,
+        published: true,
+      })),
+    )
+    .returning({ id: schema.lessons.id, standardKey: schema.lessons.standardKey });
+  const lessonFor = new Map(lessons.map((l) => [l.standardKey, l.id]));
   await db.insert(schema.words).values(
-    course.words.map(([dutch], i) => ({
-      lessonId: lesson.id,
-      companyId,
-      dutch,
-      term: normalizeTerm(dutch),
-      sortOrder: i,
-    })),
+    missing.flatMap((c) =>
+      c.words.map(([dutch], i) => ({
+        lessonId: lessonFor.get(c.key)!,
+        companyId,
+        dutch,
+        term: normalizeTerm(dutch),
+        sortOrder: i,
+      })),
+    ),
   );
   after(() => processCompany(companyId));
-  return lesson.id;
 }
