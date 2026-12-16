@@ -3,11 +3,18 @@ import { db, schema } from "@/lib/db";
 import { companyTranslationMap } from "@/lib/translations";
 import type { Worker } from "@/lib/db/schema";
 
-/** Makes "/api/files/x.jpg" absolute so the phone can load it. */
+/**
+ * Makes "/api/files/x.jpg" absolute so the phone can load it.
+ * Uses the address the phone itself called (Host header), not request.url: with
+ * `next dev -H 0.0.0.0` that is "http://0.0.0.0:3000", which a phone cannot open.
+ */
 export function absoluteUrl(request: Request, url: string | null | undefined) {
   if (!url) return null;
   if (/^https?:\/\//.test(url)) return url;
-  return new URL(url, request.url).toString();
+  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+  const proto = request.headers.get("x-forwarded-proto")?.split(",")[0].trim() ?? new URL(request.url).protocol.replace(":", "");
+  const base = host && /^[\w.\-\[\]:]+$/.test(host) ? `${proto}://${host}` : request.url;
+  return new URL(url, base).toString();
 }
 
 /** Ready words of a lesson with picture, translation and the worker's level. */

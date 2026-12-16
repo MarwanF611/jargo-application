@@ -1,5 +1,6 @@
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import * as Speech from 'expo-speech';
+import { API_URL } from './api';
 import { storage } from './storage';
 
 /**
@@ -36,11 +37,25 @@ function clipKey(text: string) {
 
 const clips = new Map<string, string>();
 
+/** A clip on "localhost" or "0.0.0.0" means the server's own address: use the one the app talks to. */
+function reachable(url: string) {
+  try {
+    const u = new URL(url);
+    if (!/^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/.test(u.hostname)) return url;
+    const api = new URL(API_URL);
+    u.protocol = api.protocol;
+    u.host = api.host;
+    return u.toString();
+  } catch {
+    return url;
+  }
+}
+
 /** Remembers the clips the server sent along ({ key: url }). Called for every API answer. */
 export function rememberClips(audio: unknown) {
   if (!audio || typeof audio !== 'object') return;
   for (const [key, url] of Object.entries(audio as Record<string, unknown>)) {
-    if (typeof url === 'string' && /^https?:\/\//.test(url)) clips.set(key, url);
+    if (typeof url === 'string' && /^https?:\/\//.test(url)) clips.set(key, reachable(url));
   }
 }
 
