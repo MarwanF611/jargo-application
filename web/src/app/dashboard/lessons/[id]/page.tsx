@@ -589,7 +589,7 @@ function AddWords({ lessonId, onAdded, startOpen }: { lessonId: string; onAdded:
   );
 }
 
-type Option = { url: string; source: "wikipedia" | "wikimedia" | "upload"; pageUrl: string | null; credit: string | null; license: string | null };
+type Option = { url: string; source: "wikipedia" | "wikimedia" | "pixabay" | "upload"; pageUrl: string | null; credit: string | null; license: string | null };
 
 function ImagePicker({ word, onClose, onSaved }: { word: WordRow | null; onClose: () => void; onSaved: () => void }) {
   const [options, setOptions] = useState<Option[] | null>(null);
@@ -721,7 +721,7 @@ function ImagePicker({ word, onClose, onSaved }: { word: WordRow | null; onClose
           })}
         </ul>
       )}
-      <p className="mt-4 text-xs text-muted">Foto&apos;s van Wikimedia Commons, vrij te gebruiken met naamsvermelding.</p>
+      <p className="mt-4 text-xs text-muted">Foto&apos;s van Pixabay en Wikimedia Commons, vrij te gebruiken met naamsvermelding.</p>
     </Dialog>
   );
 }

@@ -7,6 +7,7 @@ import { getCompany } from "@/lib/auth";
 import { fail, json, notFound, unauthorized } from "@/lib/http";
 import { saveImage, searchImages } from "@/lib/images";
 import { UPLOAD_DIR } from "@/lib/uploads";
+import { isPixabayUrl, storePixabayImage } from "@/lib/pixabay";
 
 
 async function loadWord(id: string) {
@@ -39,9 +40,10 @@ export async function GET(request: Request, ctx: RouteContext<"/api/company/word
   return json({ options, currentImageId: found.word.imageId });
 }
 
-/** Photos may only come from Wikimedia or from this app's own uploads. */
+/** Photos may only come from Wikimedia, Pixabay or this app's own uploads. */
 function allowedImageUrl(value: string) {
   if (/^\/api\/files\/[0-9a-f-]{36}\.(jpg|png|webp)$/.test(value)) return true;
+  if (isPixabayUrl(value)) return true;
   try {
     const url = new URL(value);
     return url.protocol === "https:" && ["upload.wikimedia.org", "thumb.wikimedia.org"].includes(url.hostname);
@@ -60,7 +62,7 @@ function sniffImage(bytes: Buffer): "jpg" | "png" | "webp" | null {
 
 const Choose = z.object({
   url: z.string().max(2000).refine(allowedImageUrl, "Deze foto-link is niet toegestaan."),
-  source: z.enum(["wikipedia", "wikimedia", "upload"]),
+  source: z.enum(["wikipedia", "wikimedia", "pixabay", "upload"]),
   pageUrl: z.string().nullable().optional(),
   credit: z.string().nullable().optional(),
   license: z.string().nullable().optional(),
@@ -102,10 +104,19 @@ export async function POST(request: Request, ctx: RouteContext<"/api/company/wor
     const existing = await db.query.images.findFirst({
       where: and(eq(schema.images.term, word.term), eq(schema.images.url, body.url)),
     });
+    // Pixabay doesn't allow hotlinking: keep our own copy.
+    let url = body.url;
+    if (!existing && isPixabayUrl(url)) {
+      try {
+        url = await storePixabayImage(url);
+      } catch {
+        return fail("Deze foto kon niet worden opgehaald. Kies een andere.");
+      }
+    }
     image =
       existing ??
       (await saveImage(word.term, {
-        url: body.url,
+        url,
         source: body.source,
         pageUrl: body.pageUrl ?? null,
         credit: body.credit ?? null,

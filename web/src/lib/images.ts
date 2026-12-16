@@ -1,5 +1,6 @@
 import { asc, eq, inArray } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
+import { PIXABAY_LICENSE, pixabayEnabled, pixabaySearch, storePixabayImage } from "@/lib/pixabay";
 
 /**
  * Finds pictures for words.
@@ -8,6 +9,8 @@ import { db, schema } from "@/lib/db";
  * 2. Otherwise search Wikimedia (no API key needed), save the result in the
  *    library and use it. The next time any company uploads the same word, the
  *    saved picture is used and no search happens.
+ *
+ * With PIXABAY_API_KEY set, Pixabay is tried first (fast, clear stock photos).
  *
  * Wikimedia rate-limits anonymous clients, so every request goes through one
  * throttled queue and lookups are batched (up to 50 titles per request).
@@ -22,7 +25,7 @@ const BATCH = 50;
 
 export type ImageCandidate = {
   url: string;
-  source: "wikipedia" | "wikimedia";
+  source: "wikipedia" | "wikimedia" | "pixabay";
   pageUrl: string | null;
   credit: string | null;
   license: string | null;
@@ -183,12 +186,12 @@ export type TermToFind = { term: string; dutch: string; query?: string | null };
  * Finds one picture per term, using as few Wikimedia requests as possible:
  * Dutch Wikipedia → English Wikipedia (AI search phrase) → Commons search.
  */
-export async function findImagesForTerms(items: TermToFind[]) {
+export async function findImagesForTerms(items: TermToFind[], options: { pixabay?: boolean } = {}) {
   const found = new Map<string, ImageCandidate>();
   if (items.length === 0) return found;
 
   const fileFor = new Map<string, { file: string; source: ImageCandidate["source"] }>();
-  const left = () => items.filter((i) => !fileFor.has(i.term));
+  const left = () => items.filter((i) => !fileFor.has(i.term) && !found.has(i.term));
 
   const lookup = async (lang: "nl" | "en", list: TermToFind[], titleOf: (i: TermToFind) => string) => {
     if (list.length === 0) return;
@@ -199,10 +202,34 @@ export async function findImagesForTerms(items: TermToFind[]) {
     }
   };
 
+  // Pixabay first: one quick search per term, the best photo is downloaded to our server.
+  if (pixabayEnabled() && options.pixabay !== false) {
+    await Promise.all(
+      items.map(async (i) => {
+        try {
+          const [hit] = i.query ? await pixabaySearch(i.query, "en", 3) : await pixabaySearch(i.dutch, "nl", 3);
+          if (!hit) return;
+          const url = await storePixabayImage(hit.previewUrl);
+          found.set(i.term, {
+            url,
+            source: "pixabay",
+            pageUrl: hit.pageUrl,
+            credit: hit.credit,
+            license: PIXABAY_LICENSE,
+            fileName: url,
+          });
+        } catch (error) {
+          console.warn("[images] pixabay failed", i.term, error instanceof Error ? error.message : error);
+        }
+      }),
+    );
+    if (found.size === items.length) return found;
+  }
+
   try {
     // An English search phrase ("hard hat") is less ambiguous than the Dutch
     // word ("helm"), so it goes first when we have one.
-    await lookup("en", items.filter((i) => i.query), (i) => i.query!);
+    await lookup("en", left().filter((i) => i.query), (i) => i.query!);
     await lookup("nl", left(), (i) => i.dutch);
     for (const i of left()) {
       const [file] = await commonsSearch(i.query || i.dutch, 3);
@@ -226,6 +253,24 @@ export async function findImagesForTerms(items: TermToFind[]) {
 
 /** Several picture options for one word (used when a company wants another photo). */
 export async function searchImages(dutch: string, englishQuery: string | null | undefined, limit = 9) {
+  // Pixabay previews may be shown in search results; the chosen one is downloaded (see the image route).
+  const pixabay: ImageCandidate[] = pixabayEnabled()
+    ? (
+        await (englishQuery ? pixabaySearch(englishQuery, "en", 6) : pixabaySearch(dutch, "nl", 6)).catch(() => [])
+      ).map((h) => ({
+        url: h.previewUrl,
+        source: "pixabay" as const,
+        pageUrl: h.pageUrl,
+        credit: h.credit,
+        license: PIXABAY_LICENSE,
+        fileName: h.previewUrl,
+      }))
+    : [];
+  const wiki = await searchWikimedia(dutch, englishQuery, limit).catch(() => []);
+  return [...pixabay, ...wiki].slice(0, Math.max(limit, pixabay.length + 3));
+}
+
+async function searchWikimedia(dutch: string, englishQuery: string | null | undefined, limit: number) {
   const files: { file: string; source: ImageCandidate["source"] }[] = [];
   const nl = await wikipediaImages("nl", [dutch]);
   if (nl.get(dutch)) files.push({ file: nl.get(dutch)!, source: "wikipedia" });
@@ -270,7 +315,7 @@ export async function libraryImages(terms: string[]) {
 
 export async function saveImage(
   term: string,
-  candidate: Omit<ImageCandidate, "fileName" | "source"> & { source: "wikipedia" | "wikimedia" | "upload" },
+  candidate: Omit<ImageCandidate, "fileName" | "source"> & { source: "wikipedia" | "wikimedia" | "pixabay" | "upload" },
 ) {
   const [row] = await db
     .insert(schema.images)

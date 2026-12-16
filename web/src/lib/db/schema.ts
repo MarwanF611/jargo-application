@@ -115,7 +115,7 @@ export const images = sqliteTable(
     id: id(),
     term: text("term").notNull(),
     url: text("url").notNull(),
-    source: text("source", { enum: ["wikipedia", "wikimedia", "upload"] }).notNull(),
+    source: text("source", { enum: ["wikipedia", "wikimedia", "pixabay", "upload"] }).notNull(),
     pageUrl: text("page_url"),
     credit: text("credit"),
     license: text("license"),

@@ -54,12 +54,25 @@ async function companyLanguages(companyId: string) {
 async function doProcess(companyId: string) {
   const languages = await companyLanguages(companyId);
   const words = await db
-    .select({ id: schema.words.id, dutch: schema.words.dutch, term: schema.words.term })
+    .select({ id: schema.words.id, dutch: schema.words.dutch, term: schema.words.term, status: schema.words.status })
     .from(schema.words)
     .where(eq(schema.words.companyId, companyId));
   if (words.length === 0) return;
 
-  // ---- 1. AI enrichment for terms that miss info or a translation ----
+  // New words first, so they're ready quickly. Pictures for words whose search
+  // phrase we already know (e.g. standard courses) are looked up meanwhile.
+  const tried = new Set<string>();
+  const fresh = words.filter((w) => w.status === "pending");
+  await Promise.all([enrich(companyId, fresh, languages), attachImages(companyId, tried, true)]);
+  // Then the rest of the pictures, now with the AI's search phrases, and mark every word ready.
+  await attachImages(companyId, tried, false);
+  // Last: translations still missing for older words (e.g. a worker with a new language).
+  await enrich(companyId, words, languages);
+}
+
+/** AI enrichment for terms that miss info or a translation. */
+async function enrich(companyId: string, words: { dutch: string; term: string }[], languages: string[]) {
+  if (words.length === 0) return;
   const terms = Array.from(new Map(words.map((w) => [w.term, w.dutch])).entries());
   const termKeys = terms.map(([term]) => term);
 
@@ -76,45 +89,51 @@ async function doProcess(companyId: string) {
   const needsAi = terms.filter(
     ([term]) => !hasInfo.has(term) || languages.some((lang) => !hasTranslation.has(`${term}|${lang}`)),
   );
+  if (needsAi.length === 0) return;
 
-  if (needsAi.length > 0) {
-    // Only ask for the languages that are actually missing (saves requests).
-    const missingLanguages = languages.filter((lang) => needsAi.some(([term]) => !hasTranslation.has(`${term}|${lang}`)));
-    try {
-      const enriched = await enrichTerms(
-        needsAi.map(([, dutch]) => dutch),
-        missingLanguages.length ? missingLanguages : ["en"],
-      );
-      const termByDutch = new Map(needsAi.map(([term, dutch]) => [dutch.trim().toLowerCase(), term]));
-      for (const item of enriched) {
-        const term = termByDutch.get(item.dutch.trim().toLowerCase());
-        if (!term) continue;
-        await db
-          .insert(schema.termInfo)
-          .values({
-            term,
-            syllables: item.syllables,
-            exampleNl: item.example_nl,
-            imageQuery: item.image_query_en,
-          })
-          .onConflictDoNothing();
-        for (const t of item.translations) {
-          const language = normalizeLanguage(t.language);
-          if (!languages.includes(language) || !t.text.trim()) continue;
-          await db
-            .insert(schema.translations)
-            .values({ term, language, text: t.text.trim() })
-            .onConflictDoNothing();
-        }
+  // Only ask for the languages that are actually missing (saves requests).
+  const missingLanguages = languages.filter((lang) => needsAi.some(([term]) => !hasTranslation.has(`${term}|${lang}`)));
+  try {
+    const enriched = await enrichTerms(
+      needsAi.map(([, dutch]) => dutch),
+      missingLanguages.length ? missingLanguages : ["en"],
+      // Standard words come with their English meaning, so "stelling" isn't read as scaffolding.
+      Object.fromEntries(
+        needsAi.filter(([term]) => STANDARD_IMAGE_QUERIES[term]).map(([term, dutch]) => [dutch, STANDARD_IMAGE_QUERIES[term]]),
+      ),
+    );
+    const termByDutch = new Map(needsAi.map(([term, dutch]) => [dutch.trim().toLowerCase(), term]));
+    for (const item of enriched) {
+      const term = termByDutch.get(item.dutch.trim().toLowerCase());
+      if (!term) continue;
+      await db
+        .insert(schema.termInfo)
+        .values({
+          term,
+          syllables: item.syllables,
+          exampleNl: item.example_nl,
+          imageQuery: item.image_query_en,
+        })
+        .onConflictDoNothing();
+      for (const t of item.translations) {
+        const language = normalizeLanguage(t.language);
+        if (!languages.includes(language) || !t.text.trim()) continue;
+        await db.insert(schema.translations).values({ term, language, text: t.text.trim() }).onConflictDoNothing();
       }
-      lastError.delete(companyId);
-    } catch (error) {
-      console.warn("[processing] AI step failed", error);
-      lastError.set(companyId, aiErrorMessage(error));
     }
+    lastError.delete(companyId);
+  } catch (error) {
+    console.warn("[processing] AI step failed", error);
+    lastError.set(companyId, aiErrorMessage(error));
   }
+}
 
-  // ---- 2. Pictures for words that don't have one yet ----
+/**
+ * Pictures for words that don't have one yet. With `knownOnly`, only terms
+ * that already have a search phrase are searched and nothing is marked ready.
+ * `tried` remembers terms searched earlier in this run, so they're not searched twice.
+ */
+async function attachImages(companyId: string, tried: Set<string>, knownOnly: boolean) {
   const missingImage = await db
     .select({ id: schema.words.id, dutch: schema.words.dutch, term: schema.words.term })
     .from(schema.words)
@@ -124,13 +143,12 @@ async function doProcess(companyId: string) {
         or(isNull(schema.words.imageId), eq(schema.words.status, "pending")),
       ),
     );
-
   if (missingImage.length === 0) return;
   const missingTerms = Array.from(new Set(missingImage.map((w) => w.term)));
 
   // Reuse pictures already in the library; only search for the rest.
   const library = await libraryImages(missingTerms);
-  const toFind = missingTerms.filter((t) => !library.has(t));
+  let toFind = missingTerms.filter((t) => !library.has(t) && !tried.has(t));
   if (toFind.length > 0) {
     const queries = new Map(
       (
@@ -138,15 +156,14 @@ async function doProcess(companyId: string) {
           .select({ term: schema.termInfo.term, imageQuery: schema.termInfo.imageQuery })
           .from(schema.termInfo)
           .where(inArray(schema.termInfo.term, toFind))
-      ).map((r) => [r.term, r.imageQuery]),
+      ).map((r) => [r.term, r.imageQuery ?? STANDARD_IMAGE_QUERIES[r.term]]),
     );
+    const queryFor = (term: string) => queries.get(term) ?? STANDARD_IMAGE_QUERIES[term];
+    if (knownOnly) toFind = toFind.filter((t) => queryFor(t));
+    for (const term of toFind) tried.add(term);
     const dutchFor = new Map(missingImage.map((w) => [w.term, w.dutch]));
     const found = await findImagesForTerms(
-      toFind.map((term) => ({
-        term,
-        dutch: dutchFor.get(term)!,
-        query: queries.get(term) ?? STANDARD_IMAGE_QUERIES[term],
-      })),
+      toFind.map((term) => ({ term, dutch: dutchFor.get(term)!, query: queryFor(term) ?? undefined })),
     );
     for (const [term, candidate] of found) {
       library.set(term, await saveImage(term, candidate));
@@ -156,14 +173,13 @@ async function doProcess(companyId: string) {
   for (const word of missingImage) {
     const image = library.get(word.term);
     // Words without a picture stay usable; the next run tries again.
-    await db
-      .update(schema.words)
-      .set({ status: "ready", ...(image ? { imageId: image.id } : {}) })
-      .where(and(eq(schema.words.id, word.id), isNull(schema.words.imageId)));
-    await db
-      .update(schema.words)
-      .set({ status: "ready" })
-      .where(eq(schema.words.id, word.id));
+    if (image) {
+      await db
+        .update(schema.words)
+        .set({ imageId: image.id })
+        .where(and(eq(schema.words.id, word.id), isNull(schema.words.imageId)));
+    }
+    if (!knownOnly) await db.update(schema.words).set({ status: "ready" }).where(eq(schema.words.id, word.id));
   }
 }
 

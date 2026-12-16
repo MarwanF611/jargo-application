@@ -1,9 +1,10 @@
 import { after } from "next/server";
 import { and, eq, inArray, isNotNull, sql } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
-import { normalizeTerm } from "@/lib/images";
+import { libraryImages, normalizeTerm } from "@/lib/images";
 import { processCompany } from "@/lib/processing";
 import { SECTORS, STANDARD_COURSES } from "@/lib/standard-catalog";
+import { applyStandardSeed } from "@/lib/standard-seed";
 
 const KNOWN = new Set(STANDARD_COURSES.map((c) => c.key));
 
@@ -101,16 +102,26 @@ export async function setStandardCourses(companyId: string, keys: string[], publ
     )
     .returning({ id: schema.lessons.id, standardKey: schema.lessons.standardKey });
   const lessonFor = new Map(lessons.map((l) => [l.standardKey, l.id]));
-  await db.insert(schema.words).values(
-    missing.flatMap((c) =>
-      c.words.map(([dutch], i) => ({
+
+  // Pictures and translations made in advance: the words are ready right away.
+  const terms = missing.flatMap((c) => c.words.map(([dutch]) => normalizeTerm(dutch)));
+  await applyStandardSeed(terms);
+  const library = await libraryImages(terms);
+
+  const rows = missing.flatMap((c) =>
+    c.words.map(([dutch], i) => {
+      const image = library.get(normalizeTerm(dutch));
+      return {
         lessonId: lessonFor.get(c.key)!,
         companyId,
         dutch,
         term: normalizeTerm(dutch),
         sortOrder: i,
-      })),
-    ),
+        imageId: image?.id ?? null,
+        status: image ? ("ready" as const) : ("pending" as const),
+      };
+    }),
   );
+  for (let i = 0; i < rows.length; i += 200) await db.insert(schema.words).values(rows.slice(i, i + 200));
   after(() => processCompany(companyId));
 }

@@ -10,10 +10,21 @@ import { languageForAi } from "@/lib/languages";
  * so each word is only sent to the API once per language.
  */
 
-// OpenRouter is used when OPENROUTER_API_KEY is set; otherwise the Anthropic API.
+// Groq is used when GROQ_API_KEY is set (fast, the same key as speech checks),
+// else OpenRouter when OPENROUTER_API_KEY is set, else the Anthropic API.
+const GROQ_KEY = process.env.GROQ_API_KEY?.trim();
 const OPENROUTER_KEY = process.env.OPENROUTER_API_KEY?.trim();
-const MODEL = process.env.JARGO_AI_MODEL ?? (OPENROUTER_KEY ? "anthropic/claude-opus-5.5" : "claude-opus-5-5");
-const BATCH_SIZE = 40;
+const PROVIDER = GROQ_KEY ? "groq" : OPENROUTER_KEY ? "openrouter" : "anthropic";
+const MODEL =
+  process.env.JARGO_AI_MODEL ??
+  { groq: "openai/gpt-oss-120b", openrouter: "anthropic/claude-opus-5.5", anthropic: "claude-opus-5-5" }[PROVIDER];
+const MAX_BATCH = 40;
+/** Keeps each answer well under max_tokens: fewer words per request when there are many languages. */
+// Groq's free tier allows 8,000 tokens per minute, so requests stay small and go one by one.
+const WORD_LANGUAGE_BUDGET = PROVIDER === "groq" ? 90 : 400;
+/** Requests that run at the same time. */
+const PARALLEL = PROVIDER === "groq" ? 1 : 3;
+const MAX_TOKENS = PROVIDER === "groq" ? 4000 : 16000;
 
 const ResultSchema = z.object({
   words: z.array(
@@ -48,32 +59,47 @@ const SYSTEM = `You help build a vocabulary app that teaches workplace Dutch (as
 
 For every Dutch word or short phrase you receive:
 - translations: give the most common, everyday translation a worker would recognise, in the language's own script. Keep it short (1-4 words). Match the workplace meaning (e.g. "heftruck" is a forklift, not a generic truck).
-- example_nl: one short, simple Dutch sentence a colleague or supervisor might say at work. Present tense, common words, max 8 words.
+- example_nl: one short, simple Dutch sentence a colleague or supervisor might say at work. Present tense, common words, max 8 words, with the right article (de/het) where Dutch needs one.
 - syllables: split the Dutch word into spoken syllables joined with " · ".
 - image_query_en: a concrete English search phrase that would find a clear photo of the object or action.
+
+Some lines give the meaning in English in brackets, e.g. "stelling (meaning: pallet racking)". Use that meaning, and copy only the Dutch word itself into "dutch".
 
 Return every input word once, in the same order, with "dutch" copied exactly.`;
 
 /** Returns enrichment for each word, or an empty list if AI is not configured. */
-export async function enrichTerms(dutchWords: string[], languages: string[]) {
+export async function enrichTerms(dutchWords: string[], languages: string[], meanings: Record<string, string> = {}) {
   if (dutchWords.length === 0) return [];
-  const results: TermEnrichment[] = [];
+  const size = Math.max(5, Math.min(MAX_BATCH, Math.floor(WORD_LANGUAGE_BUDGET / Math.max(1, languages.length))));
+  const languageList = languages.map((code) => `${code} = ${languageForAi(code)}`).join("\n- ");
+  const batches: string[][] = [];
+  for (let i = 0; i < dutchWords.length; i += size) batches.push(dutchWords.slice(i, i + size));
 
-  for (let i = 0; i < dutchWords.length; i += BATCH_SIZE) {
-    const batch = dutchWords.slice(i, i + BATCH_SIZE);
-    const languageList = languages.map((code) => `${code} = ${languageForAi(code)}`).join("\n- ");
-
-    const userText = `Languages to translate into (use exactly these codes):\n- ${languageList}\n\nDutch words (one per line):\n${batch.join("\n")}`;
-    const words = OPENROUTER_KEY ? await viaOpenRouter(userText) : await viaAnthropic(userText);
-    if (words) results.push(...words);
-  }
-  return results;
+  // A few requests at the same time instead of one after the other.
+  const results: TermEnrichment[][] = new Array(batches.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < batches.length) {
+      const index = next++;
+      const userText = `Languages to translate into (use exactly these codes):\n- ${languageList}\n\nDutch words (one per line):\n${batches[index]
+        .map((w) => (meanings[w] ? `${w} (meaning: ${meanings[w]})` : w))
+        .join("\n")}`;
+      results[index] =
+        (PROVIDER === "groq"
+          ? await viaChatApi("Groq", "https://api.groq.com/openai/v1/chat/completions", GROQ_KEY!, userText)
+          : PROVIDER === "openrouter"
+            ? await viaChatApi("OpenRouter", "https://openrouter.ai/api/v1/chat/completions", OPENROUTER_KEY!, userText)
+            : await viaAnthropic(userText)) ?? [];
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(PARALLEL, batches.length) }, worker));
+  return results.flat();
 }
 
 async function viaAnthropic(userText: string) {
   const response = await getClient().beta.messages.parse({
     model: MODEL,
-    max_tokens: 16000,
+    max_tokens: MAX_TOKENS,
     // If the request is ever declined by a safety classifier, the API
     // retries it on a suitable fallback model inside the same call.
     betas: ["server-side-fallback-2026-07-01"],
@@ -96,27 +122,38 @@ async function viaAnthropic(userText: string) {
   return response.parsed_output.words;
 }
 
-export class OpenRouterError extends Error {
+export class ChatApiError extends Error {
   constructor(
     public status: number,
     message: string,
+    public provider: string,
   ) {
     super(message);
   }
 }
 
-/** Same request through OpenRouter's OpenAI-style chat API, with a JSON schema. */
-async function viaOpenRouter(userText: string) {
-  const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+/** Same request through an OpenAI-style chat API (Groq, OpenRouter), with a JSON schema. */
+async function viaChatApi(name: string, endpoint: string, key: string, userText: string) {
+  // Free tiers have per-minute limits: wait as long as the server asks and try again.
+  for (let attempt = 0; ; attempt++) {
+    const res = await chatRequest(endpoint, key, userText);
+    if (res.status !== 429 || attempt >= 4) return readChatAnswer(name, res);
+    const wait = Number(res.headers.get("retry-after")) || 10;
+    await new Promise((r) => setTimeout(r, Math.min(wait, 60) * 1000));
+  }
+}
+
+function chatRequest(endpoint: string, key: string, userText: string) {
+  return fetch(endpoint, {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${OPENROUTER_KEY}`,
+      Authorization: `Bearer ${key}`,
       "Content-Type": "application/json",
       "X-Title": "Jargo",
     },
     body: JSON.stringify({
       model: MODEL,
-      max_tokens: 16000,
+      max_tokens: MAX_TOKENS,
       messages: [
         { role: "system", content: SYSTEM },
         { role: "user", content: userText },
@@ -128,9 +165,12 @@ async function viaOpenRouter(userText: string) {
     }),
     signal: AbortSignal.timeout(180_000),
   });
+}
+
+async function readChatAnswer(name: string, res: Response) {
   if (!res.ok) {
     const body = await res.text().catch(() => "");
-    throw new OpenRouterError(res.status, `OpenRouter ${res.status}: ${body.slice(0, 300)}`);
+    throw new ChatApiError(res.status, `${name} ${res.status}: ${body.slice(0, 300)}`, name);
   }
   const data = (await res.json()) as { choices?: { message?: { content?: string | null } }[] };
   const content = data.choices?.[0]?.message?.content ?? "";
@@ -139,19 +179,20 @@ async function viaOpenRouter(userText: string) {
   try {
     const parsed = ResultSchema.safeParse(JSON.parse(jsonText));
     if (parsed.success) return parsed.data.words;
-    console.warn("[ai] OpenRouter answer did not match the schema", parsed.error.issues[0]);
+    console.warn(`[ai] ${name} answer did not match the schema`, parsed.error.issues[0]);
   } catch {
-    console.warn("[ai] OpenRouter answer was not JSON", jsonText.slice(0, 200));
+    console.warn(`[ai] ${name} answer was not JSON`, jsonText.slice(0, 200));
   }
   return null;
 }
 
 export function aiErrorMessage(error: unknown) {
-  if (error instanceof OpenRouterError) {
-    if (error.status === 401) return "OpenRouter key klopt niet. Controleer OPENROUTER_API_KEY.";
-    if (error.status === 402) return "Geen tegoed meer op OpenRouter. Laad je account op.";
+  if (error instanceof ChatApiError) {
+    const keyName = error.provider === "Groq" ? "GROQ_API_KEY" : "OPENROUTER_API_KEY";
+    if (error.status === 401) return `${error.provider} key klopt niet. Controleer ${keyName}.`;
+    if (error.status === 402) return `Geen tegoed meer op ${error.provider}. Laad je account op.`;
     if (error.status === 429) return "Te veel vertalingen tegelijk, probeer later opnieuw.";
-    return `OpenRouter fout (${error.status}).`;
+    return `${error.provider} fout (${error.status}).`;
   }
   if (error instanceof Anthropic.AuthenticationError) return "Claude API key ontbreekt of is ongeldig.";
   if (error instanceof Anthropic.RateLimitError) return "Te veel vertalingen tegelijk, probeer later opnieuw.";
