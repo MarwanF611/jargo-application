@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, asc, eq } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { getWorker } from "@/lib/auth";
 import { fail, json, unauthorized } from "@/lib/http";
@@ -8,7 +8,7 @@ import { SttError, sniffAudio, speechCheckAvailable, transcribe } from "@/lib/st
 
 const MAX_BYTES = 2.5 * 1024 * 1024; // ~ 1 minute of speech: far more than a word or a sentence
 const MIN_BYTES = 1500; // shorter than this is a tap, not speech
-const PER_HOUR = 150; // every check costs a little money
+const PER_HOUR = 150; // every check costs a little money (or free-tier quota)
 
 /**
  * Checks a recording against a word or sentence.
@@ -47,10 +47,20 @@ export async function POST(request: Request) {
   const kind = sniffAudio(bytes);
   if (!kind) return fail("Dit geluidsformaat kennen we niet.");
 
+  // The lesson's words help the recognizer spell trade words right. All of them, in lesson order,
+  // not only the expected one: a prompt with just the answer would push it to "hear" the answer.
+  const lessonTerms = await db
+    .select({ dutch: schema.words.dutch })
+    .from(schema.words)
+    .where(and(eq(schema.words.lessonId, word.lessonId), eq(schema.words.companyId, worker.companyId)))
+    .orderBy(asc(schema.words.sortOrder), asc(schema.words.createdAt))
+    .limit(40);
+
   addFailure(`speech:${worker.id}`, 60 * 60 * 1000); // counts every attempt, not only failures
   let heard: string;
   try {
-    heard = await transcribe({ bytes, fileName: `opname.${kind.ext}`, mimeType: kind.mime });
+    // `bytes` lives only in memory for this request and is gone once it ends.
+    heard = await transcribe({ bytes, fileName: `opname.${kind.ext}`, mimeType: kind.mime }, lessonTerms.map((t) => t.dutch));
   } catch (error) {
     const status = error instanceof SttError ? error.status : 502;
     return json({ error: "Spraakcontrole lukt nu niet. Probeer het zo nog eens.", code: "speech_unavailable" }, { status });

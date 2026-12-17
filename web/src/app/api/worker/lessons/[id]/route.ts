@@ -1,6 +1,7 @@
 import { and, eq } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { after } from "next/server";
+import { audioFor } from "@/lib/audio";
 import { getWorker } from "@/lib/auth";
 import { healCompany } from "@/lib/processing";
 import { json, notFound, unauthorized } from "@/lib/http";
@@ -27,11 +28,14 @@ export async function GET(request: Request, ctx: RouteContext<"/api/worker/lesso
   const difficulty = await getDifficulties(Array.from(new Set([...words, ...extra].map((w) => w.term))));
   // The round is planned here, from the worker's hidden rating. The phone never sees the rating.
   const plan = planRound({ words, extra, ratings, difficulty });
+  const audio = await audioFor(request, [...words.flatMap((w) => [w.dutch, w.exampleNl]), ...extra.map((w) => w.dutch)]);
   return json({
     lesson: { id: lesson.id, title: lesson.title, description: lesson.description, icon: lesson.icon },
     words,
     extra,
     plan,
+    // Pre-made voice clips, { audioKey(text): url }. Anything missing is read by the phone's own voice.
+    audio,
     // When off, the app lets workers rate their own speaking instead of recording.
     features: { speechCheck: speechCheckAvailable() },
   });

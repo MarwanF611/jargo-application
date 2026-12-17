@@ -37,8 +37,31 @@ function distance(a: string, b: string) {
   return prev[b.length];
 }
 
+/**
+ * How a word sounds, roughly, for loan words that speech recognition writes the Dutch way:
+ * "reachtruck" is heard as "rietstruck", "checklist" as "tsjeklist", "container" as "kontener".
+ * Applied to both sides, so only spelling differences that sound alike disappear.
+ */
+function soundKey(word: string) {
+  return word
+    .replace(/tsch|tsj|tch|ch|ts/g, "s")
+    .replace(/ea|ee|ie|ij|ei|y/g, "i")
+    .replace(/oo|ou|oe|u/g, "u")
+    .replace(/ck|c(?=[aou])|q/g, "k")
+    .replace(/c/g, "s")
+    .replace(/ph/g, "f")
+    .replace(/(.)\1+/g, "$1");
+}
+
 /** Same word, allowing a small slip. Longer words may differ by more letters. */
 function sameWord(expected: string, heard: string) {
+  if (expected === heard) return true;
+  // Long words that only differ in spelling, not in sound (mostly English loan words).
+  if (expected.length >= 6 && closeEnough(soundKey(expected), soundKey(heard))) return true;
+  return closeEnough(expected, heard);
+}
+
+function closeEnough(expected: string, heard: string) {
   if (expected === heard) return true;
   const longest = Math.max(expected.length, heard.length);
   // Short words must be exact ("helm" and "hem" are different words); long words may slip a little.

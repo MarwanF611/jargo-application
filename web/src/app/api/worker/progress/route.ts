@@ -3,6 +3,7 @@ import { db, schema } from "@/lib/db";
 import { getWorker } from "@/lib/auth";
 import { json, unauthorized } from "@/lib/http";
 import { LEARNED_LEVEL, statsForWorkers } from "@/lib/progress";
+import { audioFor } from "@/lib/audio";
 import { absoluteUrl, translationsFor } from "@/lib/worker-data";
 
 export async function GET(request: Request) {
@@ -27,11 +28,17 @@ export async function GET(request: Request) {
       .where(eq(schema.wordProgress.workerId, worker.id))
       .orderBy(desc(schema.wordProgress.level), desc(schema.wordProgress.lastSeenAt)),
   ]);
-  const translations = await translationsFor(
-    words.map((w) => w.term),
-    worker.language,
-    worker.companyId,
-  );
+  const [translations, audio] = await Promise.all([
+    translationsFor(
+      words.map((w) => w.term),
+      worker.language,
+      worker.companyId,
+    ),
+    audioFor(
+      request,
+      words.map((w) => w.dutch),
+    ),
+  ]);
 
   return json({
     stats: stats.get(worker.id),
@@ -43,5 +50,6 @@ export async function GET(request: Request) {
       imageUrl: absoluteUrl(request, w.imageUrl),
       translation: translations.get(w.term)?.text ?? null,
     })),
+    audio,
   });
 }
