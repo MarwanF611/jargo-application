@@ -3,6 +3,7 @@ import { db, schema } from "@/lib/db";
 import { aiErrorMessage, enrichTerms } from "@/lib/ai";
 import { findImagesForTerms, libraryImages, saveImage } from "@/lib/images";
 import { STANDARD_IMAGE_QUERIES } from "@/lib/standard-catalog";
+import { applyStandardSeed } from "@/lib/standard-seed";
 
 /**
  * Background job: makes sure every word of a company has
@@ -58,6 +59,9 @@ async function doProcess(companyId: string) {
     .from(schema.words)
     .where(eq(schema.words.companyId, companyId));
   if (words.length === 0) return;
+
+  // Pre-made translations and pictures of standard words: no AI or search needed for those.
+  await applyStandardSeed(words.map((w) => w.term));
 
   // New words first, so they're ready quickly. Pictures for words whose search
   // phrase we already know (e.g. standard courses) are looked up meanwhile.
