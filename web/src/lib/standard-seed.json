@@ -10,10 +10,29 @@
   },
   "magazijn": {
    "dutch": "magazijn",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "ma · ga · zin",
+   "exampleNl": "De goederen staan in het magazijn.",
    "imageQuery": "warehouse",
-   "translations": {},
+   "translations": {
+    "ar": "مستودع",
+    "so": "bakhaar",
+    "tr": "depo",
+    "en": "warehouse",
+    "fr": "entrepôt",
+    "pl": "magazyn",
+    "ro": "depozit",
+    "bg": "склад",
+    "uk": "склад",
+    "ru": "склад",
+    "es": "almacén",
+    "pt": "armazém",
+    "ti": "ማዕከል",
+    "am": "እቃቤት",
+    "fa": "انبار",
+    "ps": "ګدام",
+    "ku": "depox",
+    "rif": "tazrigt"
+   },
    "image": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Warehouse_in_New_Jersey_where_trucks_deliver_granite_slabs.jpg",
     "source": "wikipedia",
@@ -24,10 +43,29 @@
   },
   "stelling": {
    "dutch": "stelling",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "stel · ling",
+   "exampleNl": "De pallets staan op de stelling.",
    "imageQuery": "pallet racking",
-   "translations": {},
+   "translations": {
+    "ar": "رفّات",
+    "so": "rakib",
+    "tr": "palet rafı",
+    "en": "pallet rack",
+    "fr": "rayonnage palette",
+    "pl": "regał paletowy",
+    "ro": "raft pentru paleți",
+    "bg": "палетен стелаж",
+    "uk": "палетна стелаж",
+    "ru": "палетный стеллаж",
+    "es": "estantería palets",
+    "pt": "estante de paletes",
+    "ti": "ፓለት ሱፍ",
+    "am": "ፓሌት ሣጥን",
+    "fa": "قفسه پالت",
+    "ps": "پیلټ ریک",
+    "ku": "rafê paletê",
+    "rif": "tasga n pallet"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Slotted_Angle_Storage_System.jpg/960px-Slotted_Angle_Storage_System.jpg",
     "source": "wikipedia",
@@ -38,10 +76,29 @@
   },
   "gangpad": {
    "dutch": "gangpad",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "gang · pad",
+   "exampleNl": "Loop recht langs het gangpad.",
    "imageQuery": "factory aisle",
-   "translations": {},
+   "translations": {
+    "ar": "ممر",
+    "so": "jidad",
+    "tr": "koridor fabrika",
+    "en": "factory aisle",
+    "fr": "allée d'usine",
+    "pl": "korytarz fabryczny",
+    "ro": "coridor fabrică",
+    "bg": "фабричен проход",
+    "uk": "фабричний прохід",
+    "ru": "промышленный проход",
+    "es": "pasillo fábrica",
+    "pt": "corredor fábrica",
+    "ti": "ምሽግ ፈብሪካ",
+    "am": "ፋብሪካ መንገድ",
+    "fa": "راه کارخانه",
+    "ps": "د فابریکې لاره",
+    "ku": "korîdora fabrika",
+    "rif": "tizwit n tmagrat"
+   },
    "image": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Russia%2C_Irkutsk_-_Powder_Metallurgy_Ltd._%28Shelekhov%29_WMID2057317.jpg",
     "source": "wikimedia",
@@ -52,18 +109,55 @@
   },
   "vak": {
    "dutch": "vak",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "vak",
+   "exampleNl": "Leg de spullen in het vak.",
    "imageQuery": "storage shelf bin",
-   "translations": {},
+   "translations": {
+    "ar": "صندوق",
+    "so": "sanduuq",
+    "tr": "kutu",
+    "en": "storage bin",
+    "fr": "bac de rangement",
+    "pl": "skrzynka",
+    "ro": "cutie depo",
+    "bg": "кутия",
+    "uk": "ящик",
+    "ru": "коробка",
+    "es": "cajón",
+    "pt": "caixa de armazenamento",
+    "ti": "ቦታ",
+    "am": "ቦታ",
+    "fa": "جعبه",
+    "ps": "بکس",
+    "ku": "qutî",
+    "rif": "tazwit"
+   },
    "image": null
   },
   "laadperron": {
    "dutch": "laadperron",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "laad · per · ron",
+   "exampleNl": "De vrachtwagen stopt bij het laadperron.",
    "imageQuery": "loading dock",
-   "translations": {},
+   "translations": {
+    "ar": "رصيف التحميل",
+    "so": "degaan",
+    "tr": "yükleme platformu",
+    "en": "loading dock",
+    "fr": "quai de chargement",
+    "pl": "dok załadunkowy",
+    "ro": "doc de încărcare",
+    "bg": "товарен док",
+    "uk": "завантажувальний док",
+    "ru": "загружальный док",
+    "es": "muelle de carga",
+    "pt": "carga doca",
+    "ti": "ማሽከርከር ደረጃ",
+    "am": "ማሽከርከር ደረጃ",
+    "fa": "سکو بارگیری",
+    "ps": "د بارولو سکو",
+    "ku": "doka barkirinê"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Modern_loading_dock.jpg/960px-Modern_loading_dock.jpg",
     "source": "wikipedia",
@@ -74,10 +168,29 @@
   },
   "kantine": {
    "dutch": "kantine",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "kan · ti · ne",
+   "exampleNl": "Kom lunchen in de kantine.",
    "imageQuery": "canteen",
-   "translations": {},
+   "translations": {
+    "ar": "كافيتريا",
+    "so": "maqaaxi",
+    "tr": "kantin",
+    "en": "canteen",
+    "fr": "cantine",
+    "pl": "kantyna",
+    "ro": "cantină",
+    "bg": "кантина",
+    "uk": "кафетерій",
+    "ru": "столовая",
+    "es": "comedor",
+    "pt": "cantina",
+    "ti": "ምግብ ቤት",
+    "am": "ቤተምግቢያ",
+    "fa": "سالن غذا",
+    "ps": "کانټین",
+    "ku": "kantîn",
+    "rif": "kantin"
+   },
    "image": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Bundesarchiv_B_145_Bild-F038813-0018%2C_Wolfsburg%2C_VW_Autowerk%2C_Kantine.jpg",
     "source": "wikipedia",
@@ -88,10 +201,29 @@
   },
   "kleedkamer": {
    "dutch": "kleedkamer",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "kleed · ka · mer",
+   "exampleNl": "Sla je jas in de kleedkamer.",
    "imageQuery": "locker room",
-   "translations": {},
+   "translations": {
+    "ar": "غرفة خزانة",
+    "so": "qolka dharka",
+    "tr": "dolap odası",
+    "en": "locker room",
+    "fr": "vestiaire",
+    "pl": "szatnia",
+    "ro": "vestiar",
+    "bg": "раздевална",
+    "uk": "роздягальня",
+    "ru": "раздевалка",
+    "es": "vestuario",
+    "pt": "vestiário",
+    "ti": "ሱሪ ቤት",
+    "am": "ልብስ ቤት",
+    "fa": "اتاق تعویض",
+    "ps": "قفسه",
+    "ku": "odaya",
+    "rif": "tasnawt"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/HK_%E5%A0%85%E5%B0%BC%E5%9C%B0%E5%9F%8E_Kennedy_Town_%E5%A3%AB%E7%BE%8E%E9%9D%9E%E8%B7%AF%E5%B8%82%E6%94%BF%E5%A4%A7%E5%BB%88_Smithfield_Municipal_Services_Building_%E6%9B%B4%E8%A1%A3%E5%AE%A4_changing_room_Sept-2011.jpg/960px-HK_%E5%A0%85%E5%B0%BC%E5%9C%B0%E5%9F%8E_Kennedy_Town_%E5%A3%AB%E7%BE%8E%E9%9D%9E%E8%B7%AF%E5%B8%82%E6%94%BF%E5%A4%A7%E5%BB%88_Smithfield_Municipal_Services_Building_%E6%9B%B4%E8%A1%A3%E5%AE%A4_changing_room_Sept-2011.jpg",
     "source": "wikipedia",
@@ -102,10 +234,29 @@
   },
   "kantoor": {
    "dutch": "kantoor",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "kan · toor",
+   "exampleNl": "We werken in het kantoor.",
    "imageQuery": "office",
-   "translations": {},
+   "translations": {
+    "ar": "مكتب",
+    "so": "xafiiska",
+    "tr": "ofis",
+    "en": "office",
+    "fr": "bureau",
+    "pl": "biuro",
+    "ro": "birou",
+    "bg": "офис",
+    "uk": "офіс",
+    "ru": "офис",
+    "es": "oficina",
+    "pt": "escritório",
+    "ti": "ቢሮ",
+    "am": "ቢሮ",
+    "fa": "دفتر",
+    "ps": "دفتر",
+    "ku": "ofîs",
+    "rif": "ofis"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/West_side_of_Manhattan_from_Hudson_Commons_%2895103p%29.jpg/960px-West_side_of_Manhattan_from_Hudson_Commons_%2895103p%29.jpg",
     "source": "wikipedia",
@@ -116,10 +267,29 @@
   },
   "vrachtwagen": {
    "dutch": "vrachtwagen",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "vracht · wa · gen",
+   "exampleNl": "De vrachtwagen laadt de pallets.",
    "imageQuery": "truck",
-   "translations": {},
+   "translations": {
+    "ar": "شاحنة",
+    "so": "gaari xamuun",
+    "tr": "kamyon",
+    "en": "truck",
+    "fr": "camion",
+    "pl": "ciężarówka",
+    "ro": "camion",
+    "bg": "камион",
+    "uk": "вантажівка",
+    "ru": "грузовик",
+    "es": "camión",
+    "pt": "camião",
+    "ti": "ትራክ",
+    "am": "ትራክ",
+    "fa": "کامیون",
+    "ps": "موټر",
+    "ku": "kamyon",
+    "rif": "tamlit"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/2001_Ford_F-250_Super_Duty_XL_regular_cab_flatbed%2C_front_left%2C_05-17-2025.jpg/960px-2001_Ford_F-250_Super_Duty_XL_regular_cab_flatbed%2C_front_left%2C_05-17-2025.jpg",
     "source": "wikipedia",
@@ -130,18 +300,56 @@
   },
   "levering": {
    "dutch": "levering",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "le · ver · ing",
+   "exampleNl": "De levering komt morgen.",
    "imageQuery": "delivery",
-   "translations": {},
+   "translations": {
+    "ar": "تسليم",
+    "so": "gaarsiin",
+    "tr": "teslimat",
+    "en": "delivery",
+    "fr": "livraison",
+    "pl": "dostawa",
+    "ro": "livrare",
+    "bg": "доставка",
+    "uk": "доставка",
+    "ru": "доставка",
+    "es": "entrega",
+    "pt": "entrega",
+    "ti": "ምላእኽቲ",
+    "am": "ማድረስ",
+    "fa": "تحویل",
+    "ps": "سپارښتنه",
+    "ku": "delivery",
+    "rif": "taslil"
+   },
    "image": null
   },
   "pakbon": {
    "dutch": "pakbon",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "pak · bon",
+   "exampleNl": "Geef de pakbon aan de chauffeur.",
    "imageQuery": "packing slip",
-   "translations": {},
+   "translations": {
+    "ar": "قائمة تعبئة",
+    "so": "foomka xirmada",
+    "tr": "paket fişi",
+    "en": "packing slip",
+    "fr": "bordereau",
+    "pl": "list pakowania",
+    "ro": "bon de ambalare",
+    "bg": "пакетен лист",
+    "uk": "пакувальний лист",
+    "ru": "упаковочный лист",
+    "es": "albarán",
+    "pt": "nota de embalagem",
+    "ti": "ፓክ ቦን",
+    "am": "የጭነት ቅጽ",
+    "fa": "برگه بسته‌بندی",
+    "ps": "د بسته بندي فارم",
+    "ku": "فورمی گرتن",
+    "rif": "tazwart n ummid"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/US-BEP-Receipt_for_currency_%2823_July_1915%29.jpg/960px-US-BEP-Receipt_for_currency_%2823_July_1915%29.jpg",
     "source": "wikipedia",
@@ -152,10 +360,29 @@
   },
   "pallet": {
    "dutch": "pallet",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "pal · let",
+   "exampleNl": "Plaats de goederen op de pallet.",
    "imageQuery": "wooden pallet",
-   "translations": {},
+   "translations": {
+    "ar": "منصّة",
+    "so": "palet",
+    "tr": "palet",
+    "en": "pallet",
+    "fr": "palette",
+    "pl": "paleta",
+    "ro": "paletă",
+    "bg": "палет",
+    "uk": "палета",
+    "ru": "поддон",
+    "es": "palé",
+    "pt": "palete",
+    "ti": "ፓሌት",
+    "am": "ፓሌት",
+    "fa": "پالت",
+    "ps": "پیلټ",
+    "ku": "پالەت",
+    "rif": "palet"
+   },
    "image": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Wooden_pallet_with_glove.jpg",
     "source": "wikipedia",
@@ -166,10 +393,29 @@
   },
   "doos": {
    "dutch": "doos",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "doos",
+   "exampleNl": "Zet het papier in de doos.",
    "imageQuery": "cardboard box",
-   "translations": {},
+   "translations": {
+    "ar": "صندوق كرتون",
+    "so": "sanduuq",
+    "tr": "kutu",
+    "en": "box",
+    "fr": "boîte",
+    "pl": "karton",
+    "ro": "cutie",
+    "bg": "кутия",
+    "uk": "коробка",
+    "ru": "коробка",
+    "es": "caja",
+    "pt": "caixa",
+    "ti": "ቦክስ",
+    "am": "ሳጥን",
+    "fa": "جعبه",
+    "ps": "بکس",
+    "ku": "قەف",
+    "rif": "tazwart"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Box.agr.jpg/960px-Box.agr.jpg",
     "source": "wikipedia",
@@ -180,10 +426,29 @@
   },
   "lossen": {
    "dutch": "lossen",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "los · sen",
+   "exampleNl": "We lossen de vrachtwagen nu.",
    "imageQuery": "unloading truck",
-   "translations": {},
+   "translations": {
+    "ar": "تفريغ شاحنة",
+    "so": "furi gaari",
+    "tr": "kamyon boşaltma",
+    "en": "unloading truck",
+    "fr": "déchargement",
+    "pl": "rozładunek",
+    "ro": "descărcare",
+    "bg": "разтоварване",
+    "uk": "розвантаження",
+    "ru": "разгрузка",
+    "es": "descarga",
+    "pt": "descarregamento",
+    "ti": "ምርገጽ ተሽከርካሪ",
+    "am": "ተሸነፈር ባለሞተር",
+    "fa": "بارگیری کامیون",
+    "ps": "د موټر بېړکۍ",
+    "ku": "بارگرتنی کامیۆ",
+    "rif": "tazzawt n tmura"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Workers_unloading_a_truck_in_Shibuya.jpg/960px-Workers_unloading_a_truck_in_Shibuya.jpg",
     "source": "wikimedia",
@@ -194,10 +459,29 @@
   },
   "controleren": {
    "dutch": "controleren",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "con · tro · le · ren",
+   "exampleNl": "Controleer de vakjes vóór verzending.",
    "imageQuery": "checking boxes",
-   "translations": {},
+   "translations": {
+    "ar": "التأكد من المربعات",
+    "so": "hubi sanduuqyada",
+    "tr": "kutuları kontrol et",
+    "en": "checking boxes",
+    "fr": "vérifier cases",
+    "pl": "sprawdzanie pól",
+    "ro": "verificare căsuțe",
+    "bg": "проверка кутии",
+    "uk": "перевірка полів",
+    "ru": "проверка ячеек",
+    "es": "comprobando casillas",
+    "pt": "verificando caixas",
+    "ti": "ኣረጋግፅ ቦታታት",
+    "am": "ሳጥኖችን ተጠቃሚ",
+    "fa": "بررسی جعبه‌ها",
+    "ps": "د بکسونو کتنه",
+    "ku": "پشکنینی خانەکان",
+    "rif": "tazwart n taddart"
+   },
    "image": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Check_boxes.png",
     "source": "wikimedia",
@@ -208,18 +492,62 @@
   },
   "handtekening": {
    "dutch": "handtekening",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "hand · te · kin · ging",
+   "exampleNl": "Kan je je handtekening zetten?",
    "imageQuery": "signature",
-   "translations": {},
-   "image": null
+   "translations": {
+    "ar": "توقيع",
+    "so": "saxiix",
+    "tr": "imza",
+    "en": "signature",
+    "fr": "signature",
+    "pl": "podpis",
+    "ro": "semnătură",
+    "bg": "подпис",
+    "uk": "підпис",
+    "ru": "подпись",
+    "es": "firma",
+    "pt": "assinatura",
+    "ti": "ምልክት",
+    "am": "ፊርማ",
+    "fa": "امضا",
+    "ps": "لاسلیک",
+    "ku": "îmze",
+    "rif": "amz"
+   },
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Signature_Paul_von_Hindenburg.jpg/960px-Signature_Paul_von_Hindenburg.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Signature_Paul_von_Hindenburg.jpg",
+    "credit": "Agence de presse Mondial Photo-Presse",
+    "license": "Public domain"
+   }
   },
   "heftruck": {
    "dutch": "heftruck",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "hef · truck",
+   "exampleNl": "Start de heftruck en rij voorzichtig.",
    "imageQuery": "forklift",
-   "translations": {},
+   "translations": {
+    "ar": "رافعة",
+    "so": "gaari qaadis",
+    "tr": "forklift",
+    "en": "forklift",
+    "fr": "transpalette",
+    "pl": "wózek widłowy",
+    "ro": "stivuitor",
+    "bg": "вилков камион",
+    "uk": "навантажувач",
+    "ru": "погрузчик",
+    "es": "transpaleta",
+    "pt": "empilhadeira",
+    "ti": "ፎርክሊፍት",
+    "am": "ፎርክሊፍት",
+    "fa": "لیفتراک",
+    "ps": "فورکلیفټ",
+    "ku": "forklift",
+    "rif": "forklift"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Toyota_forklift.jpg/960px-Toyota_forklift.jpg",
     "source": "wikipedia",
@@ -230,10 +558,29 @@
   },
   "reachtruck": {
    "dutch": "reachtruck",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "reach · truck",
+   "exampleNl": "Gebruik de reachtruck voor hoge rekken.",
    "imageQuery": "reach truck",
-   "translations": {},
+   "translations": {
+    "ar": "رافعة وصول",
+    "so": "gaari gaadh",
+    "tr": "reach truck",
+    "en": "reach truck",
+    "fr": "transpalette à portée",
+    "pl": "wózek podnośnikowy",
+    "ro": "stivuitor cu braț extensibil",
+    "bg": "reach truck",
+    "uk": "високий підйомник",
+    "ru": "рейч‑трак",
+    "es": "transpaleta de alcance",
+    "pt": "empilhadeira de alcance",
+    "ti": "ሪች ትራክ",
+    "am": "ሪች ትራክ",
+    "fa": "ریچ تراک",
+    "ps": "ريچ ټراک",
+    "ku": "reach truck",
+    "rif": "reachtruck"
+   },
    "image": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Reach-lifttruck-1.jpg",
     "source": "wikipedia",
@@ -244,10 +591,29 @@
   },
   "palletwagen": {
    "dutch": "palletwagen",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "pal · let · wa · gen",
+   "exampleNl": "Duw de palletwagen naar de laadplaats.",
    "imageQuery": "pallet jack",
-   "translations": {},
+   "translations": {
+    "ar": "رافعة منصة",
+    "so": "gaari pallet",
+    "tr": "palet taşıyıcı",
+    "en": "pallet jack",
+    "fr": "transpalette manuel",
+    "pl": "paleciak",
+    "ro": "transpalet manual",
+    "bg": "палетен джак",
+    "uk": "палетний підйомник",
+    "ru": "палетный домкрат",
+    "es": "transpaleta manual",
+    "pt": "transpalete manual",
+    "ti": "ፓሌት ጃክ",
+    "am": "ፓሌት ጃክ",
+    "fa": "جک پالت",
+    "ps": "پالیټ جک",
+    "ku": "pallet jack",
+    "rif": "palletjack"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Pompwagen.jpg/960px-Pompwagen.jpg",
     "source": "wikipedia",
@@ -258,10 +624,29 @@
   },
   "elektrische palletwagen": {
    "dutch": "elektrische palletwagen",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "e · lek · tri · sche pal·let·wa·gen",
+   "exampleNl": "Laad de elektrische palletwagen op.",
    "imageQuery": "electric pallet truck",
-   "translations": {},
+   "translations": {
+    "ar": "رافعة كهربائية للمنصات",
+    "so": "gaari pallet koronto",
+    "tr": "elektrikli palet taşıyıcı",
+    "en": "electric pallet jack",
+    "fr": "transpalette électrique",
+    "pl": "paleciak elektryczny",
+    "ro": "transpalet electric",
+    "bg": "електрически палетен джак",
+    "uk": "електричний палетний підйомник",
+    "ru": "электрический палетный домкрат",
+    "es": "transpaleta eléctrica",
+    "pt": "transpalete elétrica",
+    "ti": "ኤለክትሪክ ፓሌት ጃክ",
+    "am": "ኤለክትሪክ ፓሌት ጃክ",
+    "fa": "جک پالت برقی",
+    "ps": "برقي پالیټ جک",
+    "ku": "pallet jack eleketrîk",
+    "rif": "electricpalletjack"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Pompwagen.jpg/960px-Pompwagen.jpg",
     "source": "wikipedia",
@@ -272,26 +657,80 @@
   },
   "vorken": {
    "dutch": "vorken",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "vor · ken",
+   "exampleNl": "Plaats de pallets op de vorken.",
    "imageQuery": "forklift forks",
-   "translations": {},
-   "image": null
+   "translations": {
+    "en": "forks",
+    "ar": "شوكي",
+    "so": "fargeeto",
+    "tr": "çatal",
+    "fr": "fourches",
+    "pl": "widełki",
+    "ro": "furci",
+    "bg": "вилици",
+    "uk": "вилки",
+    "ru": "вилы",
+    "es": "horquillas",
+    "pt": "garras",
+    "ti": "ውልቃት",
+    "am": "ፈርጅ",
+    "fa": "چنگال",
+    "ps": "څنګل",
+    "ku": "çeng",
+    "rif": "agwi"
+   },
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Printing_houses_in_Tehran_-_11_March_2013_04.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Printing_houses_in_Tehran_-_11_March_2013_04.jpg",
+    "credit": "Hamed Malekpour",
+    "license": "CC BY 4.0"
+   }
   },
   "batterij": {
    "dutch": "batterij",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "bat · te · rij",
+   "exampleNl": "Vervang de batterij van de heftruck.",
    "imageQuery": "forklift battery",
-   "translations": {},
+   "translations": {
+    "en": "battery",
+    "ar": "بطارية",
+    "so": "batariga",
+    "tr": "pil",
+    "fr": "batterie",
+    "pl": "bateria",
+    "ro": "baterie",
+    "bg": "батерия",
+    "uk": "акумулятор",
+    "ru": "аккумулятор",
+    "es": "batería",
+    "pt": "bateria",
+    "ti": "ባተሪ",
+    "am": "ባተሪ",
+    "fa": "باتری",
+    "ps": "بیټرۍ",
+    "ku": "batarya",
+    "rif": "batray"
+   },
    "image": null
   },
   "laadstation": {
    "dutch": "laadstation",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "laad·sta·tion",
+   "exampleNl": "Laad de heftruck bij het laadstation.",
    "imageQuery": "charging station",
-   "translations": {},
+   "translations": {
+    "en": "charging station",
+    "ar": "محطة شحن",
+    "so": "saldhig",
+    "tr": "şarj istasyonu",
+    "fr": "borne charge",
+    "pl": "stacja ładowania",
+    "ro": "stație încărcare",
+    "bg": "зарядно устройство",
+    "uk": "зарядна станція"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/TeslaV2DualCable.jpg/960px-TeslaV2DualCable.jpg",
     "source": "wikipedia",
@@ -324,10 +763,29 @@
   },
   "handscanner": {
    "dutch": "handscanner",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "hand·scan·ner",
+   "exampleNl": "Gebruik de handscanner nu.",
    "imageQuery": "barcode scanner",
-   "translations": {},
+   "translations": {
+    "ar": "ماسح الباركود",
+    "so": "koodka baar",
+    "tr": "barkod tarayıcı",
+    "en": "barcode scanner",
+    "fr": "lecteur code-barres",
+    "pl": "skaner kodów",
+    "ro": "scanner coduri",
+    "bg": "скенер за баркод",
+    "uk": "сканер штрих-коду",
+    "ru": "сканер штрихкода",
+    "es": "lector de códigos",
+    "pt": "leitor de código",
+    "ti": "ባርኮድ ስካነር",
+    "am": "ባርኮድ ስካነር",
+    "fa": "اسکنر بارکد",
+    "ps": "بارکوډ سکینر",
+    "ku": "skanera barkod",
+    "rif": "skaner n barcode"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Tally_scanning_robot.webp/960px-Tally_scanning_robot.webp",
     "source": "wikipedia",
@@ -338,26 +796,89 @@
   },
   "barcode": {
    "dutch": "barcode",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "bar·code",
+   "exampleNl": "Scan de barcode nu.",
    "imageQuery": "barcode",
-   "translations": {},
+   "translations": {
+    "ar": "باركود",
+    "so": "kood",
+    "tr": "barkod",
+    "en": "barcode",
+    "fr": "code-barres",
+    "pl": "kod kreskowy",
+    "ro": "cod de bare",
+    "bg": "баркод",
+    "uk": "штрих-код",
+    "ru": "штрихкод",
+    "es": "código de barras",
+    "pt": "código de barras",
+    "ti": "ባርኮድ",
+    "am": "ባርኮድ",
+    "fa": "بارکد",
+    "ps": "بارکوډ",
+    "ku": "barkod",
+    "rif": "barcode"
+   },
    "image": null
   },
   "picklijst": {
    "dutch": "picklijst",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "pick·lijst",
+   "exampleNl": "Check de picklijst eerst.",
    "imageQuery": "pick list",
-   "translations": {},
-   "image": null
+   "translations": {
+    "ar": "قائمة الاختيار",
+    "so": "liiska xulashada",
+    "tr": "seçim listesi",
+    "en": "pick list",
+    "fr": "liste de prélèvement",
+    "pl": "lista kompletacji",
+    "ro": "listă de preluare",
+    "bg": "лист за пикиране",
+    "uk": "список комплектування",
+    "ru": "лист подбора",
+    "es": "lista de picking",
+    "pt": "lista de picking",
+    "ti": "ምርጫ ዝርዝር",
+    "am": "ምርጫ ዝርዝር",
+    "fa": "فهرست انتخاب",
+    "ps": "د انتخاب لیست",
+    "ku": "listeya hilbijartin",
+    "rif": "lista n pick"
+   },
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Dacia_1310_Pick-Up_1991.jpg/960px-Dacia_1310_Pick-Up_1991.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Dacia_1310_Pick-Up_1991.jpg",
+    "credit": "Banffy",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "rolcontainer": {
    "dutch": "rolcontainer",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "rol·con·tainer",
+   "exampleNl": "Plaats de goederen in de rolcontainer.",
    "imageQuery": "roll container",
-   "translations": {},
+   "translations": {
+    "ar": "حاوية دوارة",
+    "so": "sanduuqa roolka",
+    "tr": "rulo konteyner",
+    "en": "roll container",
+    "fr": "conteneur roulant",
+    "pl": "kontener rolkowy",
+    "ro": "container rulă",
+    "bg": "ролен контейнер",
+    "uk": "роловий контейнер",
+    "ru": "роликовый контейнер",
+    "es": "contenedor rodante",
+    "pt": "contentor rolante",
+    "ti": "ሮል ኮንተነር",
+    "am": "ሮል ኮንተነር",
+    "fa": "محفظه رول",
+    "ps": "رول کانټینر",
+    "ku": "konteynera roll",
+    "rif": "container n rol"
+   },
    "image": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Trekband.jpg",
     "source": "wikipedia",
@@ -368,34 +889,122 @@
   },
   "artikel": {
    "dutch": "artikel",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "ar·ti·kel",
+   "exampleNl": "Dit artikel is op voorraad.",
    "imageQuery": "product item",
-   "translations": {},
-   "image": null
+   "translations": {
+    "ar": "صنف",
+    "so": "alaabta",
+    "tr": "ürün",
+    "en": "product item",
+    "fr": "article",
+    "pl": "produkt",
+    "ro": "articol",
+    "bg": "артикул",
+    "uk": "артикул",
+    "ru": "артикул",
+    "es": "artículo",
+    "pt": "artigo",
+    "ti": "አንቀጽ",
+    "am": "አንቀጽ",
+    "fa": "محصول",
+    "ps": "محصول",
+    "ku": "artikil",
+    "rif": "artikel"
+   },
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Pastellkreide_--_2025_--_8665.jpg/960px-Pastellkreide_--_2025_--_8665.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Pastellkreide_--_2025_--_8665.jpg",
+    "credit": "Dietmar Rabich",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "aantal": {
    "dutch": "aantal",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "aan·tal",
+   "exampleNl": "Het aantal pallets is groot.",
    "imageQuery": "quantity",
-   "translations": {},
-   "image": null
+   "translations": {
+    "ar": "الكمية",
+    "so": "tirada",
+    "tr": "miktar",
+    "en": "quantity",
+    "fr": "quantité",
+    "pl": "ilość",
+    "ro": "cantitate",
+    "bg": "количество",
+    "uk": "кількість",
+    "ru": "количество",
+    "es": "cantidad",
+    "pt": "quantidade",
+    "ti": "ቁጥር",
+    "am": "ብዛት",
+    "fa": "مقدار",
+    "ps": "مقدار",
+    "ku": "hejmar",
+    "rif": "agraw"
+   },
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/QTY_Code.jpg/960px-QTY_Code.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:QTY_Code.jpg",
+    "credit": "Shuguang Zhang",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "locatie": {
    "dutch": "locatie",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "lo·ca·tie",
+   "exampleNl": "De locatie staat op het bord.",
    "imageQuery": "warehouse location label",
-   "translations": {},
+   "translations": {
+    "ar": "الموقع",
+    "so": "goobta",
+    "tr": "konum",
+    "en": "location",
+    "fr": "emplacement",
+    "pl": "lokalizacja",
+    "ro": "locație",
+    "bg": "локация",
+    "uk": "місцезнаходження",
+    "ru": "место",
+    "es": "ubicación",
+    "pt": "localização",
+    "ti": "ቦታ",
+    "am": "ቦታ",
+    "fa": "محل",
+    "ps": "ځای",
+    "ku": "cîh",
+    "rif": "taddart"
+   },
    "image": null
   },
   "tape": {
    "dutch": "tape",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "ta·pe",
+   "exampleNl": "Pak de tape voor de dozen.",
    "imageQuery": "packing tape",
-   "translations": {},
+   "translations": {
+    "ar": "شريط تغليف",
+    "so": "cajalad xirmo",
+    "tr": "paketleme bandı",
+    "en": "packing tape",
+    "fr": "ruban d'emballage",
+    "pl": "taśma pakowa",
+    "ro": "bandă de ambalat",
+    "bg": "опаковъчна лента",
+    "uk": "пакувальна стрічка",
+    "ru": "упаковочная лента",
+    "es": "cinta de embalaje",
+    "pt": "fita de embalagem",
+    "ti": "ታፕ ናብ ምዝገባ",
+    "am": "የማሸጊያ ተፕ",
+    "fa": "نوار بسته‌بندی",
+    "ps": "د بسته بندۍ ټېپ",
+    "ku": "tepsa pakê",
+    "rif": "tepsa"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Common_packing_tape_gun.png/960px-Common_packing_tape_gun.png",
     "source": "wikipedia",
@@ -406,10 +1015,29 @@
   },
   "tapepistool": {
    "dutch": "tapepistool",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "ta·pe·pis·tool",
+   "exampleNl": "Gebruik het tapepistool voor de zakken.",
    "imageQuery": "tape dispenser gun",
-   "translations": {},
+   "translations": {
+    "ar": "مسدس شريط",
+    "so": "qoriga tepsa",
+    "tr": "bant dispenser",
+    "en": "tape dispenser",
+    "fr": "pistolet à ruban",
+    "pl": "pistolet do taśmy",
+    "ro": "pistol de bandă",
+    "bg": "пистолет за лента",
+    "uk": "пістолет для скотчу",
+    "ru": "пистолет для ленты",
+    "es": "pistola de cinta",
+    "pt": "pistola de fita",
+    "ti": "ታፕ ሞተር",
+    "am": "የተፕ መልቀቂያ",
+    "fa": "دستگاه چسب نوار",
+    "ps": "د ټیپ وسلې",
+    "ku": "pistoletê tepsê",
+    "rif": "pistolet teps"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Blue_metal_handheld_tape_dispenser_2.jpg/960px-Blue_metal_handheld_tape_dispenser_2.jpg",
     "source": "wikimedia",
@@ -420,10 +1048,29 @@
   },
   "karton": {
    "dutch": "karton",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "kar·ton",
+   "exampleNl": "Leg het karton op de tafel.",
    "imageQuery": "cardboard",
-   "translations": {},
+   "translations": {
+    "ar": "كرتون",
+    "so": "kartoon",
+    "tr": "karton",
+    "en": "cardboard",
+    "fr": "carton",
+    "pl": "karton",
+    "ro": "carton",
+    "bg": "картон",
+    "uk": "картон",
+    "ru": "картон",
+    "es": "cartón",
+    "pt": "cartão",
+    "ti": "ካርቶን",
+    "am": "ካርቶን",
+    "fa": "کارتن",
+    "ps": "کارټن",
+    "ku": "karton",
+    "rif": "kartun"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/57_Cardboard_stacked_for_recycling_pick_up_in_Kuala_Lumpur%2C_Malaysia_-_free_photo_with_attribution_%28Creative_Commons%29.jpg/960px-57_Cardboard_stacked_for_recycling_pick_up_in_Kuala_Lumpur%2C_Malaysia_-_free_photo_with_attribution_%28Creative_Commons%29.jpg",
     "source": "wikipedia",
@@ -434,10 +1081,29 @@
   },
   "vulmateriaal": {
    "dutch": "vulmateriaal",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "vul·ma·te·ri·aal",
+   "exampleNl": "Gebruik het vulmateriaal voor de dozen.",
    "imageQuery": "packing peanuts",
-   "translations": {},
+   "translations": {
+    "ar": "حبيبات تعبئة",
+    "so": "gudubka xumbo",
+    "tr": "dolgu topakları",
+    "en": "packing peanuts",
+    "fr": "coques mousse",
+    "pl": "kulki styropianowe",
+    "ro": "bobițe de spumă",
+    "bg": "пакетни топчета",
+    "uk": "пакувальні горошки",
+    "ru": "упаковочный горох",
+    "es": "bolas de espuma",
+    "pt": "espuma de enchimento",
+    "ti": "ጽብቕቲ ሓረር",
+    "am": "የጥቅል ቦት",
+    "fa": "پیکن‌های بسته‌بندی",
+    "ps": "د بستې نخود",
+    "ku": "peynikên pakê",
+    "rif": "tibzatin n tazwart"
+   },
    "image": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Foam_Peanuts.jpg",
     "source": "wikipedia",
@@ -448,10 +1114,29 @@
   },
   "folie": {
    "dutch": "folie",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "fo·lie",
+   "exampleNl": "Wikkel de pallet met folie.",
    "imageQuery": "stretch wrap",
-   "translations": {},
+   "translations": {
+    "ar": "فيلم مطاطي",
+    "so": "duubista balaastigga",
+    "tr": "streç film",
+    "en": "stretch wrap",
+    "fr": "film étirable",
+    "pl": "folie rozciągana",
+    "ro": "folie extensibilă",
+    "bg": "стретч фолио",
+    "uk": "стретч плівка",
+    "ru": "стретч-обёртка",
+    "es": "film estirable",
+    "pt": "filme estirável",
+    "ti": "ሽቦ ዝተርጎሙ",
+    "am": "ሽቦ የሚይዝ",
+    "fa": "رول استرچ",
+    "ps": "ستریچ فلم",
+    "ku": "filmê stretch",
+    "rif": "film stretch"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Pallet_wrapper.jpg/960px-Pallet_wrapper.jpg",
     "source": "wikipedia",
@@ -462,10 +1147,29 @@
   },
   "etiket": {
    "dutch": "etiket",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "e·ti·ket",
+   "exampleNl": "Plak het etiket op de doos.",
    "imageQuery": "label",
-   "translations": {},
+   "translations": {
+    "ar": "ملصق",
+    "so": "calaamad",
+    "tr": "etiket",
+    "en": "label",
+    "fr": "étiquette",
+    "pl": "etykieta",
+    "ro": "etichetă",
+    "bg": "етикет",
+    "uk": "етикетка",
+    "ru": "этикетка",
+    "es": "etiqueta",
+    "pt": "etiqueta",
+    "ti": "ምልክት",
+    "am": "ምልክት",
+    "fa": "برچسب",
+    "ps": "نښه",
+    "ku": "etiket",
+    "rif": "etiket"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/USDA_Organic_milk_cap_label.jpg/960px-USDA_Organic_milk_cap_label.jpg",
     "source": "wikipedia",
@@ -476,10 +1180,29 @@
   },
   "schaar": {
    "dutch": "schaar",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "scha·ar",
+   "exampleNl": "Knip het papier met de schaar.",
    "imageQuery": "scissors",
-   "translations": {},
+   "translations": {
+    "ar": "مقص",
+    "so": "maqas",
+    "tr": "makas",
+    "en": "scissors",
+    "fr": "ciseaux",
+    "pl": "nożyczki",
+    "ro": "foarfece",
+    "bg": "ножици",
+    "uk": "ножиці",
+    "ru": "ножницы",
+    "es": "tijeras",
+    "pt": "tesoura",
+    "ti": "ማርገቢ",
+    "am": "ማርገቢ",
+    "fa": "قیچی",
+    "ps": "قینچی",
+    "ku": "makas",
+    "rif": "makas"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Standard_household_scissors.jpg/960px-Standard_household_scissors.jpg",
     "source": "wikipedia",
@@ -504,10 +1227,29 @@
   },
   "verzending": {
    "dutch": "verzending",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "ver · zen · ding",
+   "exampleNl": "De verzending is vandaag klaar.",
    "imageQuery": "shipping",
-   "translations": {},
+   "translations": {
+    "ar": "شحن",
+    "so": "dhoofin",
+    "tr": "nakliye",
+    "en": "shipping",
+    "fr": "expédition",
+    "pl": "wysyłka",
+    "ro": "expediere",
+    "bg": "изпращане",
+    "uk": "відправка",
+    "ru": "отправка",
+    "es": "envío",
+    "pt": "envio",
+    "ti": "መላኪ",
+    "am": "መላኪያ",
+    "fa": "حمل",
+    "ps": "لېږد",
+    "ku": "guhastin",
+    "rif": "tawri"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Shipping_routes_red_black.png/960px-Shipping_routes_red_black.png",
     "source": "wikipedia",
@@ -518,10 +1260,29 @@
   },
   "pakket": {
    "dutch": "pakket",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "pak · ket",
+   "exampleNl": "Pak het pakket en lever.",
    "imageQuery": "parcel",
-   "translations": {},
+   "translations": {
+    "ar": "طرد",
+    "so": "xirmo",
+    "tr": "paket",
+    "en": "parcel",
+    "fr": "colis",
+    "pl": "paczka",
+    "ro": "colet",
+    "bg": "пакет",
+    "uk": "посилка",
+    "ru": "посылка",
+    "es": "paquete",
+    "pt": "pacote",
+    "ti": "ፓርሰል",
+    "am": "ፓርሰል",
+    "fa": "بسته",
+    "ps": "پارسل",
+    "ku": "paket",
+    "rif": "paket"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/GLS_Parcel_locker_%28Automated_parcel_machine%29%2C_Hungary.jpg/960px-GLS_Parcel_locker_%28Automated_parcel_machine%29%2C_Hungary.jpg",
     "source": "wikimedia",
@@ -532,10 +1293,29 @@
   },
   "adres": {
    "dutch": "adres",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "a·dres",
+   "exampleNl": "Controleer het adres op het label.",
    "imageQuery": "address label",
-   "translations": {},
+   "translations": {
+    "ar": "عنوان",
+    "so": "cinwaan",
+    "tr": "adres",
+    "en": "address",
+    "fr": "adresse",
+    "pl": "adres",
+    "ro": "adres",
+    "bg": "адрес",
+    "uk": "адрес",
+    "ru": "адрес",
+    "es": "dirección",
+    "pt": "endereço",
+    "ti": "ኣድራሻ",
+    "am": "አድራሻ",
+    "fa": "آدرس",
+    "ps": "پته",
+    "ku": "navnîşan",
+    "rif": "tansa"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Envelope_-_Boonville_Address-000.jpg/960px-Envelope_-_Boonville_Address-000.jpg",
     "source": "wikipedia",
@@ -546,26 +1326,83 @@
   },
   "container": {
    "dutch": "container",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "con · tai · ner",
+   "exampleNl": "Plaats de container bij de laadplaats.",
    "imageQuery": "skip container",
-   "translations": {},
+   "translations": {
+    "ar": "حاوية",
+    "so": "sanduuq",
+    "tr": "konteyner",
+    "en": "container",
+    "fr": "conteneur",
+    "pl": "kontener",
+    "ro": "container",
+    "bg": "контейнер",
+    "uk": "контейнер",
+    "ru": "контейнер",
+    "es": "contenedor",
+    "pt": "contentor",
+    "ti": "ኮንተነር",
+    "am": "ኮንተነር",
+    "fa": "کانتینر",
+    "ps": "کانټینر",
+    "ku": "konteyner",
+    "rif": "kontener"
+   },
    "image": null
   },
   "route": {
    "dutch": "route",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "rou · te",
+   "exampleNl": "Volg de route naar klant.",
    "imageQuery": "delivery route",
-   "translations": {},
+   "translations": {
+    "ar": "مسار",
+    "so": "waddo",
+    "tr": "rota",
+    "en": "route",
+    "fr": "itinéraire",
+    "pl": "trasa",
+    "ro": "rută",
+    "bg": "маршрут",
+    "uk": "маршрут",
+    "ru": "маршрут",
+    "es": "ruta",
+    "pt": "rota",
+    "ti": "መንገዲ",
+    "am": "መንገድ",
+    "fa": "مسیر",
+    "ps": "لاره",
+    "ku": "rê",
+    "rif": "tareq"
+   },
    "image": null
   },
   "chauffeur": {
    "dutch": "chauffeur",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "chauf·eur",
+   "exampleNl": "De chauffeur rijdt de truck.",
    "imageQuery": "truck driver",
-   "translations": {},
+   "translations": {
+    "ar": "سائق شاحنة",
+    "so": "darawalka gaadhiga",
+    "tr": "kamyon sürücüsü",
+    "en": "truck driver",
+    "fr": "chauffeur de camion",
+    "pl": "kierowca ciężarówki",
+    "ro": "șofer de camion",
+    "bg": "шофьор камион",
+    "uk": "водій вантажівки",
+    "ru": "водитель грузовика",
+    "es": "conductor de camión",
+    "pt": "motorista de caminhão",
+    "ti": "ናይ ሓቢል ነባር",
+    "am": "የትራክ አሽከርካሪ",
+    "fa": "راننده کامیون",
+    "ps": "د ټرک چلونکی",
+    "ku": "ajokara kamyonê",
+    "rif": "amzwar n ubrid"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Truckdriver.jpg/960px-Truckdriver.jpg",
     "source": "wikipedia",
@@ -576,10 +1413,29 @@
   },
   "laden": {
    "dutch": "laden",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "la·den",
+   "exampleNl": "We laden de truck.",
    "imageQuery": "loading truck",
-   "translations": {},
+   "translations": {
+    "ar": "شاحنة تحميل",
+    "so": "gaadhiga rar",
+    "tr": "yükleme kamyonu",
+    "en": "loading truck",
+    "fr": "camion de chargement",
+    "pl": "ciągnik załadunkowy",
+    "ro": "camion de încărcat",
+    "bg": "товарен камион",
+    "uk": "вантажівка завантаження",
+    "ru": "грузовик погрузки",
+    "es": "camión de carga",
+    "pt": "caminhão de carga",
+    "ti": "ባል ጽዕነት",
+    "am": "ባልጣሊ መጫን",
+    "fa": "کامیون بارگیری",
+    "ps": "د بارولو ټرک",
+    "ku": "kamyonê barkirinê",
+    "rif": "amzwar n ubrid"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/PK_Truck_on_N-5_near_Thatta_asv2020-02_img2.jpg/960px-PK_Truck_on_N-5_near_Thatta_asv2020-02_img2.jpg",
     "source": "wikimedia",
@@ -590,10 +1446,29 @@
   },
   "vrachtbrief": {
    "dutch": "vrachtbrief",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "vracht·brief",
+   "exampleNl": "Check de vrachtbrief meteen.",
    "imageQuery": "consignment note",
-   "translations": {},
+   "translations": {
+    "ar": "وصل شحن",
+    "so": "warqadda rarka",
+    "tr": "sevk iradesi",
+    "en": "consignment note",
+    "fr": "bordereau d'expédition",
+    "pl": "list przewozowy",
+    "ro": "scrisoare de trimitere",
+    "bg": "товарителен лист",
+    "uk": "товарно-накладна",
+    "ru": "товарно-накладная",
+    "es": "nota de envío",
+    "pt": "nota de remessa",
+    "ti": "ቅጽበት ልክ",
+    "am": "መልእክት የሚልክ",
+    "fa": "سند حمل",
+    "ps": "د مال لیږد سند",
+    "ku": "belgeya barkirina",
+    "rif": "tazrigt n ubrid"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Connaissement_conteneur.JPG/960px-Connaissement_conteneur.JPG",
     "source": "wikipedia",
@@ -604,18 +1479,62 @@
   },
   "voorraad": {
    "dutch": "voorraad",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "voor·raad",
+   "exampleNl": "De voorraad is laag.",
    "imageQuery": "inventory stock",
-   "translations": {},
-   "image": null
+   "translations": {
+    "ar": "مخزون",
+    "so": "alaab",
+    "tr": "stok",
+    "en": "inventory stock",
+    "fr": "stock d'inventaire",
+    "pl": "zapas",
+    "ro": "stoc inventar",
+    "bg": "запас",
+    "uk": "запас",
+    "ru": "запас",
+    "es": "inventario",
+    "pt": "estoque",
+    "ti": "ኣቕርብቲ",
+    "am": "ተከልክለት",
+    "fa": "موجودی",
+    "ps": "ذخیره",
+    "ku": "stoka",
+    "rif": "tawriwt"
+   },
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Kerosene_inventory_stock_levels.webp/960px-Kerosene_inventory_stock_levels.webp",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Kerosene_inventory_stock_levels.webp",
+    "credit": "Wikideas1",
+    "license": "CC0"
+   }
   },
   "telling": {
    "dutch": "telling",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "tel·ling",
+   "exampleNl": "We doen een telling.",
    "imageQuery": "stocktaking",
-   "translations": {},
+   "translations": {
+    "ar": "جرد",
+    "so": "tirinta",
+    "tr": "sayım",
+    "en": "stocktaking",
+    "fr": "inventaire",
+    "pl": "spis",
+    "ro": "inventariere",
+    "bg": "инвентаризация",
+    "uk": "перепис",
+    "ru": "перепись",
+    "es": "recuento",
+    "pt": "contagem",
+    "ti": "ምኽንያት",
+    "am": "ክትተንብግ",
+    "fa": "سهم‌گیری",
+    "ps": "شمیرنه",
+    "ku": "jimarekirin",
+    "rif": "tamgirt"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Allentown_Project_042.jpg/960px-Allentown_Project_042.jpg",
     "source": "wikipedia",
@@ -626,10 +1545,29 @@
   },
   "tekort": {
    "dutch": "tekort",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "te · kort",
+   "exampleNl": "Er is een tekort.",
    "imageQuery": "empty shelf",
-   "translations": {},
+   "translations": {
+    "ar": "رف فارغ",
+    "so": "helf madhan",
+    "tr": "boş raf",
+    "en": "empty shelf",
+    "fr": "étagère vide",
+    "pl": "pusta półka",
+    "ro": "raft gol",
+    "bg": "празна рафта",
+    "uk": "порожня полиця",
+    "ru": "пустая полка",
+    "es": "estantería vacía",
+    "pt": "prateleira vazia",
+    "ti": "ባዕል ቦታ",
+    "am": "ባዶ ሣጥን",
+    "fa": "قفسه خالی",
+    "ps": "تش الماری",
+    "ku": "rêza vala",
+    "rif": "taddart d amɣar"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Empty_bread_shelf_at_supermarket.jpg/960px-Empty_bread_shelf_at_supermarket.jpg",
     "source": "wikimedia",
@@ -640,10 +1578,29 @@
   },
   "schade": {
    "dutch": "schade",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "scha · de",
+   "exampleNl": "De doos heeft schade.",
    "imageQuery": "damaged box",
-   "translations": {},
+   "translations": {
+    "ar": "صندوق متضرر",
+    "so": "sanduuq dhaawacan",
+    "tr": "hasarlı kutu",
+    "en": "damaged box",
+    "fr": "boîte endommagée",
+    "pl": "uszkodzone pudełko",
+    "ro": "cutie deteriorată",
+    "bg": "повредена кутия",
+    "uk": "пошкоджена коробка",
+    "ru": "повреждённая коробка",
+    "es": "caja dañada",
+    "pt": "caixa danificada",
+    "ti": "ተብልጽባሕ ሳጥን",
+    "am": "ተበልጥ ሣጥን",
+    "fa": "جعبه آسیب‌دیده",
+    "ps": "زیانمن بکس",
+    "ku": "qutîkê xest",
+    "rif": "tanqilt n tburt"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Crashed_Opel_Astra_F.jpg/960px-Crashed_Opel_Astra_F.jpg",
     "source": "wikipedia",
@@ -654,10 +1611,29 @@
   },
   "retour": {
    "dutch": "retour",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "re · tour",
+   "exampleNl": "Het pakket is retour.",
    "imageQuery": "returned package",
-   "translations": {},
+   "translations": {
+    "ar": "طرود مرتجعة",
+    "so": "xirmo la soo celiyay",
+    "tr": "iade paketi",
+    "en": "returned package",
+    "fr": "colis retourné",
+    "pl": "zwrócona paczka",
+    "ro": "pachet returnat",
+    "bg": "върнат пакет",
+    "uk": "повернений пакет",
+    "ru": "возвращённый пакет",
+    "es": "paquete devuelto",
+    "pt": "pacote devolvido",
+    "ti": "ዝተመለሰ ፓኬጅ",
+    "am": "የተመለሰ ጥቅል",
+    "fa": "بسته بازگشتی",
+    "ps": "بېرته ورکړل شوی بسته",
+    "ku": "pakêt vegerî",
+    "rif": "takkṛi n wakkas"
+   },
    "image": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Slides_from_mars_sample_return_presentations_04.png",
     "source": "wikimedia",
@@ -668,10 +1644,29 @@
   },
   "houdbaarheidsdatum": {
    "dutch": "houdbaarheidsdatum",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "houd · baar · heids · da · tum",
+   "exampleNl": "Check de houdbaarheidsdatum.",
    "imageQuery": "expiry date",
-   "translations": {},
+   "translations": {
+    "ar": "تاريخ الانتهاء",
+    "so": "taariikh dhamaadka",
+    "tr": "son kullanma tarihi",
+    "en": "expiry date",
+    "fr": "date de péremption",
+    "pl": "data ważności",
+    "ro": "data expirării",
+    "bg": "срок на годност",
+    "uk": "термін придатності",
+    "ru": "срок годности",
+    "es": "fecha de caducidad",
+    "pt": "data de validade",
+    "ti": "ቀን ሽምር",
+    "am": "የሚወድቅ ቀን",
+    "fa": "تاریخ انقضا",
+    "ps": "د ختم نیټه",
+    "ku": "dîroka qedexekirinê",
+    "rif": "ass n temddukt"
+   },
    "image": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Expiration.jpg",
     "source": "wikipedia",
@@ -682,10 +1677,29 @@
   },
   "batchnummer": {
    "dutch": "batchnummer",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "batch · nu·mer",
+   "exampleNl": "Vul het batchnummer in.",
    "imageQuery": "lot number",
-   "translations": {},
+   "translations": {
+    "ar": "رقم الدفعة",
+    "so": "nambarka qaybta",
+    "tr": "lot numarası",
+    "en": "lot number",
+    "fr": "numéro de lot",
+    "pl": "numer partii",
+    "ro": "număr lot",
+    "bg": "номер на партида",
+    "uk": "номер партії",
+    "ru": "номер партии",
+    "es": "número de lote",
+    "pt": "número do lote",
+    "ti": "ቁጽሪ ቦታ",
+    "am": "የቦታ ቁጥር",
+    "fa": "شمارهٔ دسته",
+    "ps": "د لټ شمېر",
+    "ku": "hejmara lotê",
+    "rif": "amḍan n lott"
+   },
    "image": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/QF_3pdr_Cartridge_1886_Base.JPG",
     "source": "wikipedia",
@@ -696,10 +1710,29 @@
   },
   "computer": {
    "dutch": "computer",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "com · pu · ter",
+   "exampleNl": "Kijk op de computer voor de cijfers.",
    "imageQuery": "computer screen",
-   "translations": {},
+   "translations": {
+    "ar": "شاشة",
+    "so": "shaashad",
+    "tr": "monitör",
+    "en": "monitor",
+    "fr": "écran",
+    "pl": "monitor",
+    "ro": "monitor",
+    "bg": "монитор",
+    "uk": "монітор",
+    "ru": "монитор",
+    "es": "monitor",
+    "pt": "monitor",
+    "ti": "ሞኒተር",
+    "am": "ሞኒተር",
+    "fa": "مانیتور",
+    "ps": "مانېټر",
+    "ku": "monitor",
+    "rif": "monitor"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Students_using_a_computer_laptop.jpg/960px-Students_using_a_computer_laptop.jpg",
     "source": "wikipedia",
@@ -710,10 +1743,29 @@
   },
   "veiligheidsschoenen": {
    "dutch": "veiligheidsschoenen",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "vei · ligt · heids· scho· nen",
+   "exampleNl": "Draag de veiligheidsschoenen tijdens het werk.",
    "imageQuery": "steel-toe boot",
-   "translations": {},
+   "translations": {
+    "ar": "حذاء أمان",
+    "so": "kabaha amniga",
+    "tr": "çelik bot",
+    "en": "safety boot",
+    "fr": "botte sécurité",
+    "pl": "buty ochronne",
+    "ro": "cizme siguranță",
+    "bg": "стоманени обувки",
+    "uk": "захисне взуття",
+    "ru": "защитные ботинки",
+    "es": "botas seguridad",
+    "pt": "botas segurança",
+    "ti": "ጫማ ደህንነት",
+    "am": "የደህንነት ጫማ",
+    "fa": "کفش ایمنی",
+    "ps": "د خوندیتوب بوټ",
+    "ku": "pêlê ewlehî",
+    "rif": "tazzayt n tmazirt"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Steel-toe_boots.jpg/960px-Steel-toe_boots.jpg",
     "source": "wikipedia",
@@ -724,10 +1776,29 @@
   },
   "fluohesje": {
    "dutch": "fluohesje",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "flu· o· hes· je",
+   "exampleNl": "Zet het fluohesje aan bij de poort.",
    "imageQuery": "high-visibility clothing",
-   "translations": {},
+   "translations": {
+    "ar": "سترة عاكسة",
+    "so": "jaakad muuqaal",
+    "tr": "yansıyan yelek",
+    "en": "high‑visibility vest",
+    "fr": "gilet visibilité",
+    "pl": "kamizelka odblaskowa",
+    "ro": "vestă reflectorizantă",
+    "bg": "отразителен жилет",
+    "uk": "світловідбивний жилет",
+    "ru": "сигнальный жилет",
+    "es": "chaleco reflectante",
+    "pt": "colete refletor",
+    "ti": "ቬስት ብርሃን",
+    "am": "ብርሃን ቫስት",
+    "fa": "جلیقه بازتابی",
+    "ps": "روښانه جاکټ",
+    "ku": "jiletê dîtina bilind",
+    "rif": "tazzayt n tili"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Warnweste_gelb.jpg/960px-Warnweste_gelb.jpg",
     "source": "wikipedia",
@@ -738,10 +1809,18 @@
   },
   "helm": {
    "dutch": "helm",
-   "syllables": null,
-   "exampleNl": null,
+   "syllables": "helm",
+   "exampleNl": "Neem de helm voordat je start.",
    "imageQuery": "hard hat",
-   "translations": {},
+   "translations": {
+    "ar": "خوذة",
+    "so": "koofiyadda adag",
+    "tr": "kask",
+    "en": "hard hat",
+    "fr": "casque",
+    "pl": "kask",
+    "ro": "cască"
+   },
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Cologne_Germany_Industrial-work-with-Personal-Protective-Equipment-04.jpg/960px-Cologne_Germany_Industrial-work-with-Personal-Protective-Equipment-04.jpg",
     "source": "wikipedia",
@@ -770,7 +1849,13 @@
    "exampleNl": null,
    "imageQuery": "pedestrian walkway marking",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Evening_view_of_Chatham_Waterfront_Bus_Station_with_blue_safety_barriers_during_improvement_works%2C_showing_bus_platform%2C_pedestrian_walkway%2C_and_advertising_board_on_Globe_Lane%2C_Chatham%2C_Kent%2C_England.jpg/960px-thumbnail.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Evening_view_of_Chatham_Waterfront_Bus_Station_with_blue_safety_barriers_during_improvement_works,_showing_bus_platform,_pedestrian_walkway,_and_advertising_board_on_Globe_Lane,_Chatham,_Kent,_England.jpg",
+    "credit": "OathOn",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "spiegel": {
    "dutch": "spiegel",
@@ -820,7 +1905,13 @@
    "exampleNl": null,
    "imageQuery": "lifting box correctly",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/First_Juke_Box_in_the_World_made_by_the_Multi-Phonograph_Company_in_Grand_Rapids_in_1904.jpg/960px-First_Juke_Box_in_the_World_made_by_the_Multi-Phonograph_Company_in_Grand_Rapids_in_1904.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:First_Juke_Box_in_the_World_made_by_the_Multi-Phonograph_Company_in_Grand_Rapids_in_1904.jpg",
+    "credit": "Krämer.Rolf",
+    "license": "CC0"
+   }
   },
   "rug": {
    "dutch": "rug",
@@ -912,7 +2003,13 @@
    "exampleNl": null,
    "imageQuery": "team lift",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Lift_Team_%284624802688%29.jpg/960px-Lift_Team_%284624802688%29.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Lift_Team_(4624802688).jpg",
+    "credit": "liftconferencephotos from Geneva, Switzerland",
+    "license": "CC BY 2.0"
+   }
   },
   "koelcel": {
    "dutch": "koelcel",
@@ -920,7 +2017,13 @@
    "exampleNl": null,
    "imageQuery": "cold storage room",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/PSM_V39_D038_Room_in_a_cold_storage_warehouse.jpg/960px-PSM_V39_D038_Room_in_a_cold_storage_warehouse.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:PSM_V39_D038_Room_in_a_cold_storage_warehouse.jpg",
+    "credit": "Unknown authorUnknown author",
+    "license": "Public domain"
+   }
   },
   "vriescel": {
    "dutch": "vriescel",
@@ -1114,7 +2217,13 @@
    "exampleNl": null,
    "imageQuery": "team leader",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Team_leader_Mohan_Tamang_with_award.jpg/960px-Team_leader_Mohan_Tamang_with_award.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Team_leader_Mohan_Tamang_with_award.jpg",
+    "credit": "Mohantmg",
+    "license": "CC0"
+   }
   },
   "werkrooster": {
    "dutch": "werkrooster",
@@ -1342,7 +2451,13 @@
    "exampleNl": null,
    "imageQuery": "glass cleaner spray",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Middle-aged_woman_cleaning_a_window_with_a_cloth_and_spray_cleaner.jpg/960px-Middle-aged_woman_cleaning_a_window_with_a_cloth_and_spray_cleaner.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Middle-aged_woman_cleaning_a_window_with_a_cloth_and_spray_cleaner.jpg",
+    "credit": "Shixart1985",
+    "license": "CC BY 2.0"
+   }
   },
   "bleekwater": {
    "dutch": "bleekwater",
@@ -1942,7 +3057,13 @@
    "exampleNl": null,
    "imageQuery": "paper recycling bin",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Overflowing_paper_recycling_container.jpg/960px-Overflowing_paper_recycling_container.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Overflowing_paper_recycling_container.jpg",
+    "credit": "Waldyrious",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "pmd": {
    "dutch": "pmd",
@@ -2318,7 +3439,13 @@
    "exampleNl": null,
    "imageQuery": "keys",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Solex_99_30_padlock_with_keys_%28DSCF2659%29.jpg/960px-Solex_99_30_padlock_with_keys_%28DSCF2659%29.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Solex_99_30_padlock_with_keys_(DSCF2659).jpg",
+    "credit": "Trougnouf",
+    "license": "CC BY 4.0"
+   }
   },
   "badge": {
    "dutch": "badge",
@@ -2544,7 +3671,13 @@
    "exampleNl": null,
    "imageQuery": "leg",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Hypomeces_squamosus.jpg/960px-Hypomeces_squamosus.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Hypomeces_squamosus.jpg",
+    "credit": "Basile Morin",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "hand": {
    "dutch": "hand",
@@ -3052,7 +4185,13 @@
    "exampleNl": null,
    "imageQuery": "pulse measurement",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Spectral_phase_interferometry_for_direct_electric-field_reconstruction.png",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Spectral_phase_interferometry_for_direct_electric-field_reconstruction.png",
+    "credit": "Me",
+    "license": "Public domain"
+   }
   },
   "koorts": {
    "dutch": "koorts",
@@ -3258,7 +4397,13 @@
    "exampleNl": null,
    "imageQuery": "standing up from chair",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Draped_woman_stepping_on_a_chair_and_reaching_up_%28rbm-QP301M8-1887-457%29.jpg/960px-Draped_woman_stepping_on_a_chair_and_reaching_up_%28rbm-QP301M8-1887-457%29.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Draped_woman_stepping_on_a_chair_and_reaching_up_(rbm-QP301M8-1887-457).jpg",
+    "credit": "Muybridge, Eadweard, 1830-1904",
+    "license": "Public domain"
+   }
   },
   "zitten": {
    "dutch": "zitten",
@@ -3402,7 +4547,13 @@
    "exampleNl": null,
    "imageQuery": "family visit",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Anonymous_-_Family_Visit_-_47.18.50_-_Metropolitan_Museum_of_Art.jpg/960px-Anonymous_-_Family_Visit_-_47.18.50_-_Metropolitan_Museum_of_Art.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Anonymous_-_Family_Visit_-_47.18.50_-_Metropolitan_Museum_of_Art.jpg",
+    "credit": "anonymous",
+    "license": "Public domain"
+   }
   },
   "bezoek": {
    "dutch": "bezoek",
@@ -3410,7 +4561,13 @@
    "exampleNl": null,
    "imageQuery": "visitor",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Great_Sand_Dunes_NP_1.jpg/960px-Great_Sand_Dunes_NP_1.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Great_Sand_Dunes_NP_1.jpg",
+    "credit": "Daniel Schwen",
+    "license": "CC BY-SA 3.0"
+   }
   },
   "rustig": {
    "dutch": "rustig",
@@ -3418,7 +4575,13 @@
    "exampleNl": null,
    "imageQuery": "calm",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Willem_van_de_Velde_II_-_Dutch_men-o%27-war_and_other_shipping_in_a_calm.jpg/960px-Willem_van_de_Velde_II_-_Dutch_men-o%27-war_and_other_shipping_in_a_calm.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Willem_van_de_Velde_II_-_Dutch_men-o%27-war_and_other_shipping_in_a_calm.jpg",
+    "credit": "Willem van de Velde the Younger",
+    "license": "Public domain"
+   }
   },
   "glimlach": {
    "dutch": "glimlach",
@@ -3924,7 +5087,13 @@
    "exampleNl": null,
    "imageQuery": "cutting vegetables",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Vegetables_on_Cutting_Board.jpg/960px-Vegetables_on_Cutting_Board.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Vegetables_on_Cutting_Board.jpg",
+    "credit": "F. D. Neal",
+    "license": "CC0"
+   }
   },
   "koken": {
    "dutch": "koken",
@@ -3984,7 +5153,13 @@
    "exampleNl": null,
    "imageQuery": "tasting food",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Wikimania_2015_food_tasting_01.jpg/960px-Wikimania_2015_food_tasting_01.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Wikimania_2015_food_tasting_01.jpg",
+    "credit": "ProtoplasmaKid",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "dresseren": {
    "dutch": "dresseren",
@@ -4056,7 +5231,13 @@
    "exampleNl": null,
    "imageQuery": "order notepad",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Round_Leather_Notepad_With_a_Single_Leather_Page_Inside.jpg/960px-Round_Leather_Notepad_With_a_Single_Leather_Page_Inside.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Round_Leather_Notepad_With_a_Single_Leather_Page_Inside.jpg",
+    "credit": "Unknown authorUnknown author",
+    "license": "Public domain"
+   }
   },
   "tafel": {
    "dutch": "tafel",
@@ -4064,7 +5245,13 @@
    "exampleNl": null,
    "imageQuery": "restaurant table",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Restaurant_table_at_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg/960px-Restaurant_table_at_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Restaurant_table_at_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "credit": "Basile Morin",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "stoel": {
    "dutch": "stoel",
@@ -4136,7 +5323,13 @@
    "exampleNl": null,
    "imageQuery": "construction sign",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Thessaloniki_Metro_construction_warning_sign%2C_Nea_Krini.jpg/960px-Thessaloniki_Metro_construction_warning_sign%2C_Nea_Krini.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Thessaloniki_Metro_construction_warning_sign,_Nea_Krini.jpg",
+    "credit": "ΣΙΤ",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "kopje": {
    "dutch": "kopje",
@@ -4340,7 +5533,13 @@
    "exampleNl": null,
    "imageQuery": "grease",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Grease_%28musical%29_III_%2820446297113%29.jpg/960px-Grease_%28musical%29_III_%2820446297113%29.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Grease_(musical)_III_(20446297113).jpg",
+    "credit": "Branko Collin from The Netherlands",
+    "license": "CC BY-SA 2.0"
+   }
   },
   "vuile vaat": {
    "dutch": "vuile vaat",
@@ -4348,7 +5547,13 @@
    "exampleNl": null,
    "imageQuery": "dirty dishes",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Sink_full_of_dirty_dishes.jpg/960px-Sink_full_of_dirty_dishes.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Sink_full_of_dirty_dishes.jpg",
+    "credit": "Historyofspiders",
+    "license": "CC0"
+   }
   },
   "schone borden": {
    "dutch": "schone borden",
@@ -4420,7 +5625,13 @@
    "exampleNl": null,
    "imageQuery": "waiting",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Edgar_Degas_-_Waiting_-_Google_Art_Project.jpg/960px-Edgar_Degas_-_Waiting_-_Google_Art_Project.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_Waiting_-_Google_Art_Project.jpg",
+    "credit": "Edgar Degas",
+    "license": "Public domain"
+   }
   },
   "gast": {
    "dutch": "gast",
@@ -4562,7 +5773,13 @@
    "exampleNl": null,
    "imageQuery": "construction fence",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Budapart_construction_fence_20170630_185309.jpg/960px-Budapart_construction_fence_20170630_185309.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Budapart_construction_fence_20170630_185309.jpg",
+    "credit": "Vauia Rex",
+    "license": "CC0"
+   }
   },
   "bouwkraan": {
    "dutch": "bouwkraan",
@@ -4816,7 +6033,13 @@
    "exampleNl": null,
    "imageQuery": "cordless screwdriver",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/MacAllister_cordless_screwdriver_02.jpg/960px-MacAllister_cordless_screwdriver_02.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:MacAllister_cordless_screwdriver_02.jpg",
+    "credit": "LoMit",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "verlengkabel": {
    "dutch": "verlengkabel",
@@ -4874,7 +6097,13 @@
    "exampleNl": null,
    "imageQuery": "cement bag",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Cement_bag_archive.jpg/960px-Cement_bag_archive.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Cement_bag_archive.jpg",
+    "credit": "Salam012",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "zand": {
    "dutch": "zand",
@@ -4952,7 +6181,13 @@
    "exampleNl": null,
    "imageQuery": "insulation",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Aerogelflower_filtered.jpg/960px-Aerogelflower_filtered.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Aerogelflower_filtered.jpg",
+    "credit": "Aerogelflower.jpg: No information. derivative work: JovanCormac",
+    "license": "Public domain"
+   }
   },
   "trapladder": {
    "dutch": "trapladder",
@@ -5058,7 +6293,13 @@
    "exampleNl": null,
    "imageQuery": "mortar",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Common_hop_on_former_factory_wall%2C_Ursus_%28Warsaw%29%2C_2024-07-20.jpg/960px-Common_hop_on_former_factory_wall%2C_Ursus_%28Warsaw%29%2C_2024-07-20.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Common_hop_on_former_factory_wall,_Ursus_(Warsaw),_2024-07-20.jpg",
+    "credit": "Radomianin",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "betonmolen": {
    "dutch": "betonmolen",
@@ -5108,7 +6349,13 @@
    "exampleNl": null,
    "imageQuery": "mortar tub",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Barrels_used_for_mortar_preparation_at_Gu%C3%A9delon%2C_31_October_2026.jpg/960px-Barrels_used_for_mortar_preparation_at_Gu%C3%A9delon%2C_31_October_2026.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Barrels_used_for_mortar_preparation_at_Gu%C3%A9delon,_31_October_2026.jpg",
+    "credit": "Benjamín Roldán Avendaño",
+    "license": "CC0"
+   }
   },
   "bekisting": {
    "dutch": "bekisting",
@@ -5172,7 +6419,13 @@
    "exampleNl": null,
    "imageQuery": "site dumper",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Dumper_on_site_-_geograph.org.uk_-_1306444.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Dumper_on_site_-_geograph.org.uk_-_1306444.jpg",
+    "credit": "Bill Nicholls",
+    "license": "CC BY-SA 2.0"
+   }
   },
   "verreiker": {
    "dutch": "verreiker",
@@ -5292,7 +6545,13 @@
    "exampleNl": null,
    "imageQuery": "construction blueprint",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Construction_blueprint_for_1968_Soap_Box_Derby_racer.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Construction_blueprint_for_1968_Soap_Box_Derby_racer.jpg",
+    "credit": "Bill Wrigley",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "winkelhaak": {
    "dutch": "winkelhaak",
@@ -5342,7 +6601,13 @@
    "exampleNl": null,
    "imageQuery": "wooden stake",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Model_stake%2C_wood_-_Museo_Egizio_%28Turin%29_S_12464_p01.jpg/960px-Model_stake%2C_wood_-_Museo_Egizio_%28Turin%29_S_12464_p01.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Model_stake,_wood_-_Museo_Egizio_(Turin)_S_12464_p01.jpg",
+    "credit": null,
+    "license": "CC0"
+   }
   },
   "kabel": {
    "dutch": "kabel",
@@ -5350,7 +6615,13 @@
    "exampleNl": null,
    "imageQuery": "electric cable",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Electric_guide_3%C3%972.5_mm.jpg/960px-Electric_guide_3%C3%972.5_mm.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Electric_guide_3%C3%972.5_mm.jpg",
+    "credit": "Petar Milošević",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "zekering": {
    "dutch": "zekering",
@@ -5358,7 +6629,13 @@
    "exampleNl": null,
    "imageQuery": "fuse box",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Fuse_box_in_German_shop%2C_2024.jpg/960px-Fuse_box_in_German_shop%2C_2024.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Fuse_box_in_German_shop,_2024.jpg",
+    "credit": "Pittigrilli",
+    "license": "CC0"
+   }
   },
   "buis": {
    "dutch": "buis",
@@ -5430,7 +6707,13 @@
    "exampleNl": null,
    "imageQuery": "electric shock sign",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Electric_shock_warning_sign%2C_Wildlands_Adventure_Zoo_Emmen_%282019%29_01.jpg/960px-Electric_shock_warning_sign%2C_Wildlands_Adventure_Zoo_Emmen_%282019%29_01.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Electric_shock_warning_sign,_Wildlands_Adventure_Zoo_Emmen_(2019)_01.jpg",
+    "credit": "Donald Trung Quoc Don (Chữ Hán: 徵國單) - Wikimedia Commons - © CC BY-SA 4.0 International.(Want to use this image?)Original publication 📤: --Donald Trung 『徵國單』 (No Fake News 💬) (WikiProject Numismatic",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "asbest": {
    "dutch": "asbest",
@@ -5466,7 +6749,13 @@
    "exampleNl": null,
    "imageQuery": "dust cloud",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Dust_Cloud_in_Etosha_National_Park.jpg/960px-Dust_Cloud_in_Etosha_National_Park.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Dust_Cloud_in_Etosha_National_Park.jpg",
+    "credit": "Yathin S Krishnappa",
+    "license": "CC BY-SA 3.0"
+   }
   },
   "sleuf": {
    "dutch": "sleuf",
@@ -5602,7 +6891,13 @@
    "exampleNl": null,
    "imageQuery": "production hall",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/FASING_production_hall.jpg/960px-FASING_production_hall.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:FASING_production_hall.jpg",
+    "credit": "FASING Group",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "machine": {
    "dutch": "machine",
@@ -5766,7 +7061,13 @@
    "exampleNl": null,
    "imageQuery": "warning light",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Warning_Light_-_geograph.org.uk_-_1756392.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Warning_Light_-_geograph.org.uk_-_1756392.jpg",
+    "credit": "Robert Struthers",
+    "license": "CC BY-SA 2.0"
+   }
   },
   "moersleutel": {
    "dutch": "moersleutel",
@@ -5774,7 +7075,13 @@
    "exampleNl": null,
    "imageQuery": "wrench",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Gedore_No._7_combination_wrenches_6%E2%80%9319_mm.jpg/960px-Gedore_No._7_combination_wrenches_6%E2%80%9319_mm.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Gedore_No._7_combination_wrenches_6%E2%80%9319_mm.jpg",
+    "credit": "Lucasbosch",
+    "license": "CC BY-SA 3.0"
+   }
   },
   "inbussleutel": {
    "dutch": "inbussleutel",
@@ -5782,7 +7089,13 @@
    "exampleNl": null,
    "imageQuery": "allen key",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Set_of_eight_hex_allen_keys_on_ring_on_table.jpg/960px-Set_of_eight_hex_allen_keys_on_ring_on_table.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Set_of_eight_hex_allen_keys_on_ring_on_table.jpg",
+    "credit": "Leon Brooks",
+    "license": "Public domain"
+   }
   },
   "schroef": {
    "dutch": "schroef",
@@ -5790,7 +7103,13 @@
    "exampleNl": null,
    "imageQuery": "screw",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Screws.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Screws.jpg",
+    "credit": "Brianiac",
+    "license": "Public domain"
+   }
   },
   "moer": {
    "dutch": "moer",
@@ -5798,7 +7117,13 @@
    "exampleNl": null,
    "imageQuery": "hex nut",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/M4_Inbusschraube_focusstacked.jpg/960px-M4_Inbusschraube_focusstacked.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:M4_Inbusschraube_focusstacked.jpg",
+    "credit": "Afrank99",
+    "license": "CC BY-SA 3.0"
+   }
   },
   "bout": {
    "dutch": "bout",
@@ -5806,7 +7131,13 @@
    "exampleNl": null,
    "imageQuery": "bolt",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Usain_Bolt_Olympics_Celebration.jpg/960px-Usain_Bolt_Olympics_Celebration.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Usain_Bolt_Olympics_Celebration.jpg",
+    "credit": "Richard Giles",
+    "license": "CC BY-SA 2.0"
+   }
   },
   "kwaliteit": {
    "dutch": "kwaliteit",
@@ -5814,7 +7145,13 @@
    "exampleNl": null,
    "imageQuery": "quality control",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Fotothek_df_n-04_0000019.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Fotothek_df_n-04_0000019.jpg",
+    "credit": "Eugen Nosko",
+    "license": "CC BY-SA 3.0 de"
+   }
   },
   "controle": {
    "dutch": "controle",
@@ -5822,7 +7159,13 @@
    "exampleNl": null,
    "imageQuery": "inspection",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/EA-6B_Prowler_maintenance_check.jpg/960px-EA-6B_Prowler_maintenance_check.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:EA-6B_Prowler_maintenance_check.jpg",
+    "credit": "U.S. Navy photo by Mass Communication Specialist 3rd Class Bradley Evans",
+    "license": "Public domain"
+   }
   },
   "fout": {
    "dutch": "fout",
@@ -5830,7 +7173,13 @@
    "exampleNl": null,
    "imageQuery": "defective product",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Atrial_septal_defect-tr.png",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Atrial_septal_defect-tr.png",
+    "credit": "Manco Capac",
+    "license": "CC BY-SA 3.0"
+   }
   },
   "afkeur": {
    "dutch": "afkeur",
@@ -5838,7 +7187,13 @@
    "exampleNl": null,
    "imageQuery": "rejected parts bin",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Canadian_forest_industries_January-June_1913_%281913%29_%2820518595582%29.jpg/960px-Canadian_forest_industries_January-June_1913_%281913%29_%2820518595582%29.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Canadian_forest_industries_January-June_1913_(1913)_(20518595582).jpg",
+    "credit": "Internet Archive Book Images",
+    "license": "No restrictions"
+   }
   },
   "meten": {
    "dutch": "meten",
@@ -5846,7 +7201,13 @@
    "exampleNl": null,
    "imageQuery": "measuring",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/FourMetricInstruments.JPG/960px-FourMetricInstruments.JPG",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:FourMetricInstruments.JPG",
+    "credit": "Martinvl",
+    "license": "CC BY-SA 3.0"
+   }
   },
   "schuifmaat": {
    "dutch": "schuifmaat",
@@ -5854,7 +7215,13 @@
    "exampleNl": null,
    "imageQuery": "vernier caliper",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Caliper_detail_view.jpeg/960px-Caliper_detail_view.jpeg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Caliper_detail_view.jpeg",
+    "credit": "Simon A. Eugster",
+    "license": "CC BY-SA 3.0"
+   }
   },
   "goedgekeurd": {
    "dutch": "goedgekeurd",
@@ -5870,7 +7237,13 @@
    "exampleNl": null,
    "imageQuery": "packaging",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Melkpak_1207.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Melkpak_1207.jpg",
+    "credit": "Vijverln at Dutch Wikipedia",
+    "license": "CC BY-SA 3.0"
+   }
   },
   "printer": {
    "dutch": "printer",
@@ -5878,7 +7251,13 @@
    "exampleNl": null,
    "imageQuery": "label printer",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Brother_P-Touch_540.jpg/960px-Brother_P-Touch_540.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Brother_P-Touch_540.jpg",
+    "credit": "Edward Betts",
+    "license": "Public domain"
+   }
   },
   "krimpfolie": {
    "dutch": "krimpfolie",
@@ -5886,7 +7265,13 @@
    "exampleNl": null,
    "imageQuery": "shrink wrap",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Wasteful_Food_Packaging%2C_Japan.jpg/960px-Wasteful_Food_Packaging%2C_Japan.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Wasteful_Food_Packaging,_Japan.jpg",
+    "credit": "Sgroey",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "stapelen": {
    "dutch": "stapelen",
@@ -5902,7 +7287,13 @@
    "exampleNl": null,
    "imageQuery": "food factory hygiene",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/OCD_handwash.jpg/960px-OCD_handwash.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:OCD_handwash.jpg",
+    "credit": "Lars Klintwall Malmqvist (Larsklintwallmalmqvist)",
+    "license": "Public domain"
+   }
   },
   "ontsmetten": {
    "dutch": "ontsmetten",
@@ -5910,7 +7301,13 @@
    "exampleNl": null,
    "imageQuery": "sanitizing",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Contamination_on_agar_plate.jpg/960px-Contamination_on_agar_plate.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Contamination_on_agar_plate.jpg",
+    "credit": "Garnhami",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "vroege dienst": {
    "dutch": "vroege dienst",
@@ -5918,7 +7315,13 @@
    "exampleNl": null,
    "imageQuery": "sunrise",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Spring_Lake%2C_New_Jersey_Beach_at_Sunrise.jpg/960px-Spring_Lake%2C_New_Jersey_Beach_at_Sunrise.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Spring_Lake,_New_Jersey_Beach_at_Sunrise.jpg",
+    "credit": "Nick Harris",
+    "license": "CC BY 2.5"
+   }
   },
   "late dienst": {
    "dutch": "late dienst",
@@ -5926,7 +7329,13 @@
    "exampleNl": null,
    "imageQuery": "evening sunset",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Sunset_by_Caspar_David_Friedrich.jpg/960px-Sunset_by_Caspar_David_Friedrich.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Sunset_by_Caspar_David_Friedrich.jpg",
+    "credit": "Caspar David Friedrich",
+    "license": "Public domain"
+   }
   },
   "nachtdienst": {
    "dutch": "nachtdienst",
@@ -5942,7 +7351,13 @@
    "exampleNl": null,
    "imageQuery": "work schedule",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Wikimania2007_everythings_a_wiki.jpg/960px-Wikimania2007_everythings_a_wiki.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Wikimania2007_everythings_a_wiki.jpg",
+    "credit": "Kat Walsh",
+    "license": "CC BY-SA 3.0"
+   }
   },
   "overdracht": {
    "dutch": "overdracht",
@@ -5950,7 +7365,13 @@
    "exampleNl": null,
    "imageQuery": "shift handover",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/The_Handover_-_geograph.org.uk_-_2687536.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:The_Handover_-_geograph.org.uk_-_2687536.jpg",
+    "credit": "Martin Addison",
+    "license": "CC BY-SA 2.0"
+   }
   },
   "collega": {
    "dutch": "collega",
@@ -5958,7 +7379,13 @@
    "exampleNl": null,
    "imageQuery": "coworker",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Virtual_Coworker_logo.png",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Virtual_Coworker_logo.png",
+    "credit": "Toometa",
+    "license": "CC0"
+   }
   },
   "storing": {
    "dutch": "storing",
@@ -5966,7 +7393,13 @@
    "exampleNl": null,
    "imageQuery": "machine breakdown",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Machine_breakdown_or_dry_air.JPG/960px-Machine_breakdown_or_dry_air.JPG",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Machine_breakdown_or_dry_air.JPG",
+    "credit": null,
+    "license": "CC BY-SA 3.0"
+   }
   },
   "stilstand": {
    "dutch": "stilstand",
@@ -5990,7 +7423,13 @@
    "exampleNl": null,
    "imageQuery": "mechanic",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Mechanic_shop_04_%28cropped%29.jpg/960px-Mechanic_shop_04_%28cropped%29.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Mechanic_shop_04_(cropped).jpg",
+    "credit": "Amuzujoe",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "herstelling": {
    "dutch": "herstelling",
@@ -5998,7 +7437,13 @@
    "exampleNl": null,
    "imageQuery": "repair",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/STS-46_WCS_Maintenance.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:STS-46_WCS_Maintenance.jpg",
+    "credit": "NASA",
+    "license": "Public domain"
+   }
   },
   "reserveonderdeel": {
    "dutch": "reserveonderdeel",
@@ -6014,7 +7459,13 @@
    "exampleNl": null,
    "imageQuery": "oil can",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Oliwiarka.Singer.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Oliwiarka.Singer.jpg",
+    "credit": "Julo",
+    "license": "Public domain"
+   }
   },
   "gevaar": {
    "dutch": "gevaar",
@@ -6022,7 +7473,13 @@
    "exampleNl": null,
    "imageQuery": "danger sign",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/FOD%E7%82%B9%E6%A4%9C_%E7%A2%BA%E5%AE%9F%E3%81%AB%E5%AE%9F%E6%96%BD%E3%81%9B%E3%82%88%EF%BC%81_%289456300297%29.jpg/960px-FOD%E7%82%B9%E6%A4%9C_%E7%A2%BA%E5%AE%9F%E3%81%AB%E5%AE%9F%E6%96%BD%E3%81%9B%E3%82%88%EF%BC%81_%289456300297%29.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:FOD%E7%82%B9%E6%A4%9C_%E7%A2%BA%E5%AE%9F%E3%81%AB%E5%AE%9F%E6%96%BD%E3%81%9B%E3%82%88%EF%BC%81_(9456300297).jpg",
+    "credit": "iyoupapa",
+    "license": "CC BY-SA 2.0"
+   }
   },
   "heet": {
    "dutch": "heet",
@@ -6030,7 +7487,13 @@
    "exampleNl": null,
    "imageQuery": "hot surface sign",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Hot_surface_warning_on_scientific_equipment.jpg/960px-Hot_surface_warning_on_scientific_equipment.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Hot_surface_warning_on_scientific_equipment.jpg",
+    "credit": "4ewip",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "draaiende delen": {
    "dutch": "draaiende delen",
@@ -6038,7 +7501,13 @@
    "exampleNl": null,
    "imageQuery": "rotating machinery warning",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/First_Juke_Box_in_the_World_made_by_the_Multi-Phonograph_Company_in_Grand_Rapids_in_1904.jpg/960px-First_Juke_Box_in_the_World_made_by_the_Multi-Phonograph_Company_in_Grand_Rapids_in_1904.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:First_Juke_Box_in_the_World_made_by_the_Multi-Phonograph_Company_in_Grand_Rapids_in_1904.jpg",
+    "credit": "Krämer.Rolf",
+    "license": "CC0"
+   }
   },
   "vergrendelen": {
    "dutch": "vergrendelen",
@@ -6054,7 +7523,13 @@
    "exampleNl": null,
    "imageQuery": "padlock",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Padlock_kl%C3%B3dka_ubt.JPG",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Padlock_kl%C3%B3dka_ubt.JPG",
+    "credit": "Tomasz Sienicki [user: tsca, mail: tomasz.sienicki at gmail.com]",
+    "license": "CC BY-SA 3.0"
+   }
   },
   "oogdouche": {
    "dutch": "oogdouche",
@@ -6070,7 +7545,13 @@
    "exampleNl": null,
    "imageQuery": "tidy workplace",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Tidy_Desk_%2868897599%29.jpeg/960px-Tidy_Desk_%2868897599%29.jpeg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Tidy_Desk_(68897599).jpeg",
+    "credit": "Silsha Fux",
+    "license": "CC BY 3.0"
+   }
   },
   "vegen": {
    "dutch": "vegen",
@@ -6086,7 +7567,13 @@
    "exampleNl": null,
    "imageQuery": "shadow board tools",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Shadowboard-mmschiraldi.jpg/960px-Shadowboard-mmschiraldi.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Shadowboard-mmschiraldi.jpg",
+    "credit": "Maxschiraldi",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "markering": {
    "dutch": "markering",
@@ -6094,7 +7581,13 @@
    "exampleNl": null,
    "imageQuery": "floor marking tape",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/5S_r%C4%99czny_w%C3%B3zek_paletowy.jpg/960px-5S_r%C4%99czny_w%C3%B3zek_paletowy.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:5S_r%C4%99czny_w%C3%B3zek_paletowy.jpg",
+    "credit": "Adrian Grycuk",
+    "license": "CC BY-SA 3.0 pl"
+   }
   },
   "netheid": {
    "dutch": "netheid",
@@ -6102,7 +7595,13 @@
    "exampleNl": null,
    "imageQuery": "clean factory floor",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Factory_Cat_Magnum_Floor_Scrubber_at_Pentagon_station.jpg/960px-Factory_Cat_Magnum_Floor_Scrubber_at_Pentagon_station.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Factory_Cat_Magnum_Floor_Scrubber_at_Pentagon_station.jpg",
+    "credit": "Ser Amantio di Nicolao",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "instructie": {
    "dutch": "instructie",
@@ -6126,7 +7625,13 @@
    "exampleNl": null,
    "imageQuery": "technical drawing",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Technical_Drawing_of_Government_Marble_Confederate_Headstone.jpg/960px-Technical_Drawing_of_Government_Marble_Confederate_Headstone.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Technical_Drawing_of_Government_Marble_Confederate_Headstone.jpg",
+    "credit": "Veterans Administration",
+    "license": "Public domain"
+   }
   },
   "pictogram": {
    "dutch": "pictogram",
@@ -6134,7 +7639,13 @@
    "exampleNl": null,
    "imageQuery": "pictogram",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Ambigram_Zen_Yes_text_with_meditation_pictogram%2C_embroidered_on_a_blue_T-shirt.jpg/960px-Ambigram_Zen_Yes_text_with_meditation_pictogram%2C_embroidered_on_a_blue_T-shirt.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Ambigram_Zen_Yes_text_with_meditation_pictogram,_embroidered_on_a_blue_T-shirt.jpg",
+    "credit": "Basile Morin",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "tonen": {
    "dutch": "tonen",
@@ -6150,7 +7661,13 @@
    "exampleNl": null,
    "imageQuery": "understanding",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Albert_Anker_-_Das_Schulexamen.jpg/960px-Albert_Anker_-_Das_Schulexamen.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Albert_Anker_-_Das_Schulexamen.jpg",
+    "credit": "Albert Anker",
+    "license": "Public domain"
+   }
   },
   "verband": {
    "dutch": "verband",
@@ -6158,7 +7675,13 @@
    "exampleNl": null,
    "imageQuery": "bandage",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Gauze_bandage.png/960px-Gauze_bandage.png",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Gauze_bandage.png",
+    "credit": "im_tau",
+    "license": "CC0"
+   }
   },
   "pleister": {
    "dutch": "pleister",
@@ -6166,7 +7689,13 @@
    "exampleNl": null,
    "imageQuery": "adhesive bandage",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Sparadrap_2.jpg/960px-Sparadrap_2.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Sparadrap_2.jpg",
+    "credit": "Photograph by Rama",
+    "license": "CeCILL"
+   }
   },
   "wonde": {
    "dutch": "wonde",
@@ -6174,7 +7703,13 @@
    "exampleNl": null,
    "imageQuery": "wound",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Bicycle_injury_-_Hand_Abrasion%2C_Day_1.jpg/960px-Bicycle_injury_-_Hand_Abrasion%2C_Day_1.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Bicycle_injury_-_Hand_Abrasion,_Day_1.jpg",
+    "credit": "Doug Beckers from Cardiff NSW, Australia",
+    "license": "CC BY-SA 2.0"
+   }
   },
   "bloeden": {
    "dutch": "bloeden",
@@ -6182,7 +7717,13 @@
    "exampleNl": null,
    "imageQuery": "bleeding",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Bleeding_finger.jpg/960px-Bleeding_finger.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Bleeding_finger.jpg",
+    "credit": "Crystal (Crystl) from Bloomington, USA",
+    "license": "CC BY 2.0"
+   }
   },
   "ijszak": {
    "dutch": "ijszak",
@@ -6190,7 +7731,13 @@
    "exampleNl": null,
    "imageQuery": "ice pack",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Daiso_instant_cold_pack_300g.jpg/960px-Daiso_instant_cold_pack_300g.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Daiso_instant_cold_pack_300g.jpg",
+    "credit": "photo: Qurren (talk) Taken with Canon PowerShot G9 X",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "ehbo": {
    "dutch": "ehbo",
@@ -6198,7 +7745,13 @@
    "exampleNl": null,
    "imageQuery": "first aid",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Erste-Hilfe-Schrank.JPG/960px-Erste-Hilfe-Schrank.JPG",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Erste-Hilfe-Schrank.JPG",
+    "credit": "User:Mattes",
+    "license": "Public domain"
+   }
   },
   "rook": {
    "dutch": "rook",
@@ -6206,7 +7759,13 @@
    "exampleNl": null,
    "imageQuery": "smoke",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Ognisko_ubt_0126.jpeg/960px-Ognisko_ubt_0126.jpeg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Ognisko_ubt_0126.jpeg",
+    "credit": "© 2005 by Tomasz Sienicki [user: tsca, mail: tomasz.sienicki at gmail.com]",
+    "license": "CC BY-SA 3.0"
+   }
   },
   "brandalarm": {
    "dutch": "brandalarm",
@@ -6214,7 +7773,13 @@
    "exampleNl": null,
    "imageQuery": "fire alarm",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Wheelock_mt2.jpg/960px-Wheelock_mt2.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Wheelock_mt2.jpg",
+    "credit": "Edit: ZooFari Original: Ben Schumin",
+    "license": "CC BY-SA 3.0"
+   }
   },
   "verzamelplaats": {
    "dutch": "verzamelplaats",
@@ -6222,7 +7787,13 @@
    "exampleNl": null,
    "imageQuery": "assembly point sign",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Assembly_point_sign_%28watermarked_YB%29.jpg/960px-Assembly_point_sign_%28watermarked_YB%29.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Assembly_point_sign_(watermarked_YB).jpg",
+    "credit": "Yannick Bammert",
+    "license": "CC BY 2.0"
+   }
   },
   "geen lift": {
    "dutch": "geen lift",
@@ -6238,7 +7809,13 @@
    "exampleNl": null,
    "imageQuery": "fire sprinkler",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Fire_sprinkler_roof_mount_side_view.jpg/960px-Fire_sprinkler_roof_mount_side_view.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Fire_sprinkler_roof_mount_side_view.jpg",
+    "credit": "Brandon Leon",
+    "license": "CC BY-SA 2.0"
+   }
   },
   "kluisje": {
    "dutch": "kluisje",
@@ -6246,7 +7823,13 @@
    "exampleNl": null,
    "imageQuery": "locker",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Keyless_locker_001.JPG/960px-Keyless_locker_001.JPG",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Keyless_locker_001.JPG",
+    "credit": "Tennen-Gas",
+    "license": "CC BY-SA 3.0"
+   }
   },
   "uitleg": {
    "dutch": "uitleg",
@@ -6262,7 +7845,13 @@
    "exampleNl": null,
    "imageQuery": "tour",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Free_guided_tour._Wroc%C5%82aw._Poland_01.jpg/960px-Free_guided_tour._Wroc%C5%82aw._Poland_01.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Free_guided_tour._Wroc%C5%82aw._Poland_01.jpg",
+    "credit": "Ixtlilto",
+    "license": "CC BY-SA 3.0"
+   }
   },
   "klok": {
    "dutch": "klok",
@@ -6270,7 +7859,13 @@
    "exampleNl": null,
    "imageQuery": "clock",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Pendulum_clock_by_Jacob_Kock%2C_antique_furniture_photography%2C_IMG_0931_edit.jpg/960px-Pendulum_clock_by_Jacob_Kock%2C_antique_furniture_photography%2C_IMG_0931_edit.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Pendulum_clock_by_Jacob_Kock,_antique_furniture_photography,_IMG_0931_edit.jpg",
+    "credit": "Christoph Braun",
+    "license": "CC0"
+   }
   },
   "kalender": {
    "dutch": "kalender",
@@ -6278,7 +7873,13 @@
    "exampleNl": null,
    "imageQuery": "calendar",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Kalender_Indonesia.jpg/960px-Kalender_Indonesia.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Kalender_Indonesia.jpg",
+    "credit": "Rantemario",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "begin": {
    "dutch": "begin",
@@ -6286,7 +7887,13 @@
    "exampleNl": null,
    "imageQuery": "start line",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Line_scan_photo_of_Yamanote_line_E235_series_dllu_01.jpg/960px-Line_scan_photo_of_Yamanote_line_E235_series_dllu_01.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Line_scan_photo_of_Yamanote_line_E235_series_dllu_01.jpg",
+    "credit": "Dllu",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "einde": {
    "dutch": "einde",
@@ -6302,7 +7909,13 @@
    "exampleNl": null,
    "imageQuery": "today calendar",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Soviet_calendar_1930_color.jpg/960px-Soviet_calendar_1930_color.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Soviet_calendar_1930_color.jpg",
+    "credit": "AnonymousUnknown author",
+    "license": "Public domain"
+   }
   },
   "morgen": {
    "dutch": "morgen",
@@ -6318,7 +7931,13 @@
    "exampleNl": null,
    "imageQuery": "weekend",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Weekend_2015_1.jpg/960px-Weekend_2015_1.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Weekend_2015_1.jpg",
+    "credit": "Arne Müseler",
+    "license": "CC BY-SA 3.0 de"
+   }
   },
   "dokter": {
    "dutch": "dokter",
@@ -6326,7 +7945,13 @@
    "exampleNl": null,
    "imageQuery": "doctor",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Virginia_Apgar.jpg/960px-Virginia_Apgar.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Virginia_Apgar.jpg",
+    "credit": "World Journal Tribune photo by Al Ravenna",
+    "license": "Public domain"
+   }
   },
   "telefoon": {
    "dutch": "telefoon",
@@ -6334,7 +7959,13 @@
    "exampleNl": null,
    "imageQuery": "phone call",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/CandlestickTelephoneGal.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:CandlestickTelephoneGal.jpg",
+    "credit": null,
+    "license": "Public domain"
+   }
   },
   "afspraak": {
    "dutch": "afspraak",
@@ -6350,7 +7981,13 @@
    "exampleNl": null,
    "imageQuery": "vacation",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Vacation_Village_at_Weston_Pool%2C_Weston%2C_Florida_February_24%2C_2022_B.jpg/960px-Vacation_Village_at_Weston_Pool%2C_Weston%2C_Florida_February_24%2C_2022_B.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Vacation_Village_at_Weston_Pool,_Weston,_Florida_February_24,_2022_B.jpg",
+    "credit": "AITFFan1",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "vrije dag": {
    "dutch": "vrije dag",
@@ -6358,7 +7995,13 @@
    "exampleNl": null,
    "imageQuery": "day off",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Holi_Feest_2008_meisjes.jpg/960px-Holi_Feest_2008_meisjes.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Holi_Feest_2008_meisjes.jpg",
+    "credit": "FaceMePLS",
+    "license": "CC BY 2.0"
+   }
   },
   "loonbrief": {
    "dutch": "loonbrief",
@@ -6374,7 +8017,13 @@
    "exampleNl": null,
    "imageQuery": "employment contract",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Contract_for_the_participation_in_a_television_programme%2C_1975.jpg/960px-Contract_for_the_participation_in_a_television_programme%2C_1975.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Contract_for_the_participation_in_a_television_programme,_1975.jpg",
+    "credit": "Robert parrin",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "een": {
    "dutch": "een",
@@ -6390,7 +8039,13 @@
    "exampleNl": null,
    "imageQuery": "number 2",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/2_number_%28Helvetica_Neue_LT_Std_83_Heavy_2%29.png/960px-2_number_%28Helvetica_Neue_LT_Std_83_Heavy_2%29.png",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:2_number_(Helvetica_Neue_LT_Std_83_Heavy_2).png",
+    "credit": "Sssine21",
+    "license": "Public domain"
+   }
   },
   "drie": {
    "dutch": "drie",
@@ -6406,7 +8061,13 @@
    "exampleNl": null,
    "imageQuery": "number 4",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Vier.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Vier.jpg",
+    "credit": "Incompetencia",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "vijf": {
    "dutch": "vijf",
@@ -6446,7 +8107,13 @@
    "exampleNl": null,
    "imageQuery": "black color",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Tutankhamun_jackal_%28blacked%29.png",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Tutankhamun_jackal_(blacked).png",
+    "credit": "Jon Bodsworth",
+    "license": "Copyrighted free use"
+   }
   },
   "wit": {
    "dutch": "wit",
@@ -6454,7 +8121,13 @@
    "exampleNl": null,
    "imageQuery": "white color",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Delphinapterus_leucas_2.jpg/960px-Delphinapterus_leucas_2.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Delphinapterus_leucas_2.jpg",
+    "credit": "Steve Snodgrass",
+    "license": "CC BY 2.0"
+   }
   },
   "rond": {
    "dutch": "rond",
@@ -6462,7 +8135,13 @@
    "exampleNl": null,
    "imageQuery": "circle",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Haltern_am_See%2C_Sythen%2C_Werkzeughalle_der_Quarzwerke_--_2015_--_5012.jpg/960px-Haltern_am_See%2C_Sythen%2C_Werkzeughalle_der_Quarzwerke_--_2015_--_5012.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Haltern_am_See,_Sythen,_Werkzeughalle_der_Quarzwerke_--_2015_--_5012.jpg",
+    "credit": "Dietmar Rabich",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "vierkant": {
    "dutch": "vierkant",
@@ -6494,7 +8173,13 @@
    "exampleNl": null,
    "imageQuery": "up arrow",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Up_arrow_augusto.png",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Up_arrow_augusto.png",
+    "credit": "Augustogmaraujo",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "beneden": {
    "dutch": "beneden",
@@ -6502,7 +8187,13 @@
    "exampleNl": null,
    "imageQuery": "down arrow",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/XYZ-model-DutchTags.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:XYZ-model-DutchTags.jpg",
+    "credit": "Milliped",
+    "license": "CC0"
+   }
   },
   "vooraan": {
    "dutch": "vooraan",
@@ -6510,7 +8201,13 @@
    "exampleNl": null,
    "imageQuery": "front",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Front_canavese_panorama.jpg/960px-Front_canavese_panorama.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Front_canavese_panorama.jpg",
+    "credit": "F Ceragioli",
+    "license": "CC BY-SA 3.0"
+   }
   },
   "achteraan": {
    "dutch": "achteraan",
@@ -6518,7 +8215,13 @@
    "exampleNl": null,
    "imageQuery": "behind",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Sunset_behind_Benidorm_skyscrapers.jpg/960px-Sunset_behind_Benidorm_skyscrapers.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Sunset_behind_Benidorm_skyscrapers.jpg",
+    "credit": "Fernando",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "binnen": {
    "dutch": "binnen",
@@ -6526,7 +8229,13 @@
    "exampleNl": null,
    "imageQuery": "indoors",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Roger_Federer_Davidoff_Indoors_Basel.jpg/960px-Roger_Federer_Davidoff_Indoors_Basel.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Roger_Federer_Davidoff_Indoors_Basel.jpg",
+    "credit": "Adrian Sulc",
+    "license": "CC BY-SA 3.0"
+   }
   },
   "buiten": {
    "dutch": "buiten",
@@ -6542,7 +8251,13 @@
    "exampleNl": null,
    "imageQuery": "thumbs up",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Jempol_Ngadep_Atas_%28cropped%29.jpg/960px-Jempol_Ngadep_Atas_%28cropped%29.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Jempol_Ngadep_Atas_(cropped).jpg",
+    "credit": "Pinerineks",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "nee": {
    "dutch": "nee",
@@ -6550,7 +8265,13 @@
    "exampleNl": null,
    "imageQuery": "thumbs down",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Jempol_Ngadep_Atas_%28cropped%29.jpg/960px-Jempol_Ngadep_Atas_%28cropped%29.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Jempol_Ngadep_Atas_(cropped).jpg",
+    "credit": "Pinerineks",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "misschien": {
    "dutch": "misschien",
@@ -6558,7 +8279,13 @@
    "exampleNl": null,
    "imageQuery": "shrug",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Shrug.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Shrug.jpg",
+    "credit": "User:Dazzledog",
+    "license": "Public domain"
+   }
   },
   "waarom": {
    "dutch": "waarom",
@@ -6566,7 +8293,13 @@
    "exampleNl": null,
    "imageQuery": "question why",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Oh%21_I_have_a_question%2C_if_you_please.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Oh!_I_have_a_question,_if_you_please.jpg",
+    "credit": "Dorothy Furniss",
+    "license": "Public domain"
+   }
   },
   "wat": {
    "dutch": "wat",
@@ -6574,7 +8307,13 @@
    "exampleNl": null,
    "imageQuery": "question what",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/What_Who_Which_What_3-Questions.jpg/960px-What_Who_Which_What_3-Questions.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:What_Who_Which_What_3-Questions.jpg",
+    "credit": "Suyash Dwivedi",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "waar": {
    "dutch": "waar",
@@ -6582,7 +8321,13 @@
    "exampleNl": null,
    "imageQuery": "map pin",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/RedPushPin_%28cropped%29.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:RedPushPin_(cropped).jpg",
+    "credit": "Slashme",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "wanneer": {
    "dutch": "wanneer",
@@ -6590,7 +8335,13 @@
    "exampleNl": null,
    "imageQuery": "clock question",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Cape_Town_%28ZA%29%2C_Waterfront%2C_Clock_Tower%2C_Detail_--_2024_--_2911.jpg/960px-Cape_Town_%28ZA%29%2C_Waterfront%2C_Clock_Tower%2C_Detail_--_2024_--_2911.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Cape_Town_(ZA),_Waterfront,_Clock_Tower,_Detail_--_2024_--_2911.jpg",
+    "credit": "Dietmar Rabich",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "hoe": {
    "dutch": "hoe",
@@ -6606,7 +8357,13 @@
    "exampleNl": null,
    "imageQuery": "thank you",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Parkway_Thank_You_cropped.png",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Parkway_Thank_You_cropped.png",
+    "credit": "User:Route 82",
+    "license": "CC0"
+   }
   },
   "alstublieft": {
    "dutch": "alstublieft",
@@ -6614,7 +8371,13 @@
    "exampleNl": null,
    "imageQuery": "please",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Southdown_bus_199_%28KUF_199F%29%2C_2009_Amberley_Bus_Day.jpg/960px-Southdown_bus_199_%28KUF_199F%29%2C_2009_Amberley_Bus_Day.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Southdown_bus_199_(KUF_199F),_2009_Amberley_Bus_Day.jpg",
+    "credit": "Les Chatfield from Brighton, England",
+    "license": "CC BY 2.0"
+   }
   },
   "sorry": {
    "dutch": "sorry",
@@ -6622,7 +8385,13 @@
    "exampleNl": null,
    "imageQuery": "apology",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Apology_%28horse%29.png",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Apology_(horse).png",
+    "credit": "Uncredited artist",
+    "license": "Public domain"
+   }
   },
   "tot morgen": {
    "dutch": "tot morgen",
@@ -6646,7 +8415,13 @@
    "exampleNl": null,
    "imageQuery": "you're welcome",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/You%27re_welcome%2C_honest......_-_geograph.org.uk_-_636144.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:You%27re_welcome,_honest......_-_geograph.org.uk_-_636144.jpg",
+    "credit": "David Medcalf",
+    "license": "CC BY-SA 2.0"
+   }
   },
   "excuseer": {
    "dutch": "excuseer",
@@ -6654,7 +8429,13 @@
    "exampleNl": null,
    "imageQuery": "excuse me",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Excuse_Me_%281925%29_-_2.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Excuse_Me_(1925)_-_2.jpg",
+    "credit": "Metro-Goldwyn-Mayer",
+    "license": "Public domain"
+   }
   },
   "water drinken": {
    "dutch": "water drinken",
@@ -6662,7 +8443,13 @@
    "exampleNl": null,
    "imageQuery": "drinking water",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Clean_water_for_a_village_in_West_Lombok_%2810686572086%29.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Clean_water_for_a_village_in_West_Lombok_(10686572086).jpg",
+    "credit": "Josh Estey/AusAID",
+    "license": "CC BY 2.0"
+   }
   },
   "rust": {
    "dutch": "rust",
@@ -6670,7 +8457,13 @@
    "exampleNl": null,
    "imageQuery": "rest",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Resting_Egyptian_goose_near_Oestrich-Winkel%2C_Germany_20150207_2.jpg/960px-Resting_Egyptian_goose_near_Oestrich-Winkel%2C_Germany_20150207_2.jpg",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Resting_Egyptian_goose_near_Oestrich-Winkel,_Germany_20150207_2.jpg",
+    "credit": "DXR",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "slaap": {
    "dutch": "slaap",
@@ -6678,7 +8471,13 @@
    "exampleNl": null,
    "imageQuery": "sleeping",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Domenico_Fetti_-_Sleeping_Girl_-_WGA7863.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Domenico_Fetti_-_Sleeping_Girl_-_WGA7863.jpg",
+    "credit": "Domenico Fetti",
+    "license": "Public domain"
+   }
   },
   "eten": {
    "dutch": "eten",
@@ -6686,7 +8485,13 @@
    "exampleNl": null,
    "imageQuery": "healthy lunch",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Abell-photoblog28.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Abell-photoblog28.jpg",
+    "credit": "Abellman",
+    "license": "CC BY-SA 3.0"
+   }
   },
   "stress": {
    "dutch": "stress",
@@ -6694,7 +8499,13 @@
    "exampleNl": null,
    "imageQuery": "stress",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Technology_stress_hunch.png/960px-Technology_stress_hunch.png",
+    "source": "wikimedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Technology_stress_hunch.png",
+    "credit": "Andwall2",
+    "license": "CC0"
+   }
   },
   "bewegen": {
    "dutch": "bewegen",
@@ -6702,7 +8513,13 @@
    "exampleNl": null,
    "imageQuery": "stretching",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Siberian_Tiger_by_Malene_Th.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Siberian_Tiger_by_Malene_Th.jpg",
+    "credit": "Malene Thyssen",
+    "license": "CC BY 2.5"
+   }
   },
   "zon": {
    "dutch": "zon",
@@ -6710,7 +8527,13 @@
    "exampleNl": null,
    "imageQuery": "sun",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/The_Sun_in_white_light.jpg/960px-The_Sun_in_white_light.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:The_Sun_in_white_light.jpg",
+    "credit": "Matúš Motlo",
+    "license": "CC BY-SA 4.0"
+   }
   },
   "pauzeruimte": {
    "dutch": "pauzeruimte",
@@ -6718,7 +8541,13 @@
    "exampleNl": null,
    "imageQuery": "break room",
    "translations": {},
-   "image": null
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/2015-04-28_19_09_17_Employee_break_room_at_the_National_Weather_Service_Weather_Forecast_Office_in_Elko%2C_Nevada_%28NWS_WFO_LKN%29.jpg/960px-2015-04-28_19_09_17_Employee_break_room_at_the_National_Weather_Service_Weather_Forecast_Office_in_Elko%2C_Nevada_%28NWS_WFO_LKN%29.jpg",
+    "source": "wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:2015-04-28_19_09_17_Employee_break_room_at_the_National_Weather_Service_Weather_Forecast_Office_in_Elko,_Nevada_(NWS_WFO_LKN).jpg",
+    "credit": "Famartin",
+    "license": "CC BY-SA 4.0"
+   }
   }
  }
 }
