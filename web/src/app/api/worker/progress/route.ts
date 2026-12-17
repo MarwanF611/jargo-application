@@ -3,7 +3,6 @@ import { db, schema } from "@/lib/db";
 import { getWorker } from "@/lib/auth";
 import { json, unauthorized } from "@/lib/http";
 import { LEARNED_LEVEL, statsForWorkers } from "@/lib/progress";
-import { thumbUrl } from "@/lib/thumbs";
 import { absoluteUrl, translationsFor } from "@/lib/worker-data";
 
 export async function GET(request: Request) {
@@ -41,7 +40,7 @@ export async function GET(request: Request) {
       dutch: w.dutch,
       level: w.level,
       learned: w.level >= LEARNED_LEVEL,
-      imageUrl: absoluteUrl(request, thumbUrl(w.imageUrl, 500)),
+      imageUrl: absoluteUrl(request, w.imageUrl),
       translation: translations.get(w.term)?.text ?? null,
     })),
   });
