@@ -10,21 +10,30 @@ import { languageForAi } from "@/lib/languages";
  * so each word is only sent to the API once per language.
  */
 
-// Groq is used when GROQ_API_KEY is set (fast, the same key as speech checks),
-// else OpenRouter when OPENROUTER_API_KEY is set, else the Anthropic API.
+// Order: a local model via Ollama when OLLAMA_MODEL is set (free, no limits),
+// else Groq when GROQ_API_KEY is set, else OpenRouter, else the Anthropic API.
+const OLLAMA_MODEL = process.env.OLLAMA_MODEL?.trim();
+const OLLAMA_URL = (process.env.OLLAMA_URL?.trim() || "http://127.0.0.1:11434").replace(/\/$/, "");
 const GROQ_KEY = process.env.GROQ_API_KEY?.trim();
 const OPENROUTER_KEY = process.env.OPENROUTER_API_KEY?.trim();
-const PROVIDER = GROQ_KEY ? "groq" : OPENROUTER_KEY ? "openrouter" : "anthropic";
+const PROVIDER = OLLAMA_MODEL ? "ollama" : GROQ_KEY ? "groq" : OPENROUTER_KEY ? "openrouter" : "anthropic";
 const MODEL =
   process.env.JARGO_AI_MODEL ??
-  { groq: "openai/gpt-oss-120b", openrouter: "anthropic/claude-opus-5.5", anthropic: "claude-opus-5-5" }[PROVIDER];
+  {
+    ollama: OLLAMA_MODEL ?? "",
+    groq: "openai/gpt-oss-120b",
+    openrouter: "anthropic/claude-opus-5.5",
+    anthropic: "claude-opus-5-5",
+  }[PROVIDER];
 const MAX_BATCH = 40;
 /** Keeps each answer well under max_tokens: fewer words per request when there are many languages. */
-// Groq's free tier allows 8,000 tokens per minute, so requests stay small and go one by one.
-const WORD_LANGUAGE_BUDGET = PROVIDER === "groq" ? 90 : 400;
+// Groq's free tier allows 8,000 tokens per minute, and a small local model works
+// best on short lists: those requests stay small and go one by one.
+const SMALL = PROVIDER === "groq" || PROVIDER === "ollama";
+const WORD_LANGUAGE_BUDGET = SMALL ? 90 : 400;
 /** Requests that run at the same time. */
-const PARALLEL = PROVIDER === "groq" ? 1 : 3;
-const MAX_TOKENS = PROVIDER === "groq" ? 4000 : 16000;
+const PARALLEL = SMALL ? 1 : 3;
+const MAX_TOKENS = SMALL ? 4000 : 16000;
 
 const ResultSchema = z.object({
   words: z.array(
@@ -85,9 +94,11 @@ export async function enrichTerms(dutchWords: string[], languages: string[], mea
         .map((w) => (meanings[w] ? `${w} (meaning: ${meanings[w]})` : w))
         .join("\n")}`;
       results[index] =
-        (PROVIDER === "groq"
-          ? await viaChatApi("Groq", "https://api.groq.com/openai/v1/chat/completions", GROQ_KEY!, userText)
-          : PROVIDER === "openrouter"
+        (PROVIDER === "ollama"
+          ? await viaChatApi("Ollama", `${OLLAMA_URL}/v1/chat/completions`, "ollama", userText)
+          : PROVIDER === "groq"
+            ? await viaChatApi("Groq", "https://api.groq.com/openai/v1/chat/completions", GROQ_KEY!, userText)
+            : PROVIDER === "openrouter"
             ? await viaChatApi("OpenRouter", "https://openrouter.ai/api/v1/chat/completions", OPENROUTER_KEY!, userText)
             : await viaAnthropic(userText)) ?? [];
     }
@@ -165,7 +176,8 @@ function chatRequest(endpoint: string, key: string, userText: string) {
         json_schema: { name: "jargo_words", strict: true, schema: z.toJSONSchema(ResultSchema) },
       },
     }),
-    signal: AbortSignal.timeout(180_000),
+    // A local model on a laptop can take minutes for one list.
+    signal: AbortSignal.timeout(PROVIDER === "ollama" ? 900_000 : 180_000),
   });
 }
 
@@ -189,6 +201,9 @@ async function readChatAnswer(name: string, res: Response) {
 }
 
 export function aiErrorMessage(error: unknown) {
+  if (PROVIDER === "ollama" && error instanceof Error && !(error instanceof ChatApiError)) {
+    return "Het lokale vertaalmodel (Ollama) draait niet. Start Jargo met start-jargo.";
+  }
   if (error instanceof ChatApiError) {
     const keyName = error.provider === "Groq" ? "GROQ_API_KEY" : "OPENROUTER_API_KEY";
     if (error.status === 401) return `${error.provider} key klopt niet. Controleer ${keyName}.`;
