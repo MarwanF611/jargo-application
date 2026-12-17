@@ -1,5 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { api, setAuthToken, setUnauthorizedHandler } from './api';
+import { clearCache } from './cache';
+import { forgetPrefetched } from './prefetch';
 import { storage } from './storage';
 
 type Status = 'loading' | 'signedOut' | 'signedIn';
@@ -20,6 +22,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signOut = useCallback(async () => {
     setAuthToken(null);
+    clearCache();
+    forgetPrefetched();
     await storage.remove(TOKEN_KEY);
     setStatus('signedOut');
   }, []);
@@ -44,6 +48,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       method: 'POST',
       body: { code },
     });
+    // Never show the previous worker's saved screens.
+    clearCache();
+    forgetPrefetched();
     setAuthToken(res.token);
     await storage.set(TOKEN_KEY, res.token);
     await storage.set(NAME_KEY, res.worker.name);

@@ -8,7 +8,7 @@ import type { Home } from '@/lib/types';
 import { useScreenData } from '@/lib/use-data';
 
 export default function LessonsScreen() {
-  const { data, error, refresh, refreshing, reload } = useScreenData<Home>(`/api/worker/home?day=${today()}`);
+  const { data, error, refresh, refreshing, reload } = useScreenData<Home>(`/api/worker/home?day=${today()}`, { cacheKey: 'home' });
   return (
     <Screen loading={!data} error={error} onRetry={reload} refreshing={refreshing} onRefresh={refresh}>
       <T variant="title">Lessen</T>

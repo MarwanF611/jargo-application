@@ -9,6 +9,7 @@ import { Screen } from '@/components/screen';
 import { Button, Card, Message, Press, ProgressBar, T } from '@/components/ui';
 import { C, F } from '@/constants/theme';
 import { today } from '@/lib/api';
+import { preloadImages, prefetchLesson } from '@/lib/prefetch';
 import type { Home } from '@/lib/types';
 import { useScreenData } from '@/lib/use-data';
 
@@ -28,8 +29,17 @@ function initials(name: string) {
     .join('');
 }
 
+/** Get the next lesson and the lesson pictures ready, so tapping feels instant. */
+function warmUp(home: Home) {
+  if (home.nextLessonId) prefetchLesson(home.nextLessonId);
+  preloadImages(home.lessons.map((l) => l.imageUrl));
+}
+
 export default function HomeScreen() {
-  const { data, error, refresh, refreshing, reload } = useScreenData<Home>(`/api/worker/home?day=${today()}`);
+  const { data, error, refresh, refreshing, reload } = useScreenData<Home>(`/api/worker/home?day=${today()}`, {
+    cacheKey: 'home',
+    onData: warmUp,
+  });
   const next = data?.lessons.find((l) => l.id === data.nextLessonId);
   const firstName = data?.worker.name.split(' ')[0] ?? '';
 

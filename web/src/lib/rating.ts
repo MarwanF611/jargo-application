@@ -1,4 +1,5 @@
 import { eq, inArray } from "drizzle-orm";
+import type { BatchItem } from "drizzle-orm/batch";
 import { db, schema } from "@/lib/db";
 
 /**
@@ -91,11 +92,16 @@ export async function getDifficulties(terms: string[]) {
 
 export type AnswerResult = { term: string; kind: RatedKind; correct: boolean };
 
-/** Updates the worker's ratings and the words' difficulty from one finished round. */
-export async function applyResults(workerId: string, results: AnswerResult[]) {
-  if (results.length === 0) return;
-  const ratings = await getRatings(workerId);
-  const difficulties = await getDifficulties(Array.from(new Set(results.map((r) => r.term))));
+/**
+ * The writes that update the worker's ratings and the words' difficulty from one finished round.
+ * They are returned (not run) so the caller can save them together with the rest in one go.
+ */
+export async function ratingWrites(workerId: string, results: AnswerResult[]): Promise<BatchItem<"sqlite">[]> {
+  if (results.length === 0) return [];
+  const [ratings, difficulties] = await Promise.all([
+    getRatings(workerId),
+    getDifficulties(Array.from(new Set(results.map((r) => r.term)))),
+  ]);
 
   for (const { term, kind, correct } of results) {
     const spec = EXERCISES[kind];
@@ -118,22 +124,28 @@ export async function applyResults(workerId: string, results: AnswerResult[]) {
   }
 
   const now = new Date();
+  const writes: BatchItem<"sqlite">[] = [];
   for (const [skill, r] of Object.entries(ratings)) {
-    await db
+    writes.push(
+      db
       .insert(schema.skillRatings)
       .values({ workerId, skill, rating: r.rating, games: r.games, updatedAt: now })
       .onConflictDoUpdate({
         target: [schema.skillRatings.workerId, schema.skillRatings.skill],
         set: { rating: r.rating, games: r.games, updatedAt: now },
-      });
+      }),
+    );
   }
   for (const [term, d] of difficulties) {
     if (d.games === 0) continue;
-    await db
-      .insert(schema.termDifficulty)
-      .values({ term, rating: d.rating, games: d.games })
-      .onConflictDoUpdate({ target: schema.termDifficulty.term, set: { rating: d.rating, games: d.games } });
+    writes.push(
+      db
+        .insert(schema.termDifficulty)
+        .values({ term, rating: d.rating, games: d.games })
+        .onConflictDoUpdate({ target: schema.termDifficulty.term, set: { rating: d.rating, games: d.games } }),
+    );
   }
+  return writes;
 }
 
 /** A coarse label for managers. The number itself stays hidden. */

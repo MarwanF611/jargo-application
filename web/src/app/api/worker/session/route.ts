@@ -4,7 +4,8 @@ import { db, schema } from "@/lib/db";
 import { getWorker } from "@/lib/auth";
 import { json, readJson, unauthorized } from "@/lib/http";
 import { MAX_LEVEL, dayString } from "@/lib/progress";
-import { RATED_KINDS, applyResults, type AnswerResult } from "@/lib/rating";
+import type { BatchItem } from "drizzle-orm/batch";
+import { RATED_KINDS, ratingWrites, type AnswerResult } from "@/lib/rating";
 import { speechCheckAvailable } from "@/lib/stt";
 
 const Body = z.object({
@@ -39,36 +40,29 @@ export async function POST(request: Request) {
 
   // Only words of this worker's company count.
   const ids = Array.from(new Set(results.map((r) => r.wordId)));
-  const valid = ids.length
-    ? new Set(
-        (
+  const termOf = new Map(
+    ids.length
+      ? (
           await db
-            .select({ id: schema.words.id })
+            .select({ id: schema.words.id, term: schema.words.term })
             .from(schema.words)
             .where(and(inArray(schema.words.id, ids), eq(schema.words.companyId, worker.companyId)))
-        ).map((r) => r.id),
-      )
-    : new Set<string>();
+        ).map((r) => [r.id, r.term])
+      : [],
+  );
 
   // Hidden rating: every real answer is a small match between the worker and the word.
-  if (valid.size > 0) {
-    const terms = await db
-      .select({ id: schema.words.id, term: schema.words.term })
-      .from(schema.words)
-      .where(inArray(schema.words.id, Array.from(valid)));
-    const termOf = new Map(terms.map((t) => [t.id, t.term]));
-    const answers: AnswerResult[] = [];
-    for (const r of results) {
-      const term = termOf.get(r.wordId);
-      if (term && r.kind && r.correct !== null) answers.push({ term, kind: r.kind, correct: r.correct });
-    }
-    await applyResults(worker.id, answers);
+  const answers: AnswerResult[] = [];
+  for (const r of results) {
+    const term = termOf.get(r.wordId);
+    if (term && r.kind && r.correct !== null) answers.push({ term, kind: r.kind, correct: r.correct });
   }
+  const writes: BatchItem<"sqlite">[] = await ratingWrites(worker.id, answers);
 
   // Combine all answers per word: one wrong answer in a round means "not yet".
   const perWord = new Map<string, { correct: number; wrong: number }>();
   for (const r of results) {
-    if (!valid.has(r.wordId)) continue;
+    if (!termOf.has(r.wordId)) continue;
     const entry = perWord.get(r.wordId) ?? { correct: 0, wrong: 0 };
     if (r.correct === true) entry.correct++;
     // A missed speaking exercise counts for the hidden rating but does not lower a word's level:
@@ -79,32 +73,38 @@ export async function POST(request: Request) {
 
   for (const [wordId, { correct, wrong }] of perWord) {
     const delta = wrong > 0 ? -1 : correct > 0 ? 1 : 0;
-    await db
-      .insert(schema.wordProgress)
-      .values({ workerId: worker.id, wordId, level: Math.max(0, delta), correct, wrong, lastSeenAt: now })
-      .onConflictDoUpdate({
-        target: [schema.wordProgress.workerId, schema.wordProgress.wordId],
-        set: {
-          level: sql`max(0, min(${MAX_LEVEL}, ${schema.wordProgress.level} + ${delta}))`,
-          correct: sql`${schema.wordProgress.correct} + ${correct}`,
-          wrong: sql`${schema.wordProgress.wrong} + ${wrong}`,
-          lastSeenAt: now,
-        },
-      });
+    writes.push(
+      db
+        .insert(schema.wordProgress)
+        .values({ workerId: worker.id, wordId, level: Math.max(0, delta), correct, wrong, lastSeenAt: now })
+        .onConflictDoUpdate({
+          target: [schema.wordProgress.workerId, schema.wordProgress.wordId],
+          set: {
+            level: sql`max(0, min(${MAX_LEVEL}, ${schema.wordProgress.level} + ${delta}))`,
+            correct: sql`${schema.wordProgress.correct} + ${correct}`,
+            wrong: sql`${schema.wordProgress.wrong} + ${wrong}`,
+            lastSeenAt: now,
+          },
+        }),
+    );
   }
 
-  await db
-    .insert(schema.activity)
-    .values({ workerId: worker.id, day, seconds, sessions: 1, wordsPracticed: perWord.size })
-    .onConflictDoUpdate({
-      target: [schema.activity.workerId, schema.activity.day],
-      set: {
-        seconds: sql`${schema.activity.seconds} + ${seconds}`,
-        sessions: sql`${schema.activity.sessions} + 1`,
-        wordsPracticed: sql`${schema.activity.wordsPracticed} + ${perWord.size}`,
-      },
-    });
-  await db.update(schema.workers).set({ lastActiveAt: now }).where(eq(schema.workers.id, worker.id));
+  // Everything is saved in one go: one trip to the database, and all or nothing.
+  await db.batch([
+    db
+      .insert(schema.activity)
+      .values({ workerId: worker.id, day, seconds, sessions: 1, wordsPracticed: perWord.size })
+      .onConflictDoUpdate({
+        target: [schema.activity.workerId, schema.activity.day],
+        set: {
+          seconds: sql`${schema.activity.seconds} + ${seconds}`,
+          sessions: sql`${schema.activity.sessions} + 1`,
+          wordsPracticed: sql`${schema.activity.wordsPracticed} + ${perWord.size}`,
+        },
+      }),
+    db.update(schema.workers).set({ lastActiveAt: now }).where(eq(schema.workers.id, worker.id)),
+    ...writes,
+  ]);
 
   return json({ ok: true, saved: perWord.size });
 }

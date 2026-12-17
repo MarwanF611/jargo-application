@@ -30,6 +30,8 @@ export function Press({
   scaleTo = 0.97,
   haptic = true,
   onPress,
+  onPressIn,
+  onPressOut,
   ...props
 }: Omit<PressableProps, 'style'> & { style?: StyleProp<ViewStyle>; scaleTo?: number; haptic?: boolean; children: ReactNode }) {
   const scale = useSharedValue(1);
@@ -37,11 +39,13 @@ export function Press({
   return (
     <AnimatedPressable
       accessibilityRole="button"
-      onPressIn={() => {
+      onPressIn={(e) => {
         scale.set(withTiming(scaleTo, { duration: 120, easing: EASE_OUT }));
+        onPressIn?.(e);
       }}
-      onPressOut={() => {
+      onPressOut={(e) => {
         scale.set(withTiming(1, { duration: 180, easing: EASE_OUT }));
+        onPressOut?.(e);
       }}
       onPress={(e) => {
         if (haptic) feel.tap();

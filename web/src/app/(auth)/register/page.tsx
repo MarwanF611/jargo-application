@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { api } from "@/lib/client";
+import { api, forgetApiCache } from "@/lib/client";
 import { Button, ErrorNote, Input } from "@/components/ui";
 
 export default function RegisterPage() {
@@ -18,6 +18,7 @@ export default function RegisterPage() {
     setError(null);
     try {
       await api("/api/auth/register", { method: "POST", json: Object.fromEntries(form) });
+      forgetApiCache();
       router.replace("/start");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Account maken is mislukt.");

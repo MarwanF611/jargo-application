@@ -19,6 +19,7 @@ import { C, F, S } from '@/constants/theme';
 import { api, today } from '@/lib/api';
 import { feel } from '@/lib/feedback';
 import { shuffle } from '@/lib/gap';
+import { forgetPrefetched, loadLesson } from '@/lib/prefetch';
 import { stopSpeaking } from '@/lib/speech';
 import type { Item, LessonData, PlanStep, Word } from '@/lib/types';
 
@@ -52,7 +53,7 @@ export default function LessonSession() {
 
   useEffect(() => {
     let active = true;
-    api<LessonData>(`/api/worker/lessons/${id}`).then(
+    loadLesson(id).then(
       (d) => {
         if (!active) return;
         setData(d);
@@ -92,6 +93,7 @@ export default function LessonSession() {
     stopSpeaking();
     if (results.length > 0) {
       const seconds = Math.min(1800, Math.round((Date.now() - startedAt) / 1000));
+      forgetPrefetched();
       api('/api/worker/session', { method: 'POST', body: { day: today(), seconds, results: toServerResults(results) } }).catch(() => {});
     }
     router.back();
@@ -139,7 +141,7 @@ export default function LessonSession() {
         startedAt={startedAt}
         onAgain={() => {
           // Reload so the next round is planned with the updated hidden rating.
-          api<LessonData>(`/api/worker/lessons/${id}`).then(start, () => start(data));
+          loadLesson(id).then(start, () => start(data));
         }}
       />
     );
@@ -198,6 +200,7 @@ function Finish({ results, words, startedAt, onAgain }: { results: Answer[]; wor
   const save = useMemo(
     () => () => {
       setSaved('saving');
+      forgetPrefetched();
       const seconds = Math.min(1800, Math.round((Date.now() - startedAt) / 1000));
       api('/api/worker/session', { method: 'POST', body: { day: today(), seconds, results: toServerResults(results) } }).then(
         () => setSaved('saved'),

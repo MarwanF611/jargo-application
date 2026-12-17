@@ -27,10 +27,41 @@ export async function api<T = unknown>(path: string, init?: RequestInit & { json
   return data as T;
 }
 
+/**
+ * Answers seen before in this tab. Coming back to a page shows them at once
+ * (no grey placeholder) while the fresh answer loads in the background.
+ */
+const seen = new Map<string, unknown>();
+
+/** Forget all remembered answers (on login and logout: another company may use this browser). */
+export function forgetApiCache() {
+  seen.clear();
+}
+
 /** Loads data from the API and lets you reload it. Polls while `pollWhile(data)` is true. */
 export function useApi<T>(path: string | null, options?: { pollMs?: number; pollWhile?: (data: T) => boolean }) {
-  const [data, setData] = useState<T | null>(null);
+  const [state, setState] = useState<{ path: string | null; data: T | null }>(() => ({
+    path,
+    data: path ? ((seen.get(path) as T | undefined) ?? null) : null,
+  }));
   const [error, setError] = useState<string | null>(null);
+  // Another path (e.g. another lesson): start from what we know about that one.
+  if (state.path !== path) {
+    setState({ path, data: path ? ((seen.get(path) as T | undefined) ?? null) : null });
+    setError(null);
+  }
+  const data = state.data;
+
+  const setData = useCallback(
+    (value: T | null | ((current: T | null) => T | null)) => {
+      setState((current) => {
+        const next = typeof value === "function" ? (value as (c: T | null) => T | null)(current.data) : value;
+        if (path && next !== null) seen.set(path, next);
+        return { path, data: next };
+      });
+    },
+    [path],
+  );
 
   const reload = useCallback(async () => {
     if (!path) return;
@@ -41,7 +72,7 @@ export function useApi<T>(path: string | null, options?: { pollMs?: number; poll
     } catch (e) {
       setError(e instanceof Error ? e.message : "Er ging iets mis.");
     }
-  }, [path]);
+  }, [path, setData]);
 
   useEffect(() => {
     if (!path) return;
@@ -57,14 +88,22 @@ export function useApi<T>(path: string | null, options?: { pollMs?: number; poll
     return () => {
       active = false;
     };
-  }, [path]);
+  }, [path, setData]);
 
   const shouldPoll = data !== null && (options?.pollWhile ? options.pollWhile(data) : Boolean(options?.pollMs));
   const pollMs = options?.pollMs ?? 2500;
   useEffect(() => {
     if (!shouldPoll) return;
-    const id = setInterval(reload, pollMs);
-    return () => clearInterval(id);
+    // No polling while the tab is in the background; catch up as soon as it is visible again.
+    const tick = () => {
+      if (document.visibilityState === "visible") reload();
+    };
+    const id = setInterval(tick, pollMs);
+    document.addEventListener("visibilitychange", tick);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener("visibilitychange", tick);
+    };
   }, [shouldPoll, pollMs, reload]);
 
   return { data, error, loading: data === null && error === null, reload, setData };
