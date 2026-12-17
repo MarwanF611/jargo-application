@@ -154,6 +154,8 @@ function chatRequest(endpoint: string, key: string, userText: string) {
     body: JSON.stringify({
       model: MODEL,
       max_tokens: MAX_TOKENS,
+      // gpt-oss on Groq thinks before answering; little thinking is needed for short translations.
+      ...(PROVIDER === "groq" ? { reasoning_effort: "low" } : {}),
       messages: [
         { role: "system", content: SYSTEM },
         { role: "user", content: userText },
