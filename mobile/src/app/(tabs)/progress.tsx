@@ -23,7 +23,7 @@ function dayLetter(day: string) {
 }
 
 export default function ProgressScreen() {
-  const { data, error, refresh, refreshing, reload } = useScreenData<Progress>(`/api/worker/progress?day=${today()}`);
+  const { data, error, refresh, refreshing, reload } = useScreenData<Progress>(`/api/worker/progress?day=${today()}`, { cacheKey: 'progress' });
   const s = data?.stats;
   const max = Math.max(5, ...(s?.week.map((w) => w.minutes) ?? [0]));
 

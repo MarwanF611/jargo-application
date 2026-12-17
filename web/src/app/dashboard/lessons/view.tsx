@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { BookOpen, Loader2, Plus } from "lucide-react";
 import { api, useApi } from "@/lib/client";
+import { thumbUrl } from "@/lib/thumbs";
 import { LESSON_ICONS } from "@/lib/constants";
 import { PageHeader } from "@/components/dashboard-shell";
 import { LessonIcon } from "@/components/lesson-icon";
@@ -74,7 +75,7 @@ export function LessonsView() {
                 <div className="relative aspect-[16/9] bg-green-50">
                   {l.preview ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={l.preview} alt="" className="size-full object-cover" />
+                    <img src={thumbUrl(l.preview)} alt="" className="size-full object-cover" />
                   ) : (
                     <div className="grid size-full place-items-center text-green-600">
                       <LessonIcon name={l.icon} className="size-10" />

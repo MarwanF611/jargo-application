@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { api } from "@/lib/client";
+import { api, forgetApiCache } from "@/lib/client";
 import { Button, ErrorNote, Input } from "@/components/ui";
 
 export default function LoginPage() {
@@ -18,6 +18,7 @@ export default function LoginPage() {
     setError(null);
     try {
       await api("/api/auth/login", { method: "POST", json: Object.fromEntries(form) });
+      forgetApiCache();
       router.replace("/dashboard");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Inloggen is mislukt.");

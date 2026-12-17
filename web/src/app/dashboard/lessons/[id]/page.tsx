@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { api, useApi } from "@/lib/client";
 import { LESSON_ICONS } from "@/lib/constants";
+import { thumbUrl } from "@/lib/thumbs";
 import { languageInfo, languageName } from "@/lib/languages";
 import { ConfirmDelete } from "@/components/confirm-delete";
 import { FitWord } from "@/components/fit-word";
@@ -214,7 +215,7 @@ function WordCard({
           <span className="shimmer absolute inset-0" />
         ) : word.image ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={word.image.url} alt="" loading="lazy" className="size-full object-cover" />
+          <img src={thumbUrl(word.image.url)} alt="" loading="lazy" className="size-full object-cover" />
         ) : (
           <span className="flex size-full flex-col items-center justify-center gap-1 text-sm text-muted">
             <ImageIcon className="size-7" /> Geen foto
@@ -708,7 +709,7 @@ function ImagePicker({ word, onClose, onSaved }: { word: WordRow | null; onClose
                   )}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={o.url} alt="" loading="lazy" className="size-full object-cover" />
+                  <img src={thumbUrl(o.url)} alt="" loading="lazy" className="size-full object-cover" />
                   {current && <span className="absolute top-2 left-2 rounded-md bg-green-600 px-2 py-0.5 text-xs font-bold text-white">Huidig</span>}
                   {saving === o.url && (
                     <span className="absolute inset-0 grid place-items-center bg-white/70">

@@ -5,6 +5,7 @@ import { getWorker } from "@/lib/auth";
 import { healCompany } from "@/lib/processing";
 import { json, unauthorized } from "@/lib/http";
 import { lessonProgressForWorker, statsForWorkers } from "@/lib/progress";
+import { thumbUrl } from "@/lib/thumbs";
 import { absoluteUrl } from "@/lib/worker-data";
 
 /** Everything the home screen needs in one call. `?day=YYYY-MM-DD` = phone's local day. */
@@ -35,7 +36,8 @@ export async function GET(request: Request) {
   const lessonList = lessons
     .map((l) => ({
       ...l,
-      imageUrl: absoluteUrl(request, l.imageUrl),
+      // Shown small on a lesson card: a light copy loads much faster.
+      imageUrl: absoluteUrl(request, thumbUrl(l.imageUrl, 330)),
       total: progress.get(l.id)?.total ?? 0,
       learned: progress.get(l.id)?.learned ?? 0,
       percent: progress.get(l.id)?.percent ?? 0,

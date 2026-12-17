@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Suspense, createContext, useContext, useEffect, useState } from "react";
 import { BookOpen, LayoutDashboard, LogOut, Users } from "lucide-react";
-import { api } from "@/lib/client";
+import { api, forgetApiCache } from "@/lib/client";
 import { Logo } from "@/components/logo";
 import { cx } from "@/components/ui";
 
@@ -34,6 +34,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
 
   async function logout() {
     await api("/api/auth/logout", { method: "POST" });
+    forgetApiCache();
     router.replace("/login");
   }
 

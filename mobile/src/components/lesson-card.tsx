@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { IconBubble, LESSON_ICONS, Press, ProgressBar, T } from '@/components/ui';
 import { C, S, shadow } from '@/constants/theme';
+import { prefetchLesson } from '@/lib/prefetch';
 import type { LessonSummary } from '@/lib/types';
 
 /** A lesson as one big tappable row: picture, name, progress. */
@@ -12,6 +13,7 @@ export function LessonCard({ lesson }: { lesson: LessonSummary }) {
   const done = lesson.percent >= 100;
   return (
     <Press
+      onPressIn={() => prefetchLesson(lesson.id)}
       onPress={() => router.push(`/lesson/${lesson.id}`)}
       accessibilityLabel={`${lesson.title}. ${lesson.learned} van ${lesson.total} woorden gekend. Tik om te oefenen.`}
       style={styles.card}
