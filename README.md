@@ -19,6 +19,10 @@ Werkplek-Nederlands voor medewerkers die de taal nog leren.
    De ronde past zich aan het (verborgen) niveau van de medewerker aan; bedrijven zien alleen een label zoals "Bezig" of "Vlot". Onderweg moet de medewerker ook **hardop** een woord en een zin zeggen (zie "Spreken" hieronder).
 6. Bedrijf ziet de **voortgang**: wie oefent, oefentijd per dag, dagen op rij, moeilijke woorden, wie een duwtje nodig heeft.
 
+## Online
+
+Dashboard en server: https://admindashboard.jargo.be (Vercel + Turso). App: https://app.jargo.be (GitHub Pages). Hoe je dat opzet staat in [HOSTING.md](HOSTING.md).
+
 ## Starten
 
 Je hebt Node.js 20+ nodig.

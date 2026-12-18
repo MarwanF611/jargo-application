@@ -10,6 +10,8 @@
 //
 // Hosting the files elsewhere (Cloudflare R2, Supabase Storage…): upload the files from data/audio
 // to a public folder there and set AUDIO_BASE_URL to that folder's URL.
+// With BLOB_READ_WRITE_TOKEN set (Vercel Blob, as on the online server) every file is uploaded
+// there instead, and the clip is linked to its online URL.
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { extname, join, resolve } from "node:path";
@@ -34,8 +36,10 @@ const manifest = JSON.parse(readFileSync(manifestFile, "utf8")) as { text?: stri
 
 const ALLOWED = new Set([".mp3", ".ogg", ".m4a", ".wav"]);
 const MAX_BYTES = 2 * 1024 * 1024; // a word or one sentence is a few KB; anything this big is a mistake
+const TYPES: Record<string, string> = { ".mp3": "audio/mpeg", ".ogg": "audio/ogg", ".m4a": "audio/mp4", ".wav": "audio/wav" };
+const useBlob = !!process.env.BLOB_READ_WRITE_TOKEN?.trim();
 const target = join(process.cwd(), "data", "audio");
-mkdirSync(target, { recursive: true });
+if (!useBlob) mkdirSync(target, { recursive: true });
 
 let imported = 0;
 const problems: string[] = [];
@@ -59,18 +63,31 @@ for (const entry of manifest) {
   }
   // Named by content: a changed clip gets a new name, so phones never keep playing an old cached one.
   const name = createHash("sha256").update(bytes).digest("hex").slice(0, 32) + ext;
-  copyFileSync(from, join(target, name));
+  let clipFile: string = name;
+  if (useBlob) {
+    const { put } = await import("@vercel/blob");
+    const blob = await put(`audio/${name}`, bytes, {
+      access: "public",
+      contentType: TYPES[ext],
+      addRandomSuffix: false,
+      allowOverwrite: true,
+      cacheControlMaxAge: 31536000,
+    });
+    clipFile = blob.url;
+  } else {
+    copyFileSync(from, join(target, name));
+  }
   await db
     .insert(schema.audioClips)
-    .values({ key: audioKey(text), text, file: name, voice })
+    .values({ key: audioKey(text), text, file: clipFile, voice })
     .onConflictDoUpdate({
       target: schema.audioClips.key,
-      set: { text, file: name, voice, createdAt: sql`(unixepoch() * 1000)` },
+      set: { text, file: clipFile, voice, createdAt: sql`(unixepoch() * 1000)` },
     });
   imported++;
 }
 
-console.log(`${imported} opnames toegevoegd in ${target}.`);
+console.log(`${imported} opnames toegevoegd ${useBlob ? "in Vercel Blob" : `in ${target}`}.`);
 if (problems.length) console.log(`${problems.length} overgeslagen:\n  ${problems.slice(0, 20).join("\n  ")}`);
-if (process.env.AUDIO_BASE_URL) console.log(`Zet de bestanden uit ${target} ook op ${process.env.AUDIO_BASE_URL}.`);
+if (process.env.AUDIO_BASE_URL && !useBlob) console.log(`Zet de bestanden uit ${target} ook op ${process.env.AUDIO_BASE_URL}.`);
 process.exit(0);

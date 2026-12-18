@@ -1,0 +1,55 @@
+# Puts the learning app (mobile/, web version) online at https://app.jargo.be via GitHub Pages.
+# It talks to the server on https://admindashboard.jargo.be (Vercel).
+# One-time setup in GitHub: Settings > Pages > Source "GitHub Actions", custom domain app.jargo.be.
+name: App online (app.jargo.be)
+
+on:
+  push:
+    branches: [main]
+    paths: ["mobile/**", ".github/workflows/app-pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - run: npm ci
+      - name: Build web version
+        env:
+          EXPO_PUBLIC_API_URL: https://admindashboard.jargo.be
+        run: npx expo export --platform web --output-dir dist
+      - name: Single-page app fallback and domain
+        run: |
+          cp dist/index.html dist/404.html
+          echo "app.jargo.be" > dist/CNAME
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: mobile/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
