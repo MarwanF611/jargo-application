@@ -1,12 +1,10 @@
-import { mkdir, writeFile } from "node:fs/promises";
-import path from "node:path";
 import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 import { db, schema } from "@/lib/db";
 import { getCompany } from "@/lib/auth";
 import { fail, json, notFound, unauthorized } from "@/lib/http";
 import { saveImage, searchImages } from "@/lib/images";
-import { UPLOAD_DIR } from "@/lib/uploads";
+import { isOwnBlobImage, storeImage } from "@/lib/uploads";
 import { isPixabayUrl, storePixabayImage } from "@/lib/pixabay";
 
 
@@ -44,6 +42,7 @@ export async function GET(request: Request, ctx: RouteContext<"/api/company/word
 function allowedImageUrl(value: string) {
   if (/^\/api\/files\/[0-9a-f-]{36}\.(jpg|png|webp)$/.test(value)) return true;
   if (isPixabayUrl(value)) return true;
+  if (isOwnBlobImage(value)) return true;
   try {
     const url = new URL(value);
     return url.protocol === "https:" && ["upload.wikimedia.org", "thumb.wikimedia.org"].includes(url.hostname);
@@ -80,15 +79,13 @@ export async function POST(request: Request, ctx: RouteContext<"/api/company/wor
   if (type.includes("multipart/form-data")) {
     const file = (await request.formData()).get("file");
     if (!(file instanceof File) || file.size === 0) return fail("Kies een foto.");
-    if (file.size > 5 * 1024 * 1024) return fail("Deze foto is te groot (max 5 MB).");
+    // Vercel accepts at most 4.5 MB per request.
+    if (file.size > 4 * 1024 * 1024) return fail("Deze foto is te groot (max 4 MB).");
     const bytes = Buffer.from(await file.arrayBuffer());
     const ext = sniffImage(bytes);
     if (!ext) return fail("Gebruik een JPG-, PNG- of WebP-foto.");
-    await mkdir(UPLOAD_DIR, { recursive: true });
-    const name = `${crypto.randomUUID()}.${ext}`;
-    await writeFile(path.join(UPLOAD_DIR, name), bytes);
     image = await saveImage(word.term, {
-      url: `/api/files/${name}`,
+      url: await storeImage(bytes, ext),
       source: "upload",
       pageUrl: null,
       credit: found.company.name,

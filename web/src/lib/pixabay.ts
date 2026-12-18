@@ -1,6 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
-import path from "node:path";
-import { UPLOAD_DIR } from "@/lib/uploads";
+import { storeImage } from "@/lib/uploads";
 
 /**
  * Pixabay: a fast photo API with clear stock photos of tools, machines and
@@ -91,17 +89,14 @@ export function isPixabayUrl(value: string) {
   }
 }
 
-/** Downloads a Pixabay picture to our own server and returns its local URL. */
+/** Downloads a Pixabay picture to our own storage and returns its URL. */
 export async function storePixabayImage(previewUrl: string) {
   if (!isPixabayUrl(previewUrl)) throw new Error("Not a Pixabay picture");
   const res = await fetch(previewUrl, { signal: AbortSignal.timeout(15_000) });
   if (!res.ok) throw new Error(`Pixabay download ${res.status}`);
   const bytes = Buffer.from(await res.arrayBuffer());
   const ext = bytes[0] === 0x89 ? "png" : "jpg";
-  await mkdir(UPLOAD_DIR, { recursive: true });
-  const name = `${crypto.randomUUID()}.${ext}`;
-  await writeFile(path.join(UPLOAD_DIR, name), bytes);
-  return `/api/files/${name}`;
+  return storeImage(bytes, ext);
 }
 
 export const PIXABAY_LICENSE = "Pixabay Content License";
