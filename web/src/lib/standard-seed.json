@@ -1293,7 +1293,7 @@
   "weegschaal": {
    "dutch": "weegschaal",
    "syllables": "weeg · schaal",
-   "exampleNl": "Gebruik de weegschaal voor de controle.",
+   "exampleNl": "Stap op de weegschaal voor het gewicht.",
    "imageQuery": "bathroom scale",
    "translations": {
     "ar": "ميزان",
@@ -1941,7 +1941,7 @@
   "handschoenen": {
    "dutch": "handschoenen",
    "syllables": "hand · schoe · nen",
-   "exampleNl": "Trek de handschoenen aan.",
+   "exampleNl": "Draag altijd handschoenen bij het wassen.",
    "imageQuery": "work gloves",
    "translations": {
     "ar": "قفازات",
@@ -2007,7 +2007,7 @@
   "spiegel": {
    "dutch": "spiegel",
    "syllables": "spie · gel",
-   "exampleNl": "Kijk in de spiegel.",
+   "exampleNl": "De spiegel hangt in de badkamer.",
    "imageQuery": "bathroom mirror",
    "translations": {
     "ar": "مرآة",
@@ -2073,7 +2073,7 @@
   "verbandtrommel": {
    "dutch": "verbandtrommel",
    "syllables": "ver·band·trom·mel",
-   "exampleNl": "Pak de verbandtrommel.",
+   "exampleNl": "Pak het verbandtrommel.",
    "imageQuery": "first aid kit",
    "translations": {
     "ar": "صندوق الإسعاف الأولي",
@@ -2139,7 +2139,7 @@
   "rug": {
    "dutch": "rug",
    "syllables": "rug",
-   "exampleNl": "Steun je rug.",
+   "exampleNl": "Hij heeft pijn in de rug.",
    "imageQuery": "back",
    "translations": {
     "ar": "ظهر",
@@ -2715,7 +2715,7 @@
   "restafval": {
    "dutch": "restafval",
    "syllables": "rest · af · val",
-   "exampleNl": "Gooi het restafval hier.",
+   "exampleNl": "Zet restafval in de container.",
    "imageQuery": "general waste bin",
    "translations": {
     "ar": "نفايات عامة",
@@ -3126,7 +3126,7 @@
   "bezem": {
    "dutch": "bezem",
    "syllables": "be·zem",
-   "exampleNl": "Pak de bezem alstublieft.",
+   "exampleNl": "Gebruik de bezem hier.",
    "imageQuery": "broom",
    "translations": {
     "ar": "مكش",
@@ -3159,7 +3159,7 @@
   "dweil": {
    "dutch": "dweil",
    "syllables": "dweil",
-   "exampleNl": "Gebruik de dweil nu.",
+   "exampleNl": "De dweil is nat.",
    "imageQuery": "mop",
    "translations": {
     "ar": "ممسحة",
@@ -3192,7 +3192,7 @@
   "emmer": {
    "dutch": "emmer",
    "syllables": "em · mer",
-   "exampleNl": "Geef me de emmer.",
+   "exampleNl": "Vul de emmer met water.",
    "imageQuery": "bucket",
    "translations": {
     "ar": "دلو",
@@ -3225,7 +3225,7 @@
   "stofzuiger": {
    "dutch": "stofzuiger",
    "syllables": "stof · zuig · er",
-   "exampleNl": "Gebruik de stofzuiger hier.",
+   "exampleNl": "Start de stofzuiger nu.",
    "imageQuery": "vacuum cleaner",
    "translations": {
     "ar": "مكنسة كهربائية",
@@ -3258,7 +3258,7 @@
   "spons": {
    "dutch": "spons",
    "syllables": "spons",
-   "exampleNl": "Pak een spons voor het schoonmaken.",
+   "exampleNl": "Gebruik de spons hier.",
    "imageQuery": "sponge",
    "translations": {
     "ar": "إسفنجة",
@@ -3291,7 +3291,7 @@
   "microvezeldoek": {
    "dutch": "microvezeldoek",
    "syllables": "mi · cro · ve · zel · doek",
-   "exampleNl": "Veeg met het microvezeldoek.",
+   "exampleNl": "Neem een microvezeldoek.",
    "imageQuery": "microfiber cloth",
    "translations": {
     "ar": "قماش ألياف دقيقة",
@@ -3324,7 +3324,7 @@
   "schoonmaakkar": {
    "dutch": "schoonmaakkar",
    "syllables": "schoon·maak·kar",
-   "exampleNl": "Zet de spullen op de schoonmaakkar.",
+   "exampleNl": "Plaats de spullen in kar.",
    "imageQuery": "janitorial cart",
    "translations": {
     "ar": "عربة التنظيف",
@@ -3357,7 +3357,7 @@
   "plumeau": {
    "dutch": "plumeau",
    "syllables": "plu·meau",
-   "exampleNl": "Gebruik de plumeau voor het stof.",
+   "exampleNl": "Veeg met de plumeau.",
    "imageQuery": "feather duster",
    "translations": {
     "ar": "ممسحة ريشية",
@@ -3390,7 +3390,7 @@
   "allesreiniger": {
    "dutch": "allesreiniger",
    "syllables": "al·les·rei·ni·ger",
-   "exampleNl": "Spray de allesreiniger hier.",
+   "exampleNl": "Spuit de allesreiniger.",
    "imageQuery": "all-purpose cleaner",
    "translations": {
     "ar": "منظف شامل",
@@ -3423,7 +3423,7 @@
   "ontkalker": {
    "dutch": "ontkalker",
    "syllables": "ont·ka·lker",
-   "exampleNl": "Gebruik de ontkalker op de ketel.",
+   "exampleNl": "Gebruik ontkalker op kraan.",
    "imageQuery": "descaler",
    "translations": {
     "ar": "مزيل الترسبات",
@@ -3450,7 +3450,7 @@
   "glasreiniger": {
    "dutch": "glasreiniger",
    "syllables": "glas·rei·ni·ger",
-   "exampleNl": "Spuit de glasreiniger op het raam.",
+   "exampleNl": "Spuit glasreiniger hier.",
    "imageQuery": "glass cleaner spray",
    "translations": {
     "ar": "منظف زجاج",
@@ -3483,7 +3483,7 @@
   "bleekwater": {
    "dutch": "bleekwater",
    "syllables": "bleek·wa·ter",
-   "exampleNl": "Verdun met bleekwater de vlekken.",
+   "exampleNl": "Verdun het bleekwater.",
    "imageQuery": "bleach",
    "translations": {
     "ar": "ماء مبيض",
@@ -3516,7 +3516,7 @@
   "desinfectiemiddel": {
    "dutch": "desinfectiemiddel",
    "syllables": "de·si·r·gen·ti·mid·del",
-   "exampleNl": "Gebruik het desinfectiemiddel nu.",
+   "exampleNl": "Gebruik desinfectiemiddel voor de handen.",
    "imageQuery": "hand sanitizer",
    "translations": {
     "ar": "معقم",
@@ -3549,7 +3549,7 @@
   "zeep": {
    "dutch": "zeep",
    "syllables": "zeep",
-   "exampleNl": "Pak de zeep bij de gootsteen.",
+   "exampleNl": "Neem een stuk zeep alstublieft.",
    "imageQuery": "soap",
    "translations": {
     "ar": "صابون",
@@ -3609,7 +3609,7 @@
   "gevarensymbool": {
    "dutch": "gevarensymbool",
    "syllables": "ge·va·ren·sym·bol",
-   "exampleNl": "Kijk naar het gevarensymbool hier.",
+   "exampleNl": "Kijk naar het symbool.",
    "imageQuery": "hazard pictogram",
    "translations": {
     "ar": "رمز الخطر",
@@ -3642,7 +3642,7 @@
   "bureau": {
    "dutch": "bureau",
    "syllables": "bu·reau",
-   "exampleNl": "Plaats je papieren op het bureau.",
+   "exampleNl": "Zet je laptop op bureau.",
    "imageQuery": "office desk",
    "translations": {
     "ar": "مكتب",
@@ -3675,7 +3675,7 @@
   "bureaustoel": {
    "dutch": "bureaustoel",
    "syllables": "bu·re·au·stoel",
-   "exampleNl": "Zet je laptop op de bureaustoel.",
+   "exampleNl": "Zet je rug recht in stoel.",
    "imageQuery": "office chair",
    "translations": {
     "ar": "كرسي مكتب",
@@ -3708,7 +3708,7 @@
   "prullenbak": {
    "dutch": "prullenbak",
    "syllables": "prul·len·bak",
-   "exampleNl": "Gooi het papier in de prullenbak.",
+   "exampleNl": "Gooi het in de prullenbak.",
    "imageQuery": "wastebasket",
    "translations": {
     "ar": "سلة نفايات",
@@ -3741,7 +3741,7 @@
   "toetsenbord": {
    "dutch": "toetsenbord",
    "syllables": "toet·sen·bord",
-   "exampleNl": "Typ je bericht op het toetsenbord.",
+   "exampleNl": "Typ op het toetsenbord.",
    "imageQuery": "keyboard",
    "translations": {
     "ar": "لوحة مفاتيح",
@@ -3774,7 +3774,7 @@
   "raam": {
    "dutch": "raam",
    "syllables": "raam",
-   "exampleNl": "Open het raam voor frisse lucht.",
+   "exampleNl": "Open het raam alstublieft.",
    "imageQuery": "window",
    "translations": {
     "ar": "نافذة",
@@ -3807,7 +3807,7 @@
   "vensterbank": {
    "dutch": "vensterbank",
    "syllables": "vens·ter·bank",
-   "exampleNl": "Zet de plant op de vensterbank.",
+   "exampleNl": "Plaats de plant op bank.",
    "imageQuery": "windowsill",
    "translations": {
     "ar": "حافة النافذة",
@@ -3840,7 +3840,7 @@
   "deurklink": {
    "dutch": "deurklink",
    "syllables": "deur · klink",
-   "exampleNl": "Draai de deurklink open.",
+   "exampleNl": "Draai de deurklink zacht.",
    "imageQuery": "door handle",
    "translations": {
     "ar": "مقبض الباب",
@@ -3873,7 +3873,7 @@
   "lichtschakelaar": {
    "dutch": "lichtschakelaar",
    "syllables": "licht · scha · ke·laar",
-   "exampleNl": "Zet de lichtschakelaar aan.",
+   "exampleNl": "Schakel het licht aan.",
    "imageQuery": "light switch",
    "translations": {
     "ar": "مفتاح الضوء",
@@ -3906,7 +3906,7 @@
   "toilet": {
    "dutch": "toilet",
    "syllables": "toi · let",
-   "exampleNl": "Ga naar de toilet alstublieft.",
+   "exampleNl": "Ga even naar het toilet.",
    "imageQuery": "toilet",
    "translations": {
     "ar": "حمام",
@@ -3939,7 +3939,7 @@
   "wastafel": {
    "dutch": "wastafel",
    "syllables": "was · tafel",
-   "exampleNl": "Was je handen bij de wastafel.",
+   "exampleNl": "Was je handen bij wastafel.",
    "imageQuery": "sink",
    "translations": {
     "ar": "حوض",
@@ -4005,7 +4005,7 @@
   "toiletborstel": {
    "dutch": "toiletborstel",
    "syllables": "toi·let·bor·stel",
-   "exampleNl": "Gebruik de toiletborstel na gebruik.",
+   "exampleNl": "Gebruik de toiletborstel elke dag.",
    "imageQuery": "toilet brush",
    "translations": {
     "ar": "فرشاة المرحاض",
@@ -4071,7 +4071,7 @@
   "toiletpapier": {
    "dutch": "toiletpapier",
    "syllables": "toi·let·pa·pier",
-   "exampleNl": "Pak toiletpapier bij de kast.",
+   "exampleNl": "Pak wat toiletpapier, alstublieft.",
    "imageQuery": "toilet paper",
    "translations": {
     "ar": "ورق تواليت",
@@ -4137,7 +4137,7 @@
   "vloer": {
    "dutch": "vloer",
    "syllables": "vlo·er",
-   "exampleNl": "Maak de vloer schoon.",
+   "exampleNl": "De vloer moet dwegen.",
    "imageQuery": "floor",
    "translations": {
     "ar": "أرضية",
@@ -4170,7 +4170,7 @@
   "tegels": {
    "dutch": "tegels",
    "syllables": "te · gels",
-   "exampleNl": "Leg de nieuwe tegels in de gang.",
+   "exampleNl": "Leg nieuwe tegels in de keuken.",
    "imageQuery": "floor tiles",
    "translations": {
     "ar": "بلاط أرضية",
@@ -4203,7 +4203,7 @@
   "tapijt": {
    "dutch": "tapijt",
    "syllables": "ta · pijt",
-   "exampleNl": "Leg het tapijt in de hal.",
+   "exampleNl": "Het tapijt is vuil.",
    "imageQuery": "carpet",
    "translations": {
     "ar": "سجادة",
@@ -4236,7 +4236,7 @@
   "schrobmachine": {
    "dutch": "schrobmachine",
    "syllables": "schrob · ma · chi · ne",
-   "exampleNl": "Gebruik de schrobmachine bij de keuken.",
+   "exampleNl": "Start de schrobmachine nu.",
    "imageQuery": "floor scrubber",
    "translations": {
     "ar": "آلة تنظيف الأرضيات",
@@ -4269,7 +4269,7 @@
   "vloertrekker": {
    "dutch": "vloertrekker",
    "syllables": "vloo · rtrek · ker",
-   "exampleNl": "Pak de vloertrekker na het wassen.",
+   "exampleNl": "Gebruik de vloertrekker na het dwegen.",
    "imageQuery": "floor squeegee",
    "translations": {
     "ar": "مكبس أرضية",
@@ -4302,7 +4302,7 @@
   "waarschuwingsbord": {
    "dutch": "waarschuwingsbord",
    "syllables": "waar · schuw · ings · bord",
-   "exampleNl": "Zet het waarschuwingsbord hier.",
+   "exampleNl": "Zet het waarschuwingsbord op.",
    "imageQuery": "wet floor sign",
    "translations": {
     "ar": "علامة تحذير",
@@ -4335,7 +4335,7 @@
   "plint": {
    "dutch": "plint",
    "syllables": "plint",
-   "exampleNl": "Maak de plint schoon.",
+   "exampleNl": "De plint moet afgewerkt worden.",
    "imageQuery": "baseboard",
    "translations": {
     "en": "baseboard",
@@ -4368,7 +4368,7 @@
   "deurmat": {
    "dutch": "deurmat",
    "syllables": "deur · mat",
-   "exampleNl": "Leg de deurmat buiten.",
+   "exampleNl": "Schuif de deurmat recht.",
    "imageQuery": "doormat",
    "translations": {
     "en": "doormat",
@@ -4401,7 +4401,7 @@
   "koelkast": {
    "dutch": "koelkast",
    "syllables": "koo · las · kt",
-   "exampleNl": "De koelkast is vol.",
+   "exampleNl": "De koelkast is te warm.",
    "imageQuery": "refrigerator",
    "translations": {
     "en": "refrigerator",
@@ -4467,7 +4467,7 @@
   "vaatwasser": {
    "dutch": "vaatwasser",
    "syllables": "vaat · was · ser",
-   "exampleNl": "Start de vaatwasser nu.",
+   "exampleNl": "Start de vaatwasser na het avondeten.",
    "imageQuery": "dishwasher",
    "translations": {
     "en": "dishwasher",
@@ -4500,7 +4500,7 @@
   "aanrecht": {
    "dutch": "aanrecht",
    "syllables": "aan · recht",
-   "exampleNl": "Zet het brood op het aanrecht.",
+   "exampleNl": "Het aanrecht moet schoon.",
    "imageQuery": "kitchen counter",
    "translations": {
     "ar": "طاولة مطبخ",
@@ -4533,7 +4533,7 @@
   "koffiezetapparaat": {
    "dutch": "koffiezetapparaat",
    "syllables": "kof·fi·e·zet·ap·pa·raat",
-   "exampleNl": "Doe de koffie in het koffiezetapparaat.",
+   "exampleNl": "Zet koffie met het koffiezetapparaat.",
    "imageQuery": "coffee machine",
    "translations": {
     "ar": "ماكينة قهوة",
@@ -4566,7 +4566,7 @@
   "afwasmiddel": {
    "dutch": "afwasmiddel",
    "syllables": "af·was·mid·del",
-   "exampleNl": "Gebruik afwasmiddel voor de borden.",
+   "exampleNl": "Neem afwasmiddel voor de vaat.",
    "imageQuery": "dish soap",
    "translations": {
     "ar": "صابون غسيل أطباق",
@@ -4599,7 +4599,7 @@
   "theedoek": {
    "dutch": "theedoek",
    "syllables": "thee·doek",
-   "exampleNl": "Droog de glazen met de theedoek.",
+   "exampleNl": "Droog het bord met de theedoek.",
    "imageQuery": "tea towel",
    "translations": {
     "ar": "منشفة شاي",
@@ -4632,7 +4632,7 @@
   "raamtrekker": {
    "dutch": "raamtrekker",
    "syllables": "raam·trek·ker",
-   "exampleNl": "Gebruik de raamtrekker op de ruiten.",
+   "exampleNl": "Gebruik de raamtrekker op het glas.",
    "imageQuery": "window squeegee",
    "translations": {
     "ar": "مساحة النوافذ",
@@ -4665,7 +4665,7 @@
   "inwasser": {
    "dutch": "inwasser",
    "syllables": "in · was · ser",
-   "exampleNl": "Gebruik de inwasser bij het raam.",
+   "exampleNl": "Vul de inwasser met water.",
    "imageQuery": "window washer applicator",
    "translations": {
     "ar": "غسّال نوافذ",
@@ -4692,7 +4692,7 @@
   "ladder": {
    "dutch": "ladder",
    "syllables": "lad · der",
-   "exampleNl": "Pak het gereedschap van de ladder.",
+   "exampleNl": "Pak de ladder voor het werk.",
    "imageQuery": "ladder",
    "translations": {
     "ar": "سلم",
@@ -4725,7 +4725,7 @@
   "zeem": {
    "dutch": "zeem",
    "syllables": "zeem",
-   "exampleNl": "Maak het raam schoon met zeem.",
+   "exampleNl": "Gebruik een zeem voor het glas.",
    "imageQuery": "chamois leather",
    "translations": {
     "ar": "جلد خنزير",
@@ -4758,7 +4758,7 @@
   "glas": {
    "dutch": "glas",
    "syllables": "glas",
-   "exampleNl": "Vul het glas met water.",
+   "exampleNl": "Zet een glas water op tafel.",
    "imageQuery": "drinking glass",
    "translations": {
     "ar": "كوب",
@@ -4791,7 +4791,7 @@
   "strepen": {
    "dutch": "strepen",
    "syllables": "stre · pen",
-   "exampleNl": "Het glas is nu strepen vrij.",
+   "exampleNl": "Het raam heeft strepen na het wassen.",
    "imageQuery": "streaky window",
    "translations": {
     "ar": "نقشة",
@@ -4818,7 +4818,7 @@
   "hoogwerker": {
    "dutch": "hoogwerker",
    "syllables": "hoog · wer · ker",
-   "exampleNl": "Gebruik de hoogwerker nu.",
+   "exampleNl": "De hoogwerker staat buiten klaar.",
    "imageQuery": "aerial work platform",
    "translations": {
     "ar": "منصة رفع",
@@ -4851,7 +4851,7 @@
   "veiligheidsharnas": {
    "dutch": "veiligheidsharnas",
    "syllables": "vee · li · ghei · dsh · ar · nas",
-   "exampleNl": "Draag je veiligheidsharnas.",
+   "exampleNl": "Draag je veiligheidsharnas altijd.",
    "imageQuery": "safety harness",
    "translations": {
     "ar": "حزام أمان",
@@ -4884,7 +4884,7 @@
   "vuilniszak": {
    "dutch": "vuilniszak",
    "syllables": "vuil · nis · zak",
-   "exampleNl": "Gooi het in de vuilniszak.",
+   "exampleNl": "Gooi het afval in de vuilniszak.",
    "imageQuery": "garbage bag",
    "translations": {
     "ar": "كيس نفايات",
@@ -4917,7 +4917,7 @@
   "papierbak": {
    "dutch": "papierbak",
    "syllables": "pa · pier · bak",
-   "exampleNl": "Gooi papier in de papierbak.",
+   "exampleNl": "Leg het papier in de papierbak.",
    "imageQuery": "paper recycling bin",
    "translations": {
     "ar": "سلة ورق",
@@ -4950,7 +4950,7 @@
   "pmd": {
    "dutch": "pmd",
    "syllables": "pmd",
-   "exampleNl": "Doe plastic in de pmd.",
+   "exampleNl": "Gebruik de pmd voor plastic afval.",
    "imageQuery": "plastic recycling bag",
    "translations": {
     "ar": "كيس بلاستيك",
@@ -4983,7 +4983,7 @@
   "glasbak": {
    "dutch": "glasbak",
    "syllables": "glas · bak",
-   "exampleNl": "Zet het glas in de glasbak.",
+   "exampleNl": "Gooi het glas in de glasbak.",
    "imageQuery": "glass recycling bin",
    "translations": {
     "ar": "صندوق الزجاج",
@@ -5016,7 +5016,7 @@
   "scherven": {
    "dutch": "scherven",
    "syllables": "sche·vern",
-   "exampleNl": "Pas op voor de scherven.",
+   "exampleNl": "Verzamel de scherven voorzichtig.",
    "imageQuery": "broken glass",
    "translations": {
     "ar": "زجاج مكسور",
@@ -5049,7 +5049,7 @@
   "naald": {
    "dutch": "naald",
    "syllables": "naald",
-   "exampleNl": "De naald is scherp.",
+   "exampleNl": "Gooi de naald in de prullenbak.",
    "imageQuery": "syringe needle",
    "translations": {
     "ar": "إبرة",
@@ -5082,7 +5082,7 @@
   "rubberen handschoenen": {
    "dutch": "rubberen handschoenen",
    "syllables": "rub·be·ren hand·schoe·nen",
-   "exampleNl": "Draag de rubberen handschoenen.",
+   "exampleNl": "Draag rubberen handschoenen bij het schoonmaken.",
    "imageQuery": "rubber gloves",
    "translations": {
     "ar": "قفازات مطاطية",
@@ -5115,7 +5115,7 @@
   "werkkleding": {
    "dutch": "werkkleding",
    "syllables": "werk·kle·ding",
-   "exampleNl": "De werkkleding is schoon.",
+   "exampleNl": "De werkkleding moet schoon zijn.",
    "imageQuery": "workwear",
    "translations": {
     "ar": "ملابس عمل",
@@ -5148,7 +5148,7 @@
   "schort": {
    "dutch": "schort",
    "syllables": "schor · t",
-   "exampleNl": "Draag je schort al?",
+   "exampleNl": "Trek een schort aan voor het koken.",
    "imageQuery": "apron",
    "translations": {
     "ar": "مئزر",
@@ -5181,7 +5181,7 @@
   "handen wassen": {
    "dutch": "handen wassen",
    "syllables": "han · den · wa · ssen",
-   "exampleNl": "Was je handen nu?",
+   "exampleNl": "Handen wassen voor elke taak.",
    "imageQuery": "hand washing",
    "translations": {
     "ar": "غسل اليدين",
@@ -5214,7 +5214,7 @@
   "mondmasker": {
    "dutch": "mondmasker",
    "syllables": "mond · mas · ker",
-   "exampleNl": "Draag je mondmasker.",
+   "exampleNl": "Zet je mondmasker op nu.",
    "imageQuery": "face mask",
    "translations": {
     "ar": "قناع الوجه",
@@ -5247,7 +5247,7 @@
   "veiligheidsbril": {
    "dutch": "veiligheidsbril",
    "syllables": "vei · ligt · heids · bril",
-   "exampleNl": "Zet je veiligheidsbril op.",
+   "exampleNl": "Draag een veiligheidsbril altijd.",
    "imageQuery": "safety glasses",
    "translations": {
     "ar": "نظارات أمان",
@@ -5280,7 +5280,7 @@
   "huid": {
    "dutch": "huid",
    "syllables": "huid",
-   "exampleNl": "De huid is droog.",
+   "exampleNl": "De huid is gevoelig.",
    "imageQuery": "skin",
    "translations": {
     "ar": "جلد",
@@ -5313,7 +5313,7 @@
   "zeepdispenser": {
    "dutch": "zeepdispenser",
    "syllables": "zeep · dis · pen · ser",
-   "exampleNl": "Gebruik de zeepdispenser bij de wasbak.",
+   "exampleNl": "Gebruik de zeepdispenser bij de ingang.",
    "imageQuery": "soap dispenser",
    "translations": {
     "ar": "موزع الصابون",
@@ -5346,7 +5346,7 @@
   "giftig": {
    "dutch": "giftig",
    "syllables": "gif · tig",
-   "exampleNl": "Dit product is giftig, draag handschoenen.",
+   "exampleNl": "Dit label betekent giftig.",
    "imageQuery": "toxic symbol",
    "translations": {
     "ar": "سمي",
@@ -5379,7 +5379,7 @@
   "bijtend": {
    "dutch": "bijtend",
    "syllables": "bij · tend",
-   "exampleNl": "Pas op, dit is een bijtend chemisch middel.",
+   "exampleNl": "Dit teken betekent bijtend.",
    "imageQuery": "corrosive symbol",
    "translations": {
     "ar": "حارق",
@@ -5406,7 +5406,7 @@
   "ontvlambaar": {
    "dutch": "ontvlambaar",
    "syllables": "ont · vla · mbaar",
-   "exampleNl": "Bewaar dit in een ontvlambaar vak.",
+   "exampleNl": "Waarschuwing: ontvlambaar materiaal.",
    "imageQuery": "flammable symbol",
    "translations": {
     "ar": "قابل للاشتعال",
@@ -5433,7 +5433,7 @@
   "ventilatie": {
    "dutch": "ventilatie",
    "syllables": "ven · ti · la · tie",
-   "exampleNl": "Zet de ventilatie aan tijdens lassen.",
+   "exampleNl": "De ventilatie is uitgeschakeld.",
    "imageQuery": "ventilation",
    "translations": {
     "ar": "تهوية",
@@ -5466,7 +5466,7 @@
   "trap": {
    "dutch": "trap",
    "syllables": "trap",
-   "exampleNl": "Gebruik de trap naar de opslag.",
+   "exampleNl": "Neem de trap naar de bovenverdieping.",
    "imageQuery": "stairs",
    "translations": {
     "ar": "سلم",
@@ -5532,7 +5532,7 @@
   "snoer": {
    "dutch": "snoer",
    "syllables": "sno·er",
-   "exampleNl": "Rol het snoer netjes op.",
+   "exampleNl": "Het snoer is te kort.",
    "imageQuery": "electric cable",
    "translations": {
     "ar": "سلك",
@@ -5565,7 +5565,7 @@
   "struikelen": {
    "dutch": "struikelen",
    "syllables": "strui·ke·len",
-   "exampleNl": "Pas op, niet struikelen over kabels.",
+   "exampleNl": "Pas op voor struikelen op de vloer.",
    "imageQuery": "tripping hazard",
    "translations": {
     "ar": "تعثر",
@@ -5598,7 +5598,7 @@
   "rood": {
    "dutch": "rood",
    "syllables": "rood",
-   "exampleNl": "Het veiligheidshelm is rood.",
+   "exampleNl": "De rode zak staat hier.",
    "imageQuery": "red color",
    "translations": {
     "ar": "أحمر",
@@ -5631,7 +5631,7 @@
   "blauw": {
    "dutch": "blauw",
    "syllables": "blauw",
-   "exampleNl": "De muur is blauw.",
+   "exampleNl": "Het blauw doek is nat.",
    "imageQuery": "blue color",
    "translations": {
     "ar": "أزرق",
@@ -5664,7 +5664,7 @@
   "groen": {
    "dutch": "groen",
    "syllables": "groen",
-   "exampleNl": "Het gras is groen.",
+   "exampleNl": "Gebruik het groene doek voor ramen.",
    "imageQuery": "green color",
    "translations": {
     "ar": "أخضر",
@@ -5697,7 +5697,7 @@
   "geel": {
    "dutch": "geel",
    "syllables": "geel",
-   "exampleNl": "De bananen zijn geel.",
+   "exampleNl": "Geel betekent voorzichtigheid.",
    "imageQuery": "yellow color",
    "translations": {
     "ar": "أصفر",
@@ -5730,7 +5730,7 @@
   "kleurcode": {
    "dutch": "kleurcode",
    "syllables": "klei̇r · co·de",
-   "exampleNl": "Gebruik de juiste kleurcode.",
+   "exampleNl": "Volg de kleurcode voor schoonmaak.",
    "imageQuery": "color coded cleaning cloths",
    "translations": {
     "ar": "رمز اللون",
@@ -5763,7 +5763,7 @@
   "doek": {
    "dutch": "doek",
    "syllables": "doek",
-   "exampleNl": "Pak de doek af.",
+   "exampleNl": "Pak een schoon doek.",
    "imageQuery": "cleaning cloth",
    "translations": {
     "ar": "قطعة قماش",
@@ -5790,7 +5790,7 @@
   "schoon": {
    "dutch": "schoon",
    "syllables": "schoon",
-   "exampleNl": "De vloer is schoon.",
+   "exampleNl": "De vloer is schoon nu.",
    "imageQuery": "clean",
    "translations": {
     "ar": "نظيف",
@@ -5823,7 +5823,7 @@
   "vuil": {
    "dutch": "vuil",
    "syllables": "vuil",
-   "exampleNl": "De bak is vuil.",
+   "exampleNl": "Het tapijt is nog vuil.",
    "imageQuery": "dirty",
    "translations": {
     "ar": "قذر",
@@ -5856,7 +5856,7 @@
   "sleutel": {
    "dutch": "sleutel",
    "syllables": "sleu · tel",
-   "exampleNl": "Geef de sleutel door.",
+   "exampleNl": "Geef me de sleutel alstublieft.",
    "imageQuery": "keys",
    "translations": {
     "ar": "مفتاح",
@@ -5922,7 +5922,7 @@
   "alarm": {
    "dutch": "alarm",
    "syllables": "a · larm",
-   "exampleNl": "Het alarm gaat nu.",
+   "exampleNl": "Het alarm gaat af.",
    "imageQuery": "alarm",
    "translations": {
     "ar": "إنذار",
@@ -5955,7 +5955,7 @@
   "receptie": {
    "dutch": "receptie",
    "syllables": "re·cep·tie",
-   "exampleNl": "Ga naar de receptie.",
+   "exampleNl": "Ga naar de receptie voor hulp.",
    "imageQuery": "reception desk",
    "translations": {
     "ar": "استقبال",
@@ -5988,7 +5988,7 @@
   "klant": {
    "dutch": "klant",
    "syllables": "klant",
-   "exampleNl": "De klant wacht buiten.",
+   "exampleNl": "De klant wacht bij de balie.",
    "imageQuery": "customer",
    "translations": {
     "ar": "زبون",
@@ -6021,7 +6021,7 @@
   "checklist": {
    "dutch": "checklist",
    "syllables": "check·list",
-   "exampleNl": "Vul de checklist in.",
+   "exampleNl": "Vul de checklist zorgvuldig in.",
    "imageQuery": "checklist",
    "translations": {
     "ar": "قائمة",
@@ -6054,7 +6054,7 @@
   "melding": {
    "dutch": "melding",
    "syllables": "mel·ding",
-   "exampleNl": "Doe een melding nu.",
+   "exampleNl": "Doe een melding van het probleem.",
    "imageQuery": "report form",
    "translations": {
     "ar": "بلاغ",
@@ -6081,7 +6081,7 @@
   "lift": {
    "dutch": "lift",
    "syllables": "lift",
-   "exampleNl": "Neem de lift omhoog.",
+   "exampleNl": "De lift is buiten service.",
    "imageQuery": "elevator",
    "translations": {
     "ar": "مصعد",
@@ -6246,7 +6246,7 @@
   "kast": {
    "dutch": "kast",
    "syllables": "kast",
-   "exampleNl": "Hang de jas in de kast.",
+   "exampleNl": "Zet de jas in de kast.",
    "imageQuery": "wardrobe",
    "translations": {
     "ar": "خزانة",
@@ -6279,7 +6279,7 @@
   "lamp": {
    "dutch": "lamp",
    "syllables": "lamp",
-   "exampleNl": "Zet de lamp aan.",
+   "exampleNl": "Doe de lamp aan.",
    "imageQuery": "bedside lamp",
    "translations": {
     "ar": "مصباح",
@@ -6312,7 +6312,7 @@
   "zetel": {
    "dutch": "zetel",
    "syllables": "ze·tel",
-   "exampleNl": "Ga zitten op de zetel.",
+   "exampleNl": "Ga op de zetel zitten.",
    "imageQuery": "armchair",
    "translations": {
     "ar": "كرسي",
@@ -6345,7 +6345,7 @@
   "hoofd": {
    "dutch": "hoofd",
    "syllables": "hoofd",
-   "exampleNl": "Het hoofd is pijnlijk.",
+   "exampleNl": "Controleer het hoofd van de patiënt.",
    "imageQuery": "head",
    "translations": {
     "ar": "رأس",
@@ -6378,7 +6378,7 @@
   "arm": {
    "dutch": "arm",
    "syllables": "arm",
-   "exampleNl": "Mijn arm is moe.",
+   "exampleNl": "Hij heeft een pijn in de arm.",
    "imageQuery": "arm",
    "translations": {
     "ar": "ذراع",
@@ -6411,7 +6411,7 @@
   "been": {
    "dutch": "been",
    "syllables": "be·en",
-   "exampleNl": "De been is gebroken.",
+   "exampleNl": "Hij heeft een breuk in het been.",
    "imageQuery": "leg",
    "translations": {
     "ar": "ساق",
@@ -6444,7 +6444,7 @@
   "hand": {
    "dutch": "hand",
    "syllables": "hand",
-   "exampleNl": "Geef me een hand.",
+   "exampleNl": "Was je hand voor de behandeling.",
    "imageQuery": "hand",
    "translations": {
     "ar": "يد",
@@ -6477,7 +6477,7 @@
   "voet": {
    "dutch": "voet",
    "syllables": "voet",
-   "exampleNl": "Zet je voet op de grond.",
+   "exampleNl": "Controleer de voet op zwelling.",
    "imageQuery": "foot",
    "translations": {
     "ar": "قدم",
@@ -6510,7 +6510,7 @@
   "buik": {
    "dutch": "buik",
    "syllables": "buik",
-   "exampleNl": "Ik heb buikpijn.",
+   "exampleNl": "De buik is zacht bij aanraking.",
    "imageQuery": "belly",
    "translations": {
     "ar": "بطن",
@@ -6543,7 +6543,7 @@
   "hart": {
    "dutch": "hart",
    "syllables": "hart",
-   "exampleNl": "Mijn hart klopt snel.",
+   "exampleNl": "Het hart klopt regelmatig.",
    "imageQuery": "heart anatomy",
    "translations": {
     "ar": "قلب",
@@ -6576,7 +6576,7 @@
   "washandje": {
    "dutch": "washandje",
    "syllables": "wa · s· hand · je",
-   "exampleNl": "Gebruik het washandje.",
+   "exampleNl": "Gebruik een washandje voor de huid.",
    "imageQuery": "washcloth",
    "translations": {
     "ar": "منشفة صغيرة",
@@ -6609,7 +6609,7 @@
   "handdoek": {
    "dutch": "handdoek",
    "syllables": "hand · doek",
-   "exampleNl": "Geef me de handdoek.",
+   "exampleNl": "Leg de handdoek naast het bed.",
    "imageQuery": "towel",
    "translations": {
     "ar": "منشفة",
@@ -6642,7 +6642,7 @@
   "tandenborstel": {
    "dutch": "tandenborstel",
    "syllables": "tan · den · bor · stel",
-   "exampleNl": "Gebruik de tandenborstel.",
+   "exampleNl": "Poets je tanden met de tandenborstel.",
    "imageQuery": "toothbrush",
    "translations": {
     "ar": "فرشاة أسنان",
@@ -6675,7 +6675,7 @@
   "kam": {
    "dutch": "kam",
    "syllables": "kam",
-   "exampleNl": "Pak de kam op.",
+   "exampleNl": "Gebruik de kam voor het haar.",
    "imageQuery": "comb",
    "translations": {
     "ar": "مشط",
@@ -6708,7 +6708,7 @@
   "scheermes": {
    "dutch": "scheermes",
    "syllables": "scheer · mes",
-   "exampleNl": "Pak het scheermes.",
+   "exampleNl": "Het scheermes is scherp.",
    "imageQuery": "razor",
    "translations": {
     "ar": "شفرة حلاقة",
@@ -6741,7 +6741,7 @@
   "douche": {
    "dutch": "douche",
    "syllables": "dou · che",
-   "exampleNl": "Start de douche nu.",
+   "exampleNl": "De patiënt neemt een douche.",
    "imageQuery": "shower",
    "translations": {
     "ar": "دوش",
@@ -6774,7 +6774,7 @@
   "deodorant": {
    "dutch": "deodorant",
    "syllables": "de·o·do·rant",
-   "exampleNl": "Gebruik de deodorant na het werk.",
+   "exampleNl": "Gebruik deodorant na het douchen.",
    "imageQuery": "deodorant",
    "translations": {
     "ar": "مزيل العرق",
@@ -6807,7 +6807,7 @@
   "rolstoel": {
    "dutch": "rolstoel",
    "syllables": "rol·stoel",
-   "exampleNl": "Breng de rolstoel naar de kamer.",
+   "exampleNl": "Stuur de rolstoel naar de kamer.",
    "imageQuery": "wheelchair",
    "translations": {
     "ar": "كرسي متحرك",
@@ -6840,7 +6840,7 @@
   "rollator": {
    "dutch": "rollator",
    "syllables": "rol·la·tor",
-   "exampleNl": "Loop met de rollator naar de gang.",
+   "exampleNl": "De patiënt loopt met een rollator.",
    "imageQuery": "rollator",
    "translations": {
     "ar": "مشيّ ذات مقبض",
@@ -6873,7 +6873,7 @@
   "tillift": {
    "dutch": "tillift",
    "syllables": "til·lift",
-   "exampleNl": "Gebruik de tillift voor de patiënt.",
+   "exampleNl": "Plaats de tillift onder de patiënt.",
    "imageQuery": "patient lift",
    "translations": {
     "ar": "رافعة المرضى",
@@ -6906,7 +6906,7 @@
   "ziekenhuisbed": {
    "dutch": "ziekenhuisbed",
    "syllables": "zie·ken·huis·bed",
-   "exampleNl": "Maak het ziekenhuisbed klaar.",
+   "exampleNl": "Het ziekenhuisbed moet worden gedempt.",
    "imageQuery": "hospital bed",
    "translations": {
     "ar": "سرير مستشفى",
@@ -6939,7 +6939,7 @@
   "douchestoel": {
    "dutch": "douchestoel",
    "syllables": "dou·che·stoel",
-   "exampleNl": "Zet de douchestoel klaar.",
+   "exampleNl": "Zet de patiënt op de douchestoel.",
    "imageQuery": "shower chair",
    "translations": {
     "ar": "كرسي استحمام",
@@ -6972,7 +6972,7 @@
   "wandelstok": {
    "dutch": "wandelstok",
    "syllables": "wan·del·stok",
-   "exampleNl": "Pak de wandelstok mee.",
+   "exampleNl": "Hij gebruikt een wandelstok.",
    "imageQuery": "walking cane",
    "translations": {
     "ar": "عصا المشي",
@@ -7005,7 +7005,7 @@
   "krukken": {
    "dutch": "krukken",
    "syllables": "kruk·ken",
-   "exampleNl": "Gebruik de krukken goed.",
+   "exampleNl": "Zet de krukken naast het bed.",
    "imageQuery": "crutches",
    "translations": {
     "ar": "عكازات",
@@ -7038,7 +7038,7 @@
   "glijzeil": {
    "dutch": "glijzeil",
    "syllables": "gli·j·zei·l",
-   "exampleNl": "Leg het glijzeil onder.",
+   "exampleNl": "Leg het glijzeil onder de patiënt.",
    "imageQuery": "slide sheet",
    "translations": {
     "ar": "ملف الانزلاق",
@@ -7065,7 +7065,7 @@
   "ontbijt": {
    "dutch": "ontbijt",
    "syllables": "ont·bijt",
-   "exampleNl": "We serveren ontbijt nu.",
+   "exampleNl": "Serveer het ontbijt om acht uur.",
    "imageQuery": "breakfast",
    "translations": {
     "ar": "فطور",
@@ -7098,7 +7098,7 @@
   "middagmaal": {
    "dutch": "middagmaal",
    "syllables": "mid·dag·ma·al",
-   "exampleNl": "Leg je middagmaal op tafel.",
+   "exampleNl": "Breng het middagmaal naar de kamer.",
    "imageQuery": "lunch plate",
    "translations": {
     "en": "lunch plate",
@@ -7125,7 +7125,7 @@
   "avondeten": {
    "dutch": "avondeten",
    "syllables": "a·von·de·ten",
-   "exampleNl": "Serveer het avondeten nu.",
+   "exampleNl": "Het avondeten is klaar.",
    "imageQuery": "dinner plate",
    "translations": {
     "en": "dinner plate",
@@ -7158,7 +7158,7 @@
   "beker": {
    "dutch": "beker",
    "syllables": "be·ker",
-   "exampleNl": "Giet water in de beker.",
+   "exampleNl": "Geef de patiënt een beker water.",
    "imageQuery": "drinking cup",
    "translations": {
     "en": "cup",
@@ -7191,7 +7191,7 @@
   "tuitbeker": {
    "dutch": "tuitbeker",
    "syllables": "tuit·be·ker",
-   "exampleNl": "Geef de tuitbeker aan het kind.",
+   "exampleNl": "De baby drinkt uit een tuitbeker.",
    "imageQuery": "sippy cup",
    "translations": {
     "en": "sippy cup",
@@ -7224,7 +7224,7 @@
   "slabbetje": {
    "dutch": "slabbetje",
    "syllables": "slab·be·tje",
-   "exampleNl": "Draag een slabbetje tijdens het eten.",
+   "exampleNl": "Leg een slabbetje om de patiënt.",
    "imageQuery": "adult bib",
    "translations": {
     "en": "adult bib",
@@ -7257,7 +7257,7 @@
   "water": {
    "dutch": "water",
    "syllables": "wa · ter",
-   "exampleNl": "Geef mij de water, alstublieft.",
+   "exampleNl": "Geef een fles water aan de patiënt.",
    "imageQuery": "water bottle",
    "translations": {
     "ar": "قنينة ماء",
@@ -7290,7 +7290,7 @@
   "dieet": {
    "dutch": "dieet",
    "syllables": "di · eet",
-   "exampleNl": "Dit is dieet, eet langzaam.",
+   "exampleNl": "De patiënt volgt een dieet.",
    "imageQuery": "diet food",
    "translations": {
     "ar": "غذاء حمية",
@@ -7323,7 +7323,7 @@
   "medicijnen": {
    "dutch": "medicijnen",
    "syllables": "me · di · ci · j· nen",
-   "exampleNl": "Pak de medicijnen van de tafel.",
+   "exampleNl": "Neem de medicijnen elke ochtend.",
    "imageQuery": "medication pills",
    "translations": {
     "ar": "أدوية",
@@ -7356,7 +7356,7 @@
   "pil": {
    "dutch": "pil",
    "syllables": "pil",
-   "exampleNl": "Neem nu de pil.",
+   "exampleNl": "De pil ligt op de tafel.",
    "imageQuery": "pill",
    "translations": {
     "ar": "حبوبة",
@@ -7389,7 +7389,7 @@
   "zalf": {
    "dutch": "zalf",
    "syllables": "zalf",
-   "exampleNl": "Breng de zalf op de wond.",
+   "exampleNl": "Breng de zalf op de wond aan.",
    "imageQuery": "ointment",
    "translations": {
     "ar": "مرهم",
@@ -7422,7 +7422,7 @@
   "druppels": {
    "dutch": "druppels",
    "syllables": "drup · pels",
-   "exampleNl": "Gebruik de druppels elke ochtend.",
+   "exampleNl": "De druppels zitten in de fles.",
    "imageQuery": "eye drops",
    "translations": {
     "ar": "قطرات العين",
@@ -7455,7 +7455,7 @@
   "spuit": {
    "dutch": "spuit",
    "syllables": "spuit",
-   "exampleNl": "Pak de spuit uit de kast.",
+   "exampleNl": "Gebruik de spuit voor de injectie.",
    "imageQuery": "syringe",
    "translations": {
     "ar": "حقنة",
@@ -7488,7 +7488,7 @@
   "medicijnrol": {
    "dutch": "medicijnrol",
    "syllables": "me·di·cijn·rol",
-   "exampleNl": "Zet de pillen in de medicijnrol.",
+   "exampleNl": "Leg de pillen in de medicijnrol.",
    "imageQuery": "pill organizer",
    "translations": {
     "ar": "منظم حبوب",
@@ -7521,7 +7521,7 @@
   "voorschrift": {
    "dutch": "voorschrift",
    "syllables": "voors·chrift",
-   "exampleNl": "De dokter gaf een voorschrift.",
+   "exampleNl": "De arts gaf een voorschrift.",
    "imageQuery": "prescription",
    "translations": {
     "ar": "وصفة طبية",
@@ -7554,7 +7554,7 @@
   "apotheek": {
    "dutch": "apotheek",
    "syllables": "a·po·theek",
-   "exampleNl": "Ga naar de apotheek voor de medicatie.",
+   "exampleNl": "Ga naar de apotheek voor de medicijnen.",
    "imageQuery": "pharmacy",
    "translations": {
     "ar": "صيدلية",
@@ -7620,7 +7620,7 @@
   "bloeddrukmeter": {
    "dutch": "bloeddrukmeter",
    "syllables": "bloed·druk·me·ter",
-   "exampleNl": "Check de bloeddruk met de bloeddrukmeter.",
+   "exampleNl": "Check de bloeddruk met de meter.",
    "imageQuery": "sphygmomanometer",
    "translations": {
     "en": "blood pressure monitor",
@@ -7653,7 +7653,7 @@
   "hartslag": {
    "dutch": "hartslag",
    "syllables": "hart·slag",
-   "exampleNl": "Meet je hartslag tijdens de pauze.",
+   "exampleNl": "We meten je hartslag nu.",
    "imageQuery": "pulse measurement",
    "translations": {
     "en": "pulse",
@@ -7686,7 +7686,7 @@
   "koorts": {
    "dutch": "koorts",
    "syllables": "koort·s",
-   "exampleNl": "Hij heeft koorts, neem een thermometer.",
+   "exampleNl": "Hij heeft hoge koorts.",
    "imageQuery": "fever",
    "translations": {
     "en": "fever",
@@ -7719,7 +7719,7 @@
   "bloedsuiker": {
    "dutch": "bloedsuiker",
    "syllables": "bloed·sui·ker",
-   "exampleNl": "Controleer je bloedsuiker na de lunch.",
+   "exampleNl": "Check de bloedsuiker na het ontbijt.",
    "imageQuery": "glucose meter",
    "translations": {
     "en": "blood sugar",
@@ -7752,7 +7752,7 @@
   "saturatiemeter": {
    "dutch": "saturatiemeter",
    "syllables": "sa·tu·ra·tie·me·ter",
-   "exampleNl": "Controleer de saturatiemeter nu.",
+   "exampleNl": "Gebruik de saturatiemeter bij de patiënt.",
    "imageQuery": "pulse oximeter",
    "translations": {
     "ar": "مقياس النبض",
@@ -7785,7 +7785,7 @@
   "dossier": {
    "dutch": "dossier",
    "syllables": "dos·sie·r",
-   "exampleNl": "Open het dossier van de patiënt.",
+   "exampleNl": "Open het dossier van de cliënt.",
    "imageQuery": "medical record",
    "translations": {
     "ar": "ملف طبي",
@@ -7818,7 +7818,7 @@
   "mondkapje": {
    "dutch": "mondkapje",
    "syllables": "mond·ka·pje",
-   "exampleNl": "Draag je mondkapje tijdens de ronde.",
+   "exampleNl": "Zet je mondkapje op voordat je binnenkomt.",
    "imageQuery": "face mask",
    "translations": {
     "ar": "قناع الوجه",
@@ -7884,7 +7884,7 @@
   "schone was": {
    "dutch": "schone was",
    "syllables": "scho·ne · was",
-   "exampleNl": "Leg de schone was op de tafel.",
+   "exampleNl": "Leg de schone was op het bed.",
    "imageQuery": "clean linen",
    "translations": {
     "ar": "مفروش نظيف",
@@ -7911,7 +7911,7 @@
   "pijn": {
    "dutch": "pijn",
    "syllables": "pijn",
-   "exampleNl": "Ik heb pijn.",
+   "exampleNl": "Waar doet de pijn?",
    "imageQuery": "pain",
    "translations": {
     "ar": "ألم",
@@ -7944,7 +7944,7 @@
   "hoofdpijn": {
    "dutch": "hoofdpijn",
    "syllables": "hoof · pijn",
-   "exampleNl": "Ik heb hoofdpijn.",
+   "exampleNl": "Hij klaagt over hoofdpijn.",
    "imageQuery": "headache",
    "translations": {
     "ar": "صداع",
@@ -7977,7 +7977,7 @@
   "buikpijn": {
    "dutch": "buikpijn",
    "syllables": "bui · k· pijn",
-   "exampleNl": "Ik heb buikpijn.",
+   "exampleNl": "Ze heeft buikpijn na het eten.",
    "imageQuery": "stomach ache",
    "translations": {
     "ar": "ألم البطن",
@@ -8043,7 +8043,7 @@
   "duizelig": {
    "dutch": "duizelig",
    "syllables": "dui · zel· ig",
-   "exampleNl": "Hij is duizelig.",
+   "exampleNl": "Ze wordt duizelig bij staan.",
    "imageQuery": "dizzy",
    "translations": {
     "ar": "دوار",
@@ -8076,7 +8076,7 @@
   "moe": {
    "dutch": "moe",
    "syllables": "moe",
-   "exampleNl": "Hij is moe.",
+   "exampleNl": "Hij is moe na het werk.",
    "imageQuery": "tired",
    "translations": {
     "ar": "متعب",
@@ -8109,7 +8109,7 @@
   "hoesten": {
    "dutch": "hoesten",
    "syllables": "hoes · ten",
-   "exampleNl": "Hij hoest veel.",
+   "exampleNl": "Hij begint te hoesten nu.",
    "imageQuery": "coughing",
    "translations": {
     "ar": "سعال",
@@ -8142,7 +8142,7 @@
   "vallen": {
    "dutch": "vallen",
    "syllables": "val · len",
-   "exampleNl": "Pas op, val risico.",
+   "exampleNl": "Pas op, hier kan je vallen.",
    "imageQuery": "fall hazard sign",
    "translations": {
     "ar": "سقوط",
@@ -8175,7 +8175,7 @@
   "opstaan": {
    "dutch": "opstaan",
    "syllables": "op · staan",
-   "exampleNl": "Sta op alstublieft.",
+   "exampleNl": "Sta langzaam op uit de stoel.",
    "imageQuery": "standing up from chair",
    "translations": {
     "ar": "يقف",
@@ -8208,7 +8208,7 @@
   "zitten": {
    "dutch": "zitten",
    "syllables": "zit · ten",
-   "exampleNl": "Zit recht, alstublieft.",
+   "exampleNl": "Blijf zitten tot ik kom.",
    "imageQuery": "sitting",
    "translations": {
     "ar": "جلوس",
@@ -8241,7 +8241,7 @@
   "liggen": {
    "dutch": "liggen",
    "syllables": "lig·gen",
-   "exampleNl": "Hij ligt in bed.",
+   "exampleNl": "Lig rustig op de bak.",
    "imageQuery": "lying in bed",
    "translations": {
     "ar": "استلقاء",
@@ -8307,7 +8307,7 @@
   "wandelen": {
    "dutch": "wandelen",
    "syllables": "wan·de·len",
-   "exampleNl": "We gaan met de rollator wandelen.",
+   "exampleNl": "We gaan wandelen met de rollator.",
    "imageQuery": "walking with walker",
    "translations": {
     "ar": "المشي",
@@ -8340,7 +8340,7 @@
   "transfer": {
    "dutch": "transfer",
    "syllables": "tran·sfer",
-   "exampleNl": "Doe de patiënt transfer naar de stoel.",
+   "exampleNl": "We doen een transfer van de patiënt.",
    "imageQuery": "patient transfer",
    "translations": {
     "ar": "نقل",
@@ -8373,7 +8373,7 @@
   "steunen": {
    "dutch": "steunen",
    "syllables": "steu·nen",
-   "exampleNl": "Steun de oude man bij het staan.",
+   "exampleNl": "Steun de oude bij het opstaan.",
    "imageQuery": "supporting elderly",
    "translations": {
     "ar": "دعم",
@@ -8400,7 +8400,7 @@
   "rem": {
    "dutch": "rem",
    "syllables": "rem",
-   "exampleNl": "De rem werkt niet.",
+   "exampleNl": "Zet de rem van de rolstoel aan.",
    "imageQuery": "wheelchair brake",
    "translations": {
     "ar": "مكبح",
@@ -8433,7 +8433,7 @@
   "goedemorgen": {
    "dutch": "goedemorgen",
    "syllables": "goe·de·mor·gen",
-   "exampleNl": "Goedemorgen, hoe gaat het?",
+   "exampleNl": "Goedemorgen, collega!",
    "imageQuery": "good morning",
    "translations": {
     "ar": "صباح الخير",
@@ -8493,7 +8493,7 @@
   "luisteren": {
    "dutch": "luisteren",
    "syllables": "luis·te·ren",
-   "exampleNl": "Luister goed naar de instructie.",
+   "exampleNl": "Luister naar de instructie.",
    "imageQuery": "listening",
    "translations": {
     "ar": "الاستماع",
@@ -8526,7 +8526,7 @@
   "uitleggen": {
    "dutch": "uitleggen",
    "syllables": "uit·leg·gen",
-   "exampleNl": "Kun je het even uitleggen?",
+   "exampleNl": "Kun je dit uitleggen?",
    "imageQuery": "explaining",
    "translations": {
     "ar": "شرح",
@@ -8586,7 +8586,7 @@
   "bezoek": {
    "dutch": "bezoek",
    "syllables": "be·zoek",
-   "exampleNl": "Er is een bezoek vandaag.",
+   "exampleNl": "De bezoek is hier.",
    "imageQuery": "visitor",
    "translations": {
     "ar": "زيارة",
@@ -8619,7 +8619,7 @@
   "rustig": {
    "dutch": "rustig",
    "syllables": "rus·tig",
-   "exampleNl": "Werk nu rustig door.",
+   "exampleNl": "Werk rustig vandaag.",
    "imageQuery": "calm",
    "translations": {
     "ar": "هادئ",
@@ -8652,7 +8652,7 @@
   "glimlach": {
    "dutch": "glimlach",
    "syllables": "glim·lach",
-   "exampleNl": "Hij gaf een brede glimlach.",
+   "exampleNl": "Met een glimlach werken.",
    "imageQuery": "smile",
    "translations": {
     "ar": "ابتسامة",
@@ -8685,7 +8685,7 @@
   "noodknop": {
    "dutch": "noodknop",
    "syllables": "nood·knop",
-   "exampleNl": "Druk de noodknop meteen.",
+   "exampleNl": "Druk op de noodknop.",
    "imageQuery": "emergency button",
    "translations": {
     "ar": "زر الطوارئ",
@@ -8718,7 +8718,7 @@
   "reanimatie": {
    "dutch": "reanimatie",
    "syllables": "re·a·ni·ma·tie",
-   "exampleNl": "Doe reanimatie meteen.",
+   "exampleNl": "Reanimatie nodig nu.",
    "imageQuery": "CPR",
    "translations": {
     "ar": "إنعاش",
@@ -8751,7 +8751,7 @@
   "aed": {
    "dutch": "aed",
    "syllables": "aed",
-   "exampleNl": "Pak de AED snel.",
+   "exampleNl": "Gebruik de AED meteen.",
    "imageQuery": "automated external defibrillator",
    "translations": {
     "ar": "جهاز الصدمات",
@@ -8784,7 +8784,7 @@
   "brand": {
    "dutch": "brand",
    "syllables": "brand",
-   "exampleNl": "Brand in de keuken.",
+   "exampleNl": "Er is een brand.",
    "imageQuery": "fire",
    "translations": {
     "ar": "حريق",
